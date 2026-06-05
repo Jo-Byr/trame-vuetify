@@ -87,7 +87,29 @@ def clean_type(js_type):
     if "<a href" in js_type:
         return (js_type.split(">")[1][:-3], [])
     if "|" in js_type:
-        items = js_type.split("|")
+        nested_stack = []  # Stack of nested entry characters (, [
+        items = []
+        string_accumulator = ""
+        for char in js_type:
+            if char == "|":
+                if len(nested_stack) == 0:
+                    # If not in a nested structure, add new type
+                    string_accumulator = string_accumulator.strip()
+                    if string_accumulator:
+                        items.append(string_accumulator)
+                        string_accumulator = ""
+                else:
+                    # Otherwise, treat the | as an internal separator
+                    string_accumulator += ","
+            else:
+                if char in ["(", "["]:
+                    nested_stack.append(string_accumulator)
+                elif char in [")", "]"]:
+                    nested_stack.pop()
+                string_accumulator += char
+        string_accumulator = string_accumulator.strip()
+        if string_accumulator:
+            items.append(string_accumulator)
         entries = []
         for item in items:
             item = item.strip()

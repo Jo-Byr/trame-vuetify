@@ -502,7 +502,7 @@ class VAlert(HtmlElement):
         Change the default icon used for **closable** alerts.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       type ('success', 'info', 'warning', 'error'):
         Create a specialized alert that uses a contextual color and has
@@ -514,7 +514,7 @@ class VAlert(HtmlElement):
         Apply a specific icon using the [v-icon](/components/icons/) component.
 
         Enum values: [
-          false, string, (string, [string, number])[], js_fn, FunctionalComponent
+          false, string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       model_value (boolean):
         Controls whether the component is visible or hidden.
@@ -541,7 +541,7 @@ class VAlert(HtmlElement):
         An array of tuples that define the icon sizes for each named size.
 
         Enum values: [
-          ['default', 'small', 'x-small', 'large', 'x-large', number][]
+          ['default' , 'small' , 'x-small' , 'large' , 'x-large', number][]
         ]
       icon_size (string, number):
         The specific size of the icon, can use named sizes.
@@ -658,55 +658,38 @@ class VAppBar(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-app-bar>`_.
 
     Args:
-      title (string):
-        Specify a title text for the component.
       flat (boolean):
         Removes the component's **box-shadow**.
-      border (string, number, boolean):
-        Applies utility border classes to the component. To use it, you
-        need to omit the `border-` prefix, (for example use `border-sm`
-        as `border="sm"`).  Find a list of the built-in border classes
-        on the [borders page](/styles/borders).
-      model_value (boolean):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
-      density ('default', 'prominent', 'comfortable', 'compact'):
-        Adjusts the vertical height used by the component.
+      tag (string, js_fn, FunctionalComponent):
+        Specify a custom tag used on the root element.
+      name (string):
+        Assign a specific name for layout registration.
+      title (string):
+        Specify a title text for the component.
       height (string, number):
         Designates a specific height for the toolbar. Overrides the heights
         imposed by other props, e.g. **prominent**, **dense**, **extended**,
         etc.
-      elevation (string, number):
-        Designates an elevation applied to the component between 0 and
-        24. You can find more information on the [elevation page](/styles/elevation).
+      theme (string):
+        Specify a theme for this component and all of its children.
+      image (string):
+        Specifies a [v-img](/components/images) as the component's background.
+      collapse (boolean):
+        Morphs the component into a collapsed state, reducing its maximum width.
+      model_value (boolean):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
       location ('top', 'bottom'):
         Aligns the component towards the top or bottom.
       absolute (boolean):
         Applies position: absolute to the component.
-      rounded (string, number, boolean):
-        Designates the **border-radius** applied to the component. This
-        can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
-        **circle**, and **shaped**. Find more information on available
-        border radius classes on the [Border Radius page](/styles/border-radius).
-      tile (boolean):
-        Removes any applied **border-radius** from the component.
-      tag (string, js_fn, FunctionalComponent):
-        Specify a custom tag used on the root element.
-      theme (string):
-        Specify a theme for this component and all of its children.
       color (string):
         Applies specified color to the control - supports utility colors
         (for example `success` or `purple`) or css color (`#033` or `rgba(255,
         0, 0, 0.5)`). Find a list of built-in classes on the [colors
         page](/styles/colors#material-colors).
-      name (string):
-        Assign a specific name for layout registration.
-      image (string):
-        Specifies a [v-img](/components/images) as the component's background.
-      collapse (boolean):
-        Morphs the component into a collapsed state, reducing its maximum width.
-      collapse_position ('end', 'start'):
-        Specifies side to attach the collapsed toolbar.
+      density ('default', 'prominent', 'comfortable', 'compact'):
+        Adjusts the vertical height used by the component.
       extended (boolean):
         Use this prop to increase the height of the toolbar _without_
         using the `extension` slot for adding content. May be used in
@@ -716,6 +699,21 @@ class VAppBar(HtmlElement):
         Designate an explicit height for the `extension` slot.
       floating (boolean):
         Applies **display: inline-flex** to the component.
+      border (string, number, boolean):
+        Applies utility border classes to the component. To use it, you
+        need to omit the `border-` prefix, (for example use `border-sm`
+        as `border="sm"`).  Find a list of the built-in border classes
+        on the [borders page](/styles/borders).
+      elevation (string, number):
+        Designates an elevation applied to the component between 0 and
+        24. You can find more information on the [elevation page](/styles/elevation).
+      rounded (string, number, boolean):
+        Designates the **border-radius** applied to the component. This
+        can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
+        **circle**, and **shaped**. Find more information on available
+        border radius classes on the [Border Radius page](/styles/border-radius).
+      tile (boolean):
+        Removes any applied **border-radius** from the component.
       order (string, number):
         Adjust the order of the component in relation to its registration order.
       scroll_target (string):
@@ -739,27 +737,26 @@ class VAppBar(HtmlElement):
     def __init__(self, children=None, **kwargs):
         super().__init__("VAppBar", children, **kwargs)
         self._attr_names += [
-            "title",
             "flat",
-            "border",
-            ("model_value", "modelValue"),
-            "density",
-            "height",
-            "elevation",
-            "location",
-            "absolute",
-            "rounded",
-            "tile",
             "tag",
-            "theme",
-            "color",
             "name",
+            "title",
+            "height",
+            "theme",
             "image",
             "collapse",
-            ("collapse_position", "collapsePosition"),
+            ("model_value", "modelValue"),
+            "location",
+            "absolute",
+            "color",
+            "density",
             "extended",
             ("extension_height", "extensionHeight"),
             "floating",
+            "border",
+            "elevation",
+            "rounded",
+            "tile",
             "order",
             ("scroll_target", "scrollTarget"),
             ("scroll_threshold", "scrollThreshold"),
@@ -804,6 +801,31 @@ class VAppBarNavIcon(HtmlElement):
         Sets the width for the component.
       theme (string):
         Specify a theme for this component and all of its children.
+      location (Anchor):
+        Specifies the component's location. Can combine by using a space
+        separated string.
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
+      density ('default', 'comfortable', 'compact'):
+        Adjusts the vertical height used by the component.
+      border (string, number, boolean):
+        Applies utility border classes to the component. To use it, you
+        need to omit the `border-` prefix, (for example use `border-sm`
+        as `border="sm"`).  Find a list of the built-in border classes
+        on the [borders page](/styles/borders).
+      elevation (string, number):
+        Designates an elevation applied to the component between 0 and
+        24. You can find more information on the [elevation page](/styles/elevation).
+      rounded (string, number, boolean):
+        Designates the **border-radius** applied to the component. This
+        can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
+        **circle**, and **shaped**. Find more information on available
+        border radius classes on the [Border Radius page](/styles/border-radius).
+      tile (boolean):
+        Removes any applied **border-radius** from the component.
       active (boolean):
         Controls the **active** state of the item. This is typically
         used to highlight the component.
@@ -816,14 +838,14 @@ class VAppBarNavIcon(HtmlElement):
         slot before default content.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       append_icon (enum):
         Creates a [v-icon](/api/v-icon/) component after default content
         in the **append** slot.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       block (boolean):
         Expands the button to 100% of available space.
@@ -838,13 +860,6 @@ class VAppBarNavIcon(HtmlElement):
         Applies the [v-ripple](/directives/ripple) directive.
       text (string, number, boolean):
         Specify content text for the component.
-      border (string, number, boolean):
-        Applies utility border classes to the component. To use it, you
-        need to omit the `border-` prefix, (for example use `border-sm`
-        as `border="sm"`).  Find a list of the built-in border classes
-        on the [borders page](/styles/borders).
-      density ('default', 'comfortable', 'compact'):
-        Adjusts the vertical height used by the component.
       max_height (string, number):
         Sets the maximum height for the component.
       max_width (string, number):
@@ -853,9 +868,6 @@ class VAppBarNavIcon(HtmlElement):
         Sets the minimum height for the component.
       min_width (string, number):
         Sets the minimum width for the component.
-      elevation (string, number):
-        Designates an elevation applied to the component between 0 and
-        24. You can find more information on the [elevation page](/styles/elevation).
       selected_class (string):
         Configure the active CSS class applied when an item is selected.
       loading (string, boolean):
@@ -865,18 +877,8 @@ class VAppBarNavIcon(HtmlElement):
         **warning**, **error**) or a Boolean which uses the component
         **color** (set by color prop - if it's supported by the component)
         or the primary color.
-      location (Anchor):
-        Specifies the component's location. Can combine by using a space
-        separated string.
-      position ('fixed', 'relative', 'static', 'absolute', 'sticky'):
+      position ('fixed', 'relative', 'absolute', 'static', 'sticky'):
         Sets the position for the component.
-      rounded (string, number, boolean):
-        Designates the **border-radius** applied to the component. This
-        can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
-        **circle**, and **shaped**. Find more information on available
-        border radius classes on the [Border Radius page](/styles/border-radius).
-      tile (boolean):
-        Removes any applied **border-radius** from the component.
       href (string):
         Designates the component as anchor and applies the **href** attribute.
       exact (boolean):
@@ -891,11 +893,6 @@ class VAppBarNavIcon(HtmlElement):
         Enum values: [
           string, RouteLocationAsRelativeGeneric, RouteLocationAsPathGeneric
         ]
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
       variant ('flat', 'text', 'elevated', 'tonal', 'outlined', 'plain'):
         Applies a distinct style to the component.
       icon (enum):
@@ -903,7 +900,7 @@ class VAppBarNavIcon(HtmlElement):
         component. The button will become _round_.
 
         Enum values: [
-          boolean, string, (string, [string, number])[], js_fn, FunctionalComponent
+          boolean, string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
     """
 
@@ -920,6 +917,13 @@ class VAppBarNavIcon(HtmlElement):
             "value",
             "width",
             "theme",
+            "location",
+            "color",
+            "density",
+            "border",
+            "elevation",
+            "rounded",
+            "tile",
             "active",
             ("active_color", "activeColor"),
             ("base_color", "baseColor"),
@@ -931,23 +935,16 @@ class VAppBarNavIcon(HtmlElement):
             "stacked",
             "ripple",
             "text",
-            "border",
-            "density",
             ("max_height", "maxHeight"),
             ("max_width", "maxWidth"),
             ("min_height", "minHeight"),
             ("min_width", "minWidth"),
-            "elevation",
             ("selected_class", "selectedClass"),
             "loading",
-            "location",
             "position",
-            "rounded",
-            "tile",
             "href",
             "exact",
             "to",
-            "color",
             "variant",
             "icon",
         ]
@@ -1041,6 +1038,8 @@ class VAutocomplete(HtmlElement):
         The role attribute applied to the input.
       autofocus (boolean):
         Enables autofocus.
+      details (boolean):
+        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VField.json))
       label (string):
         Sets the text of the [v-label](/api/v-label/) or [v-field-label](/api/v-field-label/)
         component.
@@ -1082,6 +1081,10 @@ class VAutocomplete(HtmlElement):
       closable_chips (boolean):
         Enables the [closable](/api/v-chip/#props-closable) prop on all
         [v-chip](/components/chips/) components.
+      close_text (string):
+        Text set to the inputs `aria-label` and `title` when input menu is closed.
+      open_text (string):
+        Text set to the inputs **aria-label** and **title** when input menu is open.
       eager (boolean):
         Forces the component's content to render when it mounts. This
         is useful if you have content that will not be rendered in the
@@ -1111,13 +1114,13 @@ class VAutocomplete(HtmlElement):
         a **props** property containing any [VListItem props](/api/v-list-item/#props).
         Keys to use for these can be changed with the **item-title**,
         **item-value**, and **item-props** props.
-      item_title (SelectItemKey):
+      item_title (SelectItemKey<any>):
         Property on supplied `items` that contains its title.
-      item_value (SelectItemKey):
+      item_value (SelectItemKey<any>):
         Property on supplied `items` that contains its value.
       item_children (SelectItemKey):
         This property currently has **no effect**.
-      item_props (SelectItemKey):
+      item_props (SelectItemKey<any>):
         Props object that will be applied to each item component. `true`
         will treat the original object as raw props and pass it directly
         to the component.
@@ -1126,7 +1129,7 @@ class VAutocomplete(HtmlElement):
       return_object (boolean):
         Changes the selection behavior to return the object directly
         rather than the value specified with **item-value**.
-      value_comparator (((a: any, b: any, recursionCache: { delete: (key: WeakKey) => boolean; get: (key: WeakKey) => any; has: (key: WeakKey) => boolean; set: (key: WeakKey, value: any) => WeakMap<WeakKey, any>; __@toStringTag@3888: string }) => boolean)):
+      value_comparator ((a: any, b: any) => boolean):
         Apply a custom comparison algorithm to compare **model-value**
         and values contains in the **items** prop.
       menu (boolean):
@@ -1135,12 +1138,19 @@ class VAutocomplete(HtmlElement):
         Sets the the spin icon.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       menu_props (unknown):
         Pass props through to the `v-menu` component. Accepts an object
         with anything from [v-menu](/api/v-menu/#props) props, camelCase
         keys are recommended.
+      transition (enum):
+        Sets the component transition. Can be one of the [built in](/styles/transitions/)
+        or custom transition.
+
+        Enum values: [
+          string, boolean, (TransitionProps & { component: Component })
+        ]
       no_data_text (string):
         Text shown when no items are provided to the component.
       open_on_clear (boolean):
@@ -1149,10 +1159,6 @@ class VAutocomplete(HtmlElement):
         Sets color of selected items.
       no_auto_scroll (boolean):
         MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/Select.json))
-      close_text (string):
-        Text set to the inputs `aria-label` and `title` when input menu is closed.
-      open_text (string):
-        Text set to the inputs **aria-label** and **title** when input menu is open.
       counter (string, number, boolean):
         Creates counter for input length; if no number is specified,
         it defaults to 25. Does not apply any validation.
@@ -1167,7 +1173,7 @@ class VAutocomplete(HtmlElement):
         in the **append** slot.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       center_affix (boolean):
         Vertically align **appendInner**, **prependInner**, **clearIcon**
@@ -1182,7 +1188,7 @@ class VAutocomplete(HtmlElement):
         same syntax as `v-icon`.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       hide_spin_buttons (boolean):
         Hides spin buttons on the input when type is set to `number`.
@@ -1203,17 +1209,12 @@ class VAutocomplete(HtmlElement):
         Control the maximum number of shown errors from validation.
       readonly (boolean):
         Puts input in readonly state.
-      rules (enum):
+      rules (js_fn):
         Accepts a mixed array of types `function`, `boolean` and `string`.
         Functions pass an input value as an argument and must return
         either `true` / `false` or a `string` containing an error message.
         The input field will enter an error state if a function returns
         (or any value in the array contains) `false` or is a `string`.
-
-        Enum values: [
-          (, string, boolean, PromiseLike<ValidationResult>, js_fn, false,
-          true), js_fn, [string, any, string])[]
-        ]
       validate_on (enum):
         Change what type of event triggers validation to run.
 
@@ -1236,7 +1237,7 @@ class VAutocomplete(HtmlElement):
         The icon used when the **clearable** prop is set to true.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       active (boolean):
         Controls the **active** state of the item. This is typically
@@ -1248,7 +1249,7 @@ class VAutocomplete(HtmlElement):
         Creates a [v-icon](/api/v-icon/) component in the **prepend-inner** slot.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       single_line (boolean):
         Label does not move on focus/dirty.
@@ -1310,6 +1311,7 @@ class VAutocomplete(HtmlElement):
             "prefix",
             "role",
             "autofocus",
+            "details",
             "label",
             ("auto_select_first", "autoSelectFirst"),
             ("clear_on_select", "clearOnSelect"),
@@ -1320,6 +1322,8 @@ class VAutocomplete(HtmlElement):
             ("filter_keys", "filterKeys"),
             "chips",
             ("closable_chips", "closableChips"),
+            ("close_text", "closeText"),
+            ("open_text", "openText"),
             "eager",
             ("hide_no_data", "hideNoData"),
             ("hide_selected", "hideSelected"),
@@ -1337,12 +1341,11 @@ class VAutocomplete(HtmlElement):
             "menu",
             ("menu_icon", "menuIcon"),
             ("menu_props", "menuProps"),
+            "transition",
             ("no_data_text", "noDataText"),
             ("open_on_clear", "openOnClear"),
             ("item_color", "itemColor"),
             ("no_auto_scroll", "noAutoScroll"),
-            ("close_text", "closeText"),
-            ("open_text", "openText"),
             "counter",
             ("persistent_placeholder", "persistentPlaceholder"),
             ("persistent_counter", "persistentCounter"),
@@ -1401,19 +1404,20 @@ class VAvatar(HtmlElement):
         **default**, **large**, and **x-large**.
       theme (string):
         Specify a theme for this component and all of its children.
-      start (boolean):
-        Applies margin at the end of the component.
-      end (boolean):
-        Applies margin at the start of the component.
-      text (string):
-        Specify content text for the component.
+      image (string):
+        Apply a specific image using [v-img](/components/images/).
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
+      density ('default', 'comfortable', 'compact'):
+        Adjusts the vertical height used by the component.
       border (string, number, boolean):
         Applies utility border classes to the component. To use it, you
         need to omit the `border-` prefix, (for example use `border-sm`
         as `border="sm"`).  Find a list of the built-in border classes
         on the [borders page](/styles/borders).
-      density ('default', 'comfortable', 'compact'):
-        Adjusts the vertical height used by the component.
       rounded (string, number, boolean):
         Designates the **border-radius** applied to the component. This
         can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
@@ -1421,21 +1425,20 @@ class VAvatar(HtmlElement):
         border radius classes on the [Border Radius page](/styles/border-radius).
       tile (boolean):
         Removes any applied **border-radius** from the component.
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
+      start (boolean):
+        Applies margin at the end of the component.
+      end (boolean):
+        Applies margin at the start of the component.
+      text (string):
+        Specify content text for the component.
       variant ('flat', 'text', 'elevated', 'tonal', 'outlined', 'plain'):
         Applies a distinct style to the component.
       icon (enum):
         Apply a specific icon using the [v-icon](/components/icons/) component.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
-      image (string):
-        Apply a specific image using [v-img](/components/images/).
     """
 
     def __init__(self, children=None, **kwargs):
@@ -1444,17 +1447,17 @@ class VAvatar(HtmlElement):
             "tag",
             "size",
             "theme",
+            "image",
+            "color",
+            "density",
+            "border",
+            "rounded",
+            "tile",
             "start",
             "end",
             "text",
-            "border",
-            "density",
-            "rounded",
-            "tile",
-            "color",
             "variant",
             "icon",
-            "image",
         ]
         self._event_names += []
 
@@ -1479,6 +1482,26 @@ class VBadge(HtmlElement):
         Sets the width for the component.
       theme (string):
         Specify a theme for this component and all of its children.
+      model_value (boolean):
+        Controls whether the component is visible or hidden.
+      location (Anchor):
+        Specifies the component's location. Can combine by using a space
+        separated string.
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
+      floating (boolean):
+        Move the badge further away from the slotted content. Equivalent
+        to an 8px offset.
+      rounded (string, number, boolean):
+        Designates the **border-radius** applied to the component. This
+        can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
+        **circle**, and **shaped**. Find more information on available
+        border radius classes on the [Border Radius page](/styles/border-radius).
+      tile (boolean):
+        Removes any applied **border-radius** from the component.
       max_height (string, number):
         Sets the maximum height for the component.
       max_width (string, number):
@@ -1487,26 +1510,11 @@ class VBadge(HtmlElement):
         Sets the minimum height for the component.
       min_width (string, number):
         Sets the minimum width for the component.
-      location (Anchor):
-        Specifies the component's location. Can combine by using a space
-        separated string.
-      rounded (string, number, boolean):
-        Designates the **border-radius** applied to the component. This
-        can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
-        **circle**, and **shaped**. Find more information on available
-        border radius classes on the [Border Radius page](/styles/border-radius).
-      tile (boolean):
-        Removes any applied **border-radius** from the component.
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
       icon (enum):
         Apply a specific icon using the [v-icon](/components/icons/) component.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       bordered (boolean):
         Applies a **2px** by default and **1.5px** border around the
@@ -1515,14 +1523,9 @@ class VBadge(HtmlElement):
         Text content to show in the badge.
       dot (boolean):
         Reduce the size of the badge and hide its contents.
-      floating (boolean):
-        Move the badge further away from the slotted content. Equivalent
-        to an 8px offset.
       inline (boolean):
         Display as an inline block instead of absolute position. **location**,
         **floating**, and **offset** will have no effect.
-      model_value (boolean):
-        Controls whether the component is visible or hidden.
       offset_x (string, number):
         Offset the badge on the x-axis.
       offset_y (string, number):
@@ -1550,21 +1553,21 @@ class VBadge(HtmlElement):
             "max",
             "width",
             "theme",
+            ("model_value", "modelValue"),
+            "location",
+            "color",
+            "floating",
+            "rounded",
+            "tile",
             ("max_height", "maxHeight"),
             ("max_width", "maxWidth"),
             ("min_height", "minHeight"),
             ("min_width", "minWidth"),
-            "location",
-            "rounded",
-            "tile",
-            "color",
             "icon",
             "bordered",
             "content",
             "dot",
-            "floating",
             "inline",
-            ("model_value", "modelValue"),
             ("offset_x", "offsetX"),
             ("offset_y", "offsetY"),
             ("text_color", "textColor"),
@@ -1587,18 +1590,36 @@ class VBanner(HtmlElement):
         Sets the width for the component.
       theme (string):
         Specify a theme for this component and all of its children.
-      stacked (boolean):
-        Forces the banner actions onto a new line. This is not applicable
-        when the banner has `lines="one"`.
-      text (string):
-        Specify content text for the component.
+      location (Anchor):
+        Specifies the component's location. Can combine by using a space
+        separated string.
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
+      density ('default', 'comfortable', 'compact'):
+        Adjusts the vertical height used by the component.
       border (string, number, boolean):
         Applies utility border classes to the component. To use it, you
         need to omit the `border-` prefix, (for example use `border-sm`
         as `border="sm"`).  Find a list of the built-in border classes
         on the [borders page](/styles/borders).
-      density ('default', 'comfortable', 'compact'):
-        Adjusts the vertical height used by the component.
+      elevation (string, number):
+        Designates an elevation applied to the component between 0 and
+        24. You can find more information on the [elevation page](/styles/elevation).
+      rounded (string, number, boolean):
+        Designates the **border-radius** applied to the component. This
+        can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
+        **circle**, and **shaped**. Find more information on available
+        border radius classes on the [Border Radius page](/styles/border-radius).
+      tile (boolean):
+        Removes any applied **border-radius** from the component.
+      stacked (boolean):
+        Forces the banner actions onto a new line. This is not applicable
+        when the banner has `lines="one"`.
+      text (string):
+        Specify content text for the component.
       max_height (string, number):
         Sets the maximum height for the component.
       max_width (string, number):
@@ -1607,35 +1628,17 @@ class VBanner(HtmlElement):
         Sets the minimum height for the component.
       min_width (string, number):
         Sets the minimum width for the component.
-      elevation (string, number):
-        Designates an elevation applied to the component between 0 and
-        24. You can find more information on the [elevation page](/styles/elevation).
-      location (Anchor):
-        Specifies the component's location. Can combine by using a space
-        separated string.
-      position ('fixed', 'relative', 'static', 'absolute', 'sticky'):
+      position ('fixed', 'relative', 'absolute', 'static', 'sticky'):
         Sets the position for the component.
       sticky (boolean):
         Applies `position: sticky` to the component with `top: 0`. You
         can find more information on the [MDN documentation for sticky
         position](https://developer.mozilla.org/en-US/docs/Web/CSS/position).
-      rounded (string, number, boolean):
-        Designates the **border-radius** applied to the component. This
-        can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
-        **circle**, and **shaped**. Find more information on available
-        border radius classes on the [Border Radius page](/styles/border-radius).
-      tile (boolean):
-        Removes any applied **border-radius** from the component.
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
       icon (enum):
         Apply a specific icon using the [v-icon](/components/icons/) component.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       avatar (string):
         Designates a specific src image to pass to the thumbnail.
@@ -1661,21 +1664,21 @@ class VBanner(HtmlElement):
             "height",
             "width",
             "theme",
+            "location",
+            "color",
+            "density",
+            "border",
+            "elevation",
+            "rounded",
+            "tile",
             "stacked",
             "text",
-            "border",
-            "density",
             ("max_height", "maxHeight"),
             ("max_width", "maxWidth"),
             ("min_height", "minHeight"),
             ("min_width", "minWidth"),
-            "elevation",
-            "location",
             "position",
             "sticky",
-            "rounded",
-            "tile",
-            "color",
             "icon",
             "avatar",
             ("bg_color", "bgColor"),
@@ -1692,20 +1695,20 @@ class VBannerActions(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-banner-actions>`_.
 
     Args:
-      density (string):
-        Adjusts the vertical height used by the component.
       color (string):
         Applies specified color to the control - supports utility colors
         (for example `success` or `purple`) or css color (`#033` or `rgba(255,
         0, 0, 0.5)`). Find a list of built-in classes on the [colors
         page](/styles/colors#material-colors).
+      density (string):
+        Adjusts the vertical height used by the component.
     """
 
     def __init__(self, children=None, **kwargs):
         super().__init__("VBannerActions", children, **kwargs)
         self._attr_names += [
-            "density",
             "color",
+            "density",
         ]
         self._event_names += []
 
@@ -1750,25 +1753,26 @@ class VBottomNavigation(HtmlElement):
         Allows one to select multiple items.
       theme (string):
         Specify a theme for this component and all of its children.
-      active (boolean):
-        Controls the **active** state of the item. This is typically
-        used to highlight the component.
-      base_color (string):
-        Sets the color of component when not focused.
+      model_value (unknown):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
+      absolute (boolean):
+        Applies **position: absolute** to the component.
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
+      density ('default', 'comfortable', 'compact'):
+        Adjusts the vertical height used by the component.
       border (string, number, boolean):
         Applies utility border classes to the component. To use it, you
         need to omit the `border-` prefix, (for example use `border-sm`
         as `border="sm"`).  Find a list of the built-in border classes
         on the [borders page](/styles/borders).
-      density ('default', 'comfortable', 'compact'):
-        Adjusts the vertical height used by the component.
       elevation (string, number):
         Designates an elevation applied to the component between 0 and
         24. You can find more information on the [elevation page](/styles/elevation).
-      selected_class (string):
-        Configure the active CSS class applied when an item is selected.
-      absolute (boolean):
-        Applies **position: absolute** to the component.
       rounded (string, number, boolean):
         Designates the **border-radius** applied to the component. This
         can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
@@ -1776,14 +1780,15 @@ class VBottomNavigation(HtmlElement):
         border radius classes on the [Border Radius page](/styles/border-radius).
       tile (boolean):
         Removes any applied **border-radius** from the component.
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
-      model_value (unknown):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
+      order (string, number):
+        Adjust the order of the component in relation to its registration order.
+      active (boolean):
+        Controls the **active** state of the item. This is typically
+        used to highlight the component.
+      base_color (string):
+        Sets the color of component when not focused.
+      selected_class (string):
+        Configure the active CSS class applied when an item is selected.
       bg_color (string):
         Applies specified color to the control's background. Used on
         components that also support the **color** prop. - supports utility
@@ -1793,8 +1798,6 @@ class VBottomNavigation(HtmlElement):
       grow (boolean):
         Force all [v-btn](/components/buttons) children to take up all
         available horizontal space.
-      order (string, number):
-        Adjust the order of the component in relation to its registration order.
       mandatory (boolean, 'force'):
         Forces at least one item to always be selected (if available).
       update_modelValue (event):
@@ -1814,20 +1817,20 @@ class VBottomNavigation(HtmlElement):
             "max",
             "multiple",
             "theme",
-            "active",
-            ("base_color", "baseColor"),
-            "border",
-            "density",
-            "elevation",
-            ("selected_class", "selectedClass"),
+            ("model_value", "modelValue"),
             "absolute",
+            "color",
+            "density",
+            "border",
+            "elevation",
             "rounded",
             "tile",
-            "color",
-            ("model_value", "modelValue"),
+            "order",
+            "active",
+            ("base_color", "baseColor"),
+            ("selected_class", "selectedClass"),
             ("bg_color", "bgColor"),
             "grow",
-            "order",
             "mandatory",
         ]
         self._event_names += [
@@ -1850,6 +1853,15 @@ class VBottomSheet(HtmlElement):
         Sets the width for the component.
       theme (string):
         Specify a theme for this component and all of its children.
+      model_value (boolean):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
+      location (Anchor):
+        Specifies the anchor point for positioning the component, using
+        directional cues to align it either horizontally, vertically,
+        or both..
+      absolute (boolean):
+        Applies **position: absolute** to the content element.
       max_height (string, number):
         Sets the maximum height for the component.
       max_width (string, number):
@@ -1858,15 +1870,6 @@ class VBottomSheet(HtmlElement):
         Sets the minimum height for the component.
       min_width (string, number):
         Sets the minimum width for the component.
-      location (Anchor):
-        Specifies the anchor point for positioning the component, using
-        directional cues to align it either horizontally, vertically,
-        or both..
-      absolute (boolean):
-        Applies **position: absolute** to the content element.
-      model_value (boolean):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
       transition (enum):
         Sets the component transition. Can be one of the [built in](/styles/transitions/)
         or custom transition.
@@ -1895,6 +1898,10 @@ class VBottomSheet(HtmlElement):
         Reduces the sheet content maximum width to 70%.
       fullscreen (boolean):
         Changes layout for fullscreen display.
+      retain_focus (boolean):
+        Tab focus will return to the first child of the dialog by default.
+        Disable this when using external tools that require focus such
+        as TinyMCE or vue-clipboard.
       scrollable (boolean):
         When set to true, expects a `v-card` and a `v-card-text` component
         with a designated height. For more information, check out the
@@ -1967,16 +1974,8 @@ class VBottomSheet(HtmlElement):
         from the target.
       stick_to_target (boolean):
         Enables the overlay content to go off-screen when scrolling.
-      viewport_margin (string, number):
-        Sets custom viewport margin for the overlay content
       scroll_strategy (ScrollStrategyFunction):
         Strategy used when the component is activate and user scrolls.
-      retain_focus (boolean):
-        Captures and keeps focus within the content element when using
-        **Tab** and **Shift**+**Tab**. Recommended to be `false` when
-        using external tools that require focus such as TinyMCE or vue-clipboard.
-      capture_focus (boolean):
-        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/focusTrap.json))
       attach (string, boolean, Element):
         Specifies which DOM element the overlay content should teleport
         to. Can be a direct element reference, querySelector string,
@@ -1992,17 +1991,18 @@ class VBottomSheet(HtmlElement):
             "height",
             "width",
             "theme",
+            ("model_value", "modelValue"),
+            "location",
+            "absolute",
             ("max_height", "maxHeight"),
             ("max_width", "maxWidth"),
             ("min_height", "minHeight"),
             ("min_width", "minWidth"),
-            "location",
-            "absolute",
-            ("model_value", "modelValue"),
             "transition",
             "activator",
             "inset",
             "fullscreen",
+            ("retain_focus", "retainFocus"),
             "scrollable",
             ("close_on_back", "closeOnBack"),
             "contained",
@@ -2026,10 +2026,7 @@ class VBottomSheet(HtmlElement):
             "origin",
             "offset",
             ("stick_to_target", "stickToTarget"),
-            ("viewport_margin", "viewportMargin"),
             ("scroll_strategy", "scrollStrategy"),
-            ("retain_focus", "retainFocus"),
-            ("capture_focus", "captureFocus"),
             "attach",
         ]
         self._event_names += [
@@ -2052,10 +2049,13 @@ class VBreadcrumbs(HtmlElement):
         children components.
 
         Enum values: [
-          (, string, (Partial<LinkProps> & { title: string; disabled: boolean }))[]
+          (  , string  , (Partial<LinkProps> & { title: string; disabled: boolean }))[]
         ]
-      active_color (string):
-        The applied color when the component is in an active state.
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
       density ('default', 'comfortable', 'compact'):
         Adjusts the vertical height used by the component.
       rounded (string, number, boolean):
@@ -2065,16 +2065,13 @@ class VBreadcrumbs(HtmlElement):
         border radius classes on the [Border Radius page](/styles/border-radius).
       tile (boolean):
         Removes any applied **border-radius** from the component.
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
+      active_color (string):
+        The applied color when the component is in an active state.
       icon (enum):
         Apply a specific icon using the [v-icon](/components/icons/) component.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       bg_color (string):
         Applies specified color to the control's background. Used on
@@ -2086,8 +2083,6 @@ class VBreadcrumbs(HtmlElement):
         Specifies the dividing character between items.
       active_class (string):
         The class applied to the component when it is in an active state.
-      item_props (boolean):
-        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VBreadcrumbs.json))
     """
 
     def __init__(self, children=None, **kwargs):
@@ -2096,16 +2091,15 @@ class VBreadcrumbs(HtmlElement):
             "tag",
             "disabled",
             "items",
-            ("active_color", "activeColor"),
+            "color",
             "density",
             "rounded",
             "tile",
-            "color",
+            ("active_color", "activeColor"),
             "icon",
             ("bg_color", "bgColor"),
             "divider",
             ("active_class", "activeClass"),
-            ("item_props", "itemProps"),
         ]
         self._event_names += []
 
@@ -2145,15 +2139,16 @@ class VBreadcrumbsItem(HtmlElement):
         Specify a title text for the component.
       disabled (boolean):
         Removes the ability to click or target the component.
-      width (string, number):
-        Sets the width for the component.
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
       active (boolean):
         Controls the **active** state of the item. This is typically
         used to highlight the component.
       active_color (string):
         The applied color when the component is in an active state.
-      max_width (string, number):
-        Sets the maximum width for the component.
       href (string):
         Designates the component as anchor and applies the **href** attribute.
       exact (boolean):
@@ -2168,11 +2163,6 @@ class VBreadcrumbsItem(HtmlElement):
         Enum values: [
           string, RouteLocationAsRelativeGeneric, RouteLocationAsPathGeneric
         ]
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
       active_class (string):
         The class applied to the component when it matches the current
         route. Find more information about the [active-class prop](https://router.vuejs.org/api/#active-class)
@@ -2186,14 +2176,12 @@ class VBreadcrumbsItem(HtmlElement):
             "tag",
             "title",
             "disabled",
-            "width",
+            "color",
             "active",
             ("active_color", "activeColor"),
-            ("max_width", "maxWidth"),
             "href",
             "exact",
             "to",
-            "color",
             ("active_class", "activeClass"),
         ]
         self._event_names += []
@@ -2233,6 +2221,31 @@ class VBtn(HtmlElement):
         Sets the width for the component.
       theme (string):
         Specify a theme for this component and all of its children.
+      location (Anchor):
+        Specifies the component's location. Can combine by using a space
+        separated string.
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
+      density ('default', 'comfortable', 'compact'):
+        Adjusts the vertical height used by the component.
+      border (string, number, boolean):
+        Applies utility border classes to the component. To use it, you
+        need to omit the `border-` prefix, (for example use `border-sm`
+        as `border="sm"`).  Find a list of the built-in border classes
+        on the [borders page](/styles/borders).
+      elevation (string, number):
+        Designates an elevation applied to the component between 0 and
+        24. You can find more information on the [elevation page](/styles/elevation).
+      rounded (string, number, boolean):
+        Designates the **border-radius** applied to the component. This
+        can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
+        **circle**, and **shaped**. Find more information on available
+        border radius classes on the [Border Radius page](/styles/border-radius).
+      tile (boolean):
+        Removes any applied **border-radius** from the component.
       active (boolean):
         Controls the **active** state of the item. This is typically
         used to highlight the component.
@@ -2245,14 +2258,14 @@ class VBtn(HtmlElement):
         slot before default content.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       append_icon (enum):
         Creates a [v-icon](/api/v-icon/) component after default content
         in the **append** slot.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       block (boolean):
         Expands the button to 100% of available space.
@@ -2267,13 +2280,6 @@ class VBtn(HtmlElement):
         Applies the [v-ripple](/directives/ripple) directive.
       text (string, number, boolean):
         Specify content text for the component.
-      border (string, number, boolean):
-        Applies utility border classes to the component. To use it, you
-        need to omit the `border-` prefix, (for example use `border-sm`
-        as `border="sm"`).  Find a list of the built-in border classes
-        on the [borders page](/styles/borders).
-      density ('default', 'comfortable', 'compact'):
-        Adjusts the vertical height used by the component.
       max_height (string, number):
         Sets the maximum height for the component.
       max_width (string, number):
@@ -2282,9 +2288,6 @@ class VBtn(HtmlElement):
         Sets the minimum height for the component.
       min_width (string, number):
         Sets the minimum width for the component.
-      elevation (string, number):
-        Designates an elevation applied to the component between 0 and
-        24. You can find more information on the [elevation page](/styles/elevation).
       selected_class (string):
         Configure the active CSS class applied when an item is selected.
       loading (string, boolean):
@@ -2294,18 +2297,8 @@ class VBtn(HtmlElement):
         **warning**, **error**) or a Boolean which uses the component
         **color** (set by color prop - if it's supported by the component)
         or the primary color.
-      location (Anchor):
-        Specifies the component's location. Can combine by using a space
-        separated string.
-      position ('fixed', 'relative', 'static', 'absolute', 'sticky'):
+      position ('fixed', 'relative', 'absolute', 'static', 'sticky'):
         Sets the position for the component.
-      rounded (string, number, boolean):
-        Designates the **border-radius** applied to the component. This
-        can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
-        **circle**, and **shaped**. Find more information on available
-        border radius classes on the [Border Radius page](/styles/border-radius).
-      tile (boolean):
-        Removes any applied **border-radius** from the component.
       href (string):
         Designates the component as anchor and applies the **href** attribute.
       exact (boolean):
@@ -2320,11 +2313,6 @@ class VBtn(HtmlElement):
         Enum values: [
           string, RouteLocationAsRelativeGeneric, RouteLocationAsPathGeneric
         ]
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
       variant ('flat', 'text', 'elevated', 'tonal', 'outlined', 'plain'):
         Applies a distinct style to the component.
       icon (enum):
@@ -2332,7 +2320,7 @@ class VBtn(HtmlElement):
         component. The button will become _round_.
 
         Enum values: [
-          boolean, string, (string, [string, number])[], js_fn, FunctionalComponent
+          boolean, string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       spaced ('start', 'end', 'both'):
         Extends content to the edges to move main content from prepend and append slots.
@@ -2353,6 +2341,13 @@ class VBtn(HtmlElement):
             "value",
             "width",
             "theme",
+            "location",
+            "color",
+            "density",
+            "border",
+            "elevation",
+            "rounded",
+            "tile",
             "active",
             ("active_color", "activeColor"),
             ("base_color", "baseColor"),
@@ -2364,23 +2359,16 @@ class VBtn(HtmlElement):
             "stacked",
             "ripple",
             "text",
-            "border",
-            "density",
             ("max_height", "maxHeight"),
             ("max_width", "maxWidth"),
             ("min_height", "minHeight"),
             ("min_width", "minWidth"),
-            "elevation",
             ("selected_class", "selectedClass"),
             "loading",
-            "location",
             "position",
-            "rounded",
-            "tile",
             "href",
             "exact",
             "to",
-            "color",
             "variant",
             "icon",
             "spaced",
@@ -2400,15 +2388,18 @@ class VBtnGroup(HtmlElement):
         Specify a custom tag used on the root element.
       theme (string):
         Specify a theme for this component and all of its children.
-      base_color (string):
-        Sets the color of component when not focused.
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
+      density ('default', 'comfortable', 'compact'):
+        Adjusts the vertical height used by the component.
       border (string, number, boolean):
         Applies utility border classes to the component. To use it, you
         need to omit the `border-` prefix, (for example use `border-sm`
         as `border="sm"`).  Find a list of the built-in border classes
         on the [borders page](/styles/borders).
-      density ('default', 'comfortable', 'compact'):
-        Adjusts the vertical height used by the component.
       elevation (string, number):
         Designates an elevation applied to the component between 0 and
         24. You can find more information on the [elevation page](/styles/elevation).
@@ -2419,11 +2410,8 @@ class VBtnGroup(HtmlElement):
         border radius classes on the [Border Radius page](/styles/border-radius).
       tile (boolean):
         Removes any applied **border-radius** from the component.
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
+      base_color (string):
+        Sets the color of component when not focused.
       variant ('flat', 'text', 'elevated', 'tonal', 'outlined', 'plain'):
         Applies a distinct style to the component.
       divided (boolean):
@@ -2437,13 +2425,13 @@ class VBtnGroup(HtmlElement):
         self._attr_names += [
             "tag",
             "theme",
-            ("base_color", "baseColor"),
-            "border",
+            "color",
             "density",
+            "border",
             "elevation",
             "rounded",
             "tile",
-            "color",
+            ("base_color", "baseColor"),
             "variant",
             "divided",
             "direction",
@@ -2467,34 +2455,34 @@ class VBtnToggle(HtmlElement):
         Allows one to select multiple items.
       theme (string):
         Specify a theme for this component and all of its children.
-      base_color (string):
-        Sets the color of component when not focused.
-      border (string, number, boolean):
-        Applies utility border classes to the component. To use it, you
-        need to omit the `border-` prefix, (for example use `border-sm`
-        as `border="sm"`).  Find a list of the built-in border classes
-        on the [borders page](/styles/borders).
-      density ('default', 'comfortable', 'compact'):
-        Adjusts the vertical height used by the component.
-      elevation (string, number):
-        Designates an elevation applied to the component between 0 and
-        24. You can find more information on the [elevation page](/styles/elevation).
-      selected_class (string):
-        Configure the active CSS class applied when an item is selected.
-      rounded (string, number, boolean):
-        Round edge buttons.
-      tile (boolean):
-        Removes the component's border-radius.
+      model_value (unknown):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
       color (string):
         Applies specified color to the control - supports utility colors
         (for example `success` or `purple`) or css color (`#033` or `rgba(255,
         0, 0, 0.5)`). Find a list of built-in classes on the [colors
         page](/styles/colors#material-colors).
+      density ('default', 'comfortable', 'compact'):
+        Adjusts the vertical height used by the component.
+      border (string, number, boolean):
+        Applies utility border classes to the component. To use it, you
+        need to omit the `border-` prefix, (for example use `border-sm`
+        as `border="sm"`).  Find a list of the built-in border classes
+        on the [borders page](/styles/borders).
+      elevation (string, number):
+        Designates an elevation applied to the component between 0 and
+        24. You can find more information on the [elevation page](/styles/elevation).
+      rounded (string, number, boolean):
+        Round edge buttons.
+      tile (boolean):
+        Removes the component's border-radius.
+      base_color (string):
+        Sets the color of component when not focused.
+      selected_class (string):
+        Configure the active CSS class applied when an item is selected.
       variant ('flat', 'text', 'elevated', 'tonal', 'outlined', 'plain'):
         Applies a distinct style to the component.
-      model_value (unknown):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
       mandatory (boolean, 'force'):
         Forces at least one item to always be selected (if available).
       divided (boolean):
@@ -2513,16 +2501,16 @@ class VBtnToggle(HtmlElement):
             "max",
             "multiple",
             "theme",
-            ("base_color", "baseColor"),
-            "border",
+            ("model_value", "modelValue"),
+            "color",
             "density",
+            "border",
             "elevation",
-            ("selected_class", "selectedClass"),
             "rounded",
             "tile",
-            "color",
+            ("base_color", "baseColor"),
+            ("selected_class", "selectedClass"),
             "variant",
-            ("model_value", "modelValue"),
             "mandatory",
             "divided",
             "direction",
@@ -2547,6 +2535,9 @@ class VCalendar(HtmlElement):
         Enum values: [
           'category', 'day', 'month', 'week', '4day', 'custom-weekly', 'custom-daily'
         ]
+      model_value (string, number, Date):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
       start (string, number, Date):
         The starting date on the calendar (inclusive) in the format of
         `YYYY-MM-DD`. This may be ignored depending on the `type` of
@@ -2555,9 +2546,6 @@ class VCalendar(HtmlElement):
         The ending date on the calendar (inclusive) in the format of
         `YYYY-MM-DD`. This may be ignored depending on the `type` of
         the calendar.
-      model_value (string, number, Date):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
       category_days (string, number):
         The number of days to render in the `category` view.
       categories (enum):
@@ -2568,9 +2556,9 @@ class VCalendar(HtmlElement):
         is true.
 
         Enum values: [
-          string, (string, { name: string; categoryName: string; [string]: any })[]
+          string, (string , { name: string; categoryName: string; [string]: any })[]
         ]
-      category_text (string, ((      category: string, js_fn):
+      category_text (string, js_fn):
         If categories is a list of objects, you can use this to determine
         what property to print out as the category text on the calendar.
         You can provide a function to do some logic or just define the
@@ -2593,13 +2581,6 @@ class VCalendar(HtmlElement):
         through Friday only, a value of `[1, 2, 3, 4, 5]` can be used.
         To display a week starting on Monday a value of `[1, 2, 3, 4,
         5, 6, 0]` can be used.
-      first_day_of_week (string, number):
-        Sets the first day of the week, starting with 0 for Sunday. (Note:
-        not guaranteed to work when using custom date adapters.)
-      first_day_of_year (string, number):
-        Sets the day that determines the first week of the year, starting
-        with 0 for Sunday. For ISO 8601 this should be 4. (Note: not
-        guaranteed to work when using custom date adapters.)
       weekday_format (CalendarTimestamp):
         Formats day of the week string that appears in the header to specified locale
       day_format (CalendarTimestamp):
@@ -2661,7 +2642,7 @@ class VCalendar(HtmlElement):
       [`${string}_date`] (event):
         Any event on the day of the month link. The second argument is
         the day & time object.
-      [`${string}_dayCategory`] (event):
+      [`${string}_day_category`] (event):
         Any event on a day in the `category` view. The second argument
         is the day object.
       [`${string}_day`] (event):
@@ -2674,7 +2655,7 @@ class VCalendar(HtmlElement):
       [`${string}_more`] (event):
         Any event on the `X more` button on views with too many events
         in a day. The second argument is the day & time object.
-      [`${string}_timeCategory`] (event):
+      [`${string}_time_category`] (event):
         Any event at a specific time in the `category` view. The second
         argument is the day & time object.
       [`${string}_time`] (event):
@@ -2686,9 +2667,9 @@ class VCalendar(HtmlElement):
         super().__init__("VCalendar", children, **kwargs)
         self._attr_names += [
             "type",
+            ("model_value", "modelValue"),
             "start",
             "end",
-            ("model_value", "modelValue"),
             ("category_days", "categoryDays"),
             "categories",
             ("category_text", "categoryText"),
@@ -2697,8 +2678,6 @@ class VCalendar(HtmlElement):
             ("category_show_all", "categoryShowAll"),
             ("category_for_invalid", "categoryForInvalid"),
             "weekdays",
-            ("first_day_of_week", "firstDayOfWeek"),
-            ("first_day_of_year", "firstDayOfYear"),
             ("weekday_format", "weekdayFormat"),
             ("day_format", "dayFormat"),
             "locale",
@@ -2721,12 +2700,12 @@ class VCalendar(HtmlElement):
         ]
         self._event_names += [
             ("[`${string}_date`]", "[`${string}:date`]"),
-            ("[`${string}_dayCategory`]", "[`${string}:dayCategory`]"),
+            ("[`${string}_day_category`]", "[`${string}:day-category`]"),
             ("[`${string}_day`]", "[`${string}:day`]"),
             ("[`${string}_event`]", "[`${string}:event`]"),
             ("[`${string}_interval`]", "[`${string}:interval`]"),
             ("[`${string}_more`]", "[`${string}:more`]"),
-            ("[`${string}_timeCategory`]", "[`${string}:timeCategory`]"),
+            ("[`${string}_time_category`]", "[`${string}:time-category`]"),
             ("[`${string}_time`]", "[`${string}:time`]"),
         ]
 
@@ -2759,30 +2738,50 @@ class VCard(HtmlElement):
         Sets the width for the component.
       theme (string):
         Specify a theme for this component and all of its children.
+      image (string):
+        Apply a specific background image to the component.
+      location (Anchor):
+        Specifies the component's location. Can combine by using a space
+        separated string.
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
+      density ('default', 'comfortable', 'compact'):
+        Adjusts the vertical height used by the component.
+      border (string, number, boolean):
+        Applies utility border classes to the component. To use it, you
+        need to omit the `border-` prefix, (for example use `border-sm`
+        as `border="sm"`).  Find a list of the built-in border classes
+        on the [borders page](/styles/borders).
+      elevation (string, number):
+        Designates an elevation applied to the component between 0 and
+        24. You can find more information on the [elevation page](/styles/elevation).
+      rounded (string, number, boolean):
+        Designates the **border-radius** applied to the component. This
+        can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
+        **circle**, and **shaped**. Find more information on available
+        border radius classes on the [Border Radius page](/styles/border-radius).
+      tile (boolean):
+        Removes any applied **border-radius** from the component.
       prepend_icon (enum):
         Prepends a [v-icon](/components/icons/) component to the header.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       append_icon (enum):
         Creates a [v-icon](/api/v-icon/) component after default content
         in the **append** slot.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       ripple (boolean, { class: string; keys: string[] }):
         Applies the [v-ripple](/directives/ripple) directive.
       text (string, number, boolean):
         Specify content text for the component.
-      border (string, number, boolean):
-        Applies utility border classes to the component. To use it, you
-        need to omit the `border-` prefix, (for example use `border-sm`
-        as `border="sm"`).  Find a list of the built-in border classes
-        on the [borders page](/styles/borders).
-      density ('default', 'comfortable', 'compact'):
-        Adjusts the vertical height used by the component.
       max_height (string, number):
         Sets the maximum height for the component.
       max_width (string, number):
@@ -2791,9 +2790,6 @@ class VCard(HtmlElement):
         Sets the minimum height for the component.
       min_width (string, number):
         Sets the minimum width for the component.
-      elevation (string, number):
-        Designates an elevation applied to the component between 0 and
-        24. You can find more information on the [elevation page](/styles/elevation).
       loading (string, boolean):
         Displays linear progress bar. Can either be a String which specifies
         which color is applied to the progress bar (any material color
@@ -2801,18 +2797,8 @@ class VCard(HtmlElement):
         **warning**, **error**) or a Boolean which uses the component
         **color** (set by color prop - if it's supported by the component)
         or the primary color.
-      location (Anchor):
-        Specifies the component's location. Can combine by using a space
-        separated string.
-      position ('fixed', 'relative', 'static', 'absolute', 'sticky'):
+      position ('fixed', 'relative', 'absolute', 'static', 'sticky'):
         Sets the position for the component.
-      rounded (string, number, boolean):
-        Designates the **border-radius** applied to the component. This
-        can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
-        **circle**, and **shaped**. Find more information on available
-        border radius classes on the [Border Radius page](/styles/border-radius).
-      tile (boolean):
-        Removes any applied **border-radius** from the component.
       href (string):
         Designates the component as anchor and applies the **href** attribute.
       exact (boolean):
@@ -2827,15 +2813,8 @@ class VCard(HtmlElement):
         Enum values: [
           string, RouteLocationAsRelativeGeneric, RouteLocationAsPathGeneric
         ]
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
       variant ('flat', 'text', 'elevated', 'tonal', 'outlined', 'plain'):
         Applies a distinct style to the component.
-      image (string):
-        Apply a specific background image to the component.
       subtitle (string, number, boolean):
         Specify a subtitle text for the component.
       append_avatar (string):
@@ -2861,28 +2840,28 @@ class VCard(HtmlElement):
             "height",
             "width",
             "theme",
+            "image",
+            "location",
+            "color",
+            "density",
+            "border",
+            "elevation",
+            "rounded",
+            "tile",
             ("prepend_icon", "prependIcon"),
             ("append_icon", "appendIcon"),
             "ripple",
             "text",
-            "border",
-            "density",
             ("max_height", "maxHeight"),
             ("max_width", "maxWidth"),
             ("min_height", "minHeight"),
             ("min_width", "minWidth"),
-            "elevation",
             "loading",
-            "location",
             "position",
-            "rounded",
-            "tile",
             "href",
             "exact",
             "to",
-            "color",
             "variant",
-            "image",
             "subtitle",
             ("append_avatar", "appendAvatar"),
             "hover",
@@ -2919,22 +2898,22 @@ class VCardItem(HtmlElement):
         Specify a custom tag used on the root element.
       title (string, number, boolean):
         Specify a title text for the component.
+      density ('default', 'comfortable', 'compact'):
+        Adjusts the vertical height used by the component.
       prepend_icon (enum):
         Creates a [v-icon](/api/v-icon/) component in the **prepend**
         slot before default content.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       append_icon (enum):
         Creates a [v-icon](/api/v-icon/) component after default content
         in the **append** slot.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
-      density ('default', 'comfortable', 'compact'):
-        Adjusts the vertical height used by the component.
       subtitle (string, number, boolean):
         Specify a subtitle text for the component.
       append_avatar (string):
@@ -2950,9 +2929,9 @@ class VCardItem(HtmlElement):
         self._attr_names += [
             "tag",
             "title",
+            "density",
             ("prepend_icon", "prependIcon"),
             ("append_icon", "appendIcon"),
-            "density",
             "subtitle",
             ("append_avatar", "appendAvatar"),
             ("prepend_avatar", "prependAvatar"),
@@ -3040,16 +3019,16 @@ class VCarousel(HtmlElement):
         Specify a theme for this component and all of its children.
       cycle (boolean):
         Determines if the carousel should cycle through images.
-      selected_class (string):
-        Configure the active CSS class applied when an item is selected.
+      model_value (unknown):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
       color (string):
         Applies a color to the navigation dots - supports utility colors
         (for example `success` or `purple`) or css color (`#033` or `rgba(255,
         0, 0, 0.5)`). Find a list of built-in classes on the [colors
         page](/styles/colors#material-colors).
-      model_value (unknown):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
+      selected_class (string):
+        Configure the active CSS class applied when an item is selected.
       mandatory (boolean, 'force'):
         Forces at least one item to always be selected (if available).
       direction ('horizontal', 'vertical'):
@@ -3060,7 +3039,7 @@ class VCarousel(HtmlElement):
         Sets icon for carousel delimiter.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       hide_delimiters (boolean):
         Hides the carousel's bottom delimiters.
@@ -3072,13 +3051,13 @@ class VCarousel(HtmlElement):
         The displayed icon for forcing pagination to the next item.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       prev_icon (enum):
         The displayed icon for forcing pagination to the previous item.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       show_arrows (string, boolean):
         Displays arrows for next/previous navigation.
@@ -3106,9 +3085,9 @@ class VCarousel(HtmlElement):
             "height",
             "theme",
             "cycle",
-            ("selected_class", "selectedClass"),
-            "color",
             ("model_value", "modelValue"),
+            "color",
+            ("selected_class", "selectedClass"),
             "mandatory",
             "direction",
             "interval",
@@ -3156,6 +3135,20 @@ class VCarouselItem(HtmlElement):
         Sets the width for the component.
       draggable (boolean, 'true', 'false'):
         Controls the `draggable` behavior of the image. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/draggable).
+      absolute (boolean):
+        Applies position: absolute to the component.
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
+      rounded (string, number, boolean):
+        Designates the **border-radius** applied to the component. This
+        can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
+        **circle**, and **shaped**. Find more information on available
+        border radius classes on the [Border Radius page](/styles/border-radius).
+      tile (boolean):
+        Removes any applied **border-radius** from the component.
       max_height (string, number):
         Sets the maximum height for the component.
       max_width (string, number):
@@ -3169,20 +3162,6 @@ class VCarouselItem(HtmlElement):
       position (string):
         Applies [object-position](https://developer.mozilla.org/en-US/docs/Web/CSS/object-position)
         styles to the image and placeholder elements.
-      absolute (boolean):
-        Applies position: absolute to the component.
-      rounded (string, number, boolean):
-        Designates the **border-radius** applied to the component. This
-        can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
-        **circle**, and **shaped**. Find more information on available
-        border radius classes on the [Border Radius page](/styles/border-radius).
-      tile (boolean):
-        Removes any applied **border-radius** from the component.
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
       inline (boolean):
         Display as an inline element instead of a block, also disables flex-grow.
       transition (string, boolean):
@@ -3240,16 +3219,16 @@ class VCarouselItem(HtmlElement):
             "value",
             "width",
             "draggable",
+            "absolute",
+            "color",
+            "rounded",
+            "tile",
             ("max_height", "maxHeight"),
             ("max_width", "maxWidth"),
             ("min_height", "minHeight"),
             ("min_width", "minWidth"),
             ("selected_class", "selectedClass"),
             "position",
-            "absolute",
-            "rounded",
-            "tile",
-            "color",
             "inline",
             "transition",
             ("content_class", "contentClass"),
@@ -3298,39 +3277,39 @@ class VCheckbox(HtmlElement):
         Sets the DOM id on the component.
       theme (string):
         Specify a theme for this component and all of its children.
+      model_value (unknown):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
+      density ('default', 'comfortable', 'compact'):
+        Adjusts the vertical height used by the component.
       base_color (string):
         Sets the color of the input when it is not focused.
       prepend_icon (enum):
         Prepends an icon to the component, uses the same syntax as `v-icon`.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       append_icon (enum):
         Creates a [v-icon](/api/v-icon/) component after default content
         in the **append** slot.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       readonly (boolean):
         Puts input in readonly state.
       ripple (boolean, { class: string; keys: string[] }):
         Applies the [v-ripple](/directives/ripple) directive.
-      density ('default', 'comfortable', 'compact'):
-        Adjusts the vertical height used by the component.
       max_width (string, number):
         Sets the maximum width for the component.
       min_width (string, number):
         Sets the minimum width for the component.
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
-      model_value (unknown):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
       direction ('horizontal', 'vertical'):
         Changes the direction of the input.
       messages (string, string[]):
@@ -3356,17 +3335,12 @@ class VCheckbox(HtmlElement):
         the **rules** prop. This field will not trigger validation.
       max_errors (string, number):
         Control the maximum number of shown errors from validation.
-      rules (enum):
+      rules (js_fn):
         Accepts a mixed array of types `function`, `boolean` and `string`.
         Functions pass an input value as an argument and must return
         either `true` / `false` or a `string` containing an error message.
         The input field will enter an error state if a function returns
         (or any value in the array contains) `false` or is a `string`.
-
-        Enum values: [
-          (, string, boolean, PromiseLike<ValidationResult>, js_fn, false,
-          true), js_fn, [string, any, string])[]
-        ]
       validate_on (enum):
         Change what type of event triggers validation to run.
 
@@ -3389,7 +3363,7 @@ class VCheckbox(HtmlElement):
         The icon used when in an indeterminate state.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       true_value (any):
         Sets value for truthy state.
@@ -3401,15 +3375,15 @@ class VCheckbox(HtmlElement):
         The icon used when inactive.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       true_icon (enum):
         The icon used when active.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
-      value_comparator (((a: any, b: any, recursionCache: { delete: (key: WeakKey) => boolean; get: (key: WeakKey) => any; has: (key: WeakKey) => boolean; set: (key: WeakKey, value: any) => WeakMap<WeakKey, any>; __@toStringTag@3729: string }) => boolean)):
+      value_comparator ((a: any, b: any) => boolean):
         Apply a custom comparison algorithm to compare **model-value**
         and values contains in the **items** prop.
       update_modelValue (event):
@@ -3436,16 +3410,16 @@ class VCheckbox(HtmlElement):
             "width",
             "id",
             "theme",
+            ("model_value", "modelValue"),
+            "color",
+            "density",
             ("base_color", "baseColor"),
             ("prepend_icon", "prependIcon"),
             ("append_icon", "appendIcon"),
             "readonly",
             "ripple",
-            "density",
             ("max_width", "maxWidth"),
             ("min_width", "minWidth"),
-            "color",
-            ("model_value", "modelValue"),
             "direction",
             "messages",
             ("center_affix", "centerAffix"),
@@ -3506,29 +3480,29 @@ class VCheckboxBtn(HtmlElement):
         Sets the DOM id on the component.
       theme (string):
         Specify a theme for this component and all of its children.
+      model_value (unknown):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
+      density ('default', 'comfortable', 'compact'):
+        Adjusts the vertical height used by the component.
       base_color (string):
         Sets the color of the input when it is not focused.
       readonly (boolean):
         Puts input in readonly state.
       ripple (boolean, { class: string; keys: string[] }):
         Applies the [v-ripple](/directives/ripple) directive.
-      density ('default', 'comfortable', 'compact'):
-        Adjusts the vertical height used by the component.
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
       inline (boolean):
         Puts children inputs into a row.
-      model_value (unknown):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
       indeterminate_icon (enum):
         Icon used when the component is in an indeterminate state.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       true_value (any):
         Sets value for truthy state.
@@ -3540,15 +3514,15 @@ class VCheckboxBtn(HtmlElement):
         The icon used when inactive.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       true_icon (enum):
         The icon used when active.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
-      value_comparator (((a: any, b: any, recursionCache: { delete: (key: WeakKey) => boolean; get: (key: WeakKey) => any; has: (key: WeakKey) => boolean; set: (key: WeakKey, value: any) => WeakMap<WeakKey, any>; __@toStringTag@3729: string }) => boolean)):
+      value_comparator ((a: any, b: any) => boolean):
         Apply a custom comparison algorithm to compare **model-value**
         and values contains in the **items** prop.
       update_modelValue (event):
@@ -3570,13 +3544,13 @@ class VCheckboxBtn(HtmlElement):
             "value",
             "id",
             "theme",
+            ("model_value", "modelValue"),
+            "color",
+            "density",
             ("base_color", "baseColor"),
             "readonly",
             "ripple",
-            "density",
-            "color",
             "inline",
-            ("model_value", "modelValue"),
             ("indeterminate_icon", "indeterminateIcon"),
             ("true_value", "trueValue"),
             ("false_value", "falseValue"),
@@ -3623,38 +3597,24 @@ class VChip(HtmlElement):
         Makes the chip draggable.
       theme (string):
         Specify a theme for this component and all of its children.
-      base_color (string):
-        Sets the color of component when not focused.
-      prepend_icon (enum):
-        Creates a [v-icon](/api/v-icon/) component in the **prepend**
-        slot before default content.
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
-      append_icon (enum):
-        Creates a [v-icon](/api/v-icon/) component after default content
-        in the **append** slot.
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
-      ripple (boolean, { class: string; keys: string[] }):
-        Applies the [v-ripple](/directives/ripple) directive.
-      text (string, number, boolean):
-        Specify content text for the component.
+      model_value (boolean):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
+      density ('default', 'comfortable', 'compact'):
+        Adjusts the vertical height used by the component.
       border (string, number, boolean):
         Applies utility border classes to the component. To use it, you
         need to omit the `border-` prefix, (for example use `border-sm`
         as `border="sm"`).  Find a list of the built-in border classes
         on the [borders page](/styles/borders).
-      density ('default', 'comfortable', 'compact'):
-        Adjusts the vertical height used by the component.
       elevation (string, number):
         Designates an elevation applied to the component between 0 and
         24. You can find more information on the [elevation page](/styles/elevation).
-      selected_class (string):
-        Configure the active CSS class applied when an item is selected.
       rounded (string, number, boolean):
         Designates the **border-radius** applied to the component. This
         can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
@@ -3662,6 +3622,28 @@ class VChip(HtmlElement):
         border radius classes on the [Border Radius page](/styles/border-radius).
       tile (boolean):
         Removes any applied **border-radius** from the component.
+      base_color (string):
+        Sets the color of component when not focused.
+      prepend_icon (enum):
+        Creates a [v-icon](/api/v-icon/) component in the **prepend**
+        slot before default content.
+
+        Enum values: [
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
+        ]
+      append_icon (enum):
+        Creates a [v-icon](/api/v-icon/) component after default content
+        in the **append** slot.
+
+        Enum values: [
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
+        ]
+      ripple (boolean, { class: string; keys: string[] }):
+        Applies the [v-ripple](/directives/ripple) directive.
+      text (string, number, boolean):
+        Specify content text for the component.
+      selected_class (string):
+        Configure the active CSS class applied when an item is selected.
       href (string):
         Designates the component as anchor and applies the **href** attribute.
       exact (boolean):
@@ -3676,16 +3658,8 @@ class VChip(HtmlElement):
         Enum values: [
           string, RouteLocationAsRelativeGeneric, RouteLocationAsPathGeneric
         ]
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
       variant ('flat', 'text', 'elevated', 'tonal', 'outlined', 'plain'):
         Applies a distinct style to the component.
-      model_value (boolean):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
       active_class (string):
         The class applied to the component when it matches the current
         route. Find more information about the [active-class prop](https://router.vuejs.org/api/#active-class)
@@ -3702,7 +3676,7 @@ class VChip(HtmlElement):
         Change the default icon used for **close** chips.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       close_label (string):
         Text used for *aria-label* on the close button in **close** chips.
@@ -3711,7 +3685,7 @@ class VChip(HtmlElement):
         Change the default icon used for **filter** chips.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       pill (boolean):
         Remove `v-avatar` padding.
@@ -3736,23 +3710,23 @@ class VChip(HtmlElement):
             "value",
             "draggable",
             "theme",
+            ("model_value", "modelValue"),
+            "color",
+            "density",
+            "border",
+            "elevation",
+            "rounded",
+            "tile",
             ("base_color", "baseColor"),
             ("prepend_icon", "prependIcon"),
             ("append_icon", "appendIcon"),
             "ripple",
             "text",
-            "border",
-            "density",
-            "elevation",
             ("selected_class", "selectedClass"),
-            "rounded",
-            "tile",
             "href",
             "exact",
             "to",
-            "color",
             "variant",
-            ("model_value", "modelValue"),
             ("active_class", "activeClass"),
             ("append_avatar", "appendAvatar"),
             ("prepend_avatar", "prependAvatar"),
@@ -3792,21 +3766,21 @@ class VChipGroup(HtmlElement):
         Allows one to select multiple items.
       theme (string):
         Specify a theme for this component and all of its children.
-      base_color (string):
-        Sets the color of component when not focused. Recommended with
-        `color` or `filter` to properly highlight selected items.
-      selected_class (string):
-        Configure the active CSS class applied when an item is selected.
+      model_value (unknown):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
       color (string):
         Applies specified color to the control - supports utility colors
         (for example `success` or `purple`) or css color (`#033` or `rgba(255,
         0, 0, 0.5)`). Find a list of built-in classes on the [colors
         page](/styles/colors#material-colors).
+      base_color (string):
+        Sets the color of component when not focused. Recommended with
+        `color` or `filter` to properly highlight selected items.
+      selected_class (string):
+        Configure the active CSS class applied when an item is selected.
       variant ('flat', 'text', 'elevated', 'tonal', 'outlined', 'plain'):
         Applies a distinct style to the component.
-      model_value (unknown):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
       mobile (boolean):
         Determines the display mode of the component. If true, the component
         will be displayed in mobile mode. If false, the component will
@@ -3826,23 +3800,21 @@ class VChipGroup(HtmlElement):
         Specify the icon to use for the next icon.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       prev_icon (enum):
         Specify the icon to use for the prev icon.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       show_arrows (string, boolean):
         Force the display of the pagination arrows.
-      value_comparator (((a: any, b: any, recursionCache: { delete: (key: WeakKey) => boolean; get: (key: WeakKey) => any; has: (key: WeakKey) => boolean; set: (key: WeakKey, value: any) => WeakMap<WeakKey, any>; __@toStringTag@3729: string }) => boolean)):
+      value_comparator ((a: any, b: any) => boolean):
         Apply a custom comparison algorithm to compare **model-value**
         and values contains in the **items** prop.
       center_active (boolean):
         Forces the selected chip to be centered.
-      scroll_to_active (boolean):
-        Keeps the last active element visible when resizing the scrollable container.
       update_modelValue (event):
         Event that is emitted when the component's model changes.
     """
@@ -3857,11 +3829,11 @@ class VChipGroup(HtmlElement):
             "max",
             "multiple",
             "theme",
+            ("model_value", "modelValue"),
+            "color",
             ("base_color", "baseColor"),
             ("selected_class", "selectedClass"),
-            "color",
             "variant",
-            ("model_value", "modelValue"),
             "mobile",
             ("mobile_breakpoint", "mobileBreakpoint"),
             "mandatory",
@@ -3873,7 +3845,6 @@ class VChipGroup(HtmlElement):
             ("show_arrows", "showArrows"),
             ("value_comparator", "valueComparator"),
             ("center_active", "centerActive"),
-            ("scroll_to_active", "scrollToActive"),
         ]
         self._event_names += [
             ("update_modelValue", "update:modelValue"),
@@ -3892,7 +3863,7 @@ class VClassIcon(HtmlElement):
         Apply a specific icon using the [v-icon](/components/icons/) component.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
     """
 
@@ -3931,6 +3902,9 @@ class VCol(HtmlElement):
     Args:
       tag (string, js_fn, FunctionalComponent):
         Specify a custom tag used on the root element.
+      order (string, number):
+        Sets the default [order](https://developer.mozilla.org/en-US/docs/Web/CSS/order)
+        for the column.
       sm (string, number, boolean):
         Changes the number of columns on small and greater breakpoints.
       md (string, number, boolean):
@@ -3941,9 +3915,6 @@ class VCol(HtmlElement):
         Changes the number of columns on extra large and greater breakpoints.
       xxl (string, number, boolean):
         Changes the number of columns on extra extra large and greater breakpoints.
-      order (string, number):
-        Sets the default [order](https://developer.mozilla.org/en-US/docs/Web/CSS/order)
-        for the column.
       offset (string, number):
         Sets the default offset for the column.
       cols (string, number, boolean):
@@ -3980,12 +3951,12 @@ class VCol(HtmlElement):
         super().__init__("VCol", children, **kwargs)
         self._attr_names += [
             "tag",
+            "order",
             "sm",
             "md",
             "lg",
             "xl",
             "xxl",
-            "order",
             "offset",
             "cols",
             ("offset_sm", "offsetSm"),
@@ -4009,58 +3980,27 @@ class VColorInput(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-color-input>`_.
 
     Args:
-      title (string):
-        Specify a title text for the component.
       flat (boolean):
         Removes box shadow when using a variant with elevation.
-      border (string, number, boolean):
-        Applies utility border classes to the component. To use it, you
-        need to omit the `border-` prefix, (for example use `border-sm`
-        as `border="sm"`).  Find a list of the built-in border classes
-        on the [borders page](/styles/borders).
-      type (string):
-        Sets input type.
-      model_value (string, Record<string, unknown>):
-        Represents the committed v-model value
-      error (boolean):
-        Puts the input in a manual error state.
-      reverse (boolean):
-        Reverses the orientation.
-      density ('default', 'comfortable', 'compact'):
-        Adjusts the vertical height used by the component.
-      max_width (string, number):
-        Sets the maximum width for the component.
-      min_width (string, number):
-        Sets the minimum width for the component.
-      width (string, number):
-        Sets the width of the color picker.
-      elevation (string, number):
-        Designates an elevation applied to the component between 0 and
-        24. You can find more information on the [elevation page](/styles/elevation).
-      position ('fixed', 'static', 'relative', 'absolute', 'sticky'):
-        Sets the position for the component.
-      rounded (string, number, boolean):
-        Adds a border radius to the input.
-      tile (boolean):
-        Removes any applied **border-radius** from the component.
       tag (string, js_fn, FunctionalComponent):
         Specify a custom tag used on the root element.
-      theme (string):
-        Specify a theme for this component and all of its children.
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
-      variant (enum):
-        Applies a distinct style to the component.
-
-        Enum values: [
-          'outlined', 'plain', 'underlined', 'filled', 'solo', 'solo-inverted',
-          'solo-filled'
-        ]
+      type (string):
+        Sets input type.
+      reverse (boolean):
+        Reverses the orientation.
       name (string):
         Sets the component's name attribute.
+      mode ('rgb', 'rgba', 'hsl', 'hsla', 'hex', 'hexa'):
+        The current selected input type. Syncable with `v-model:mode`.
+      error (boolean):
+        Puts the input in a manual error state.
+      details (boolean):
+        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VField.json))
+      label (string):
+        Sets the text of the [v-label](/api/v-label/) or [v-field-label](/api/v-field-label/)
+        component.
+      title (string):
+        Specify a title text for the component.
       autocomplete (string):
         Helps influence browser's suggestions. Special value **suppress**
         manipulates fields `name` attribute while **off** relies on browser's
@@ -4068,8 +4008,12 @@ class VColorInput(HtmlElement):
         to the native `autocomplete` on the underlying element.
       disabled (boolean):
         Removes the ability to click or target the input.
+      height (string, number):
+        Sets the height for the component.
       placeholder (string):
         Sets the input’s placeholder text.
+      width (string, number):
+        Sets the width of the color picker.
       id (string):
         Sets the DOM id on the component.
       prefix (string):
@@ -4078,35 +4022,91 @@ class VColorInput(HtmlElement):
         The role attribute applied to the input.
       autofocus (boolean):
         Enables autofocus.
-      label (string):
-        Sets the text of the [v-label](/api/v-label/) or [v-field-label](/api/v-field-label/)
-        component.
+      theme (string):
+        Specify a theme for this component and all of its children.
+      model_value (string, Record<string, unknown>):
+        Represents the committed v-model value
+      location (Anchor):
+        Specifies the component's location. Can combine by using a space
+        separated string.
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
+      density ('default', 'comfortable', 'compact'):
+        Adjusts the vertical height used by the component.
+      border (string, number, boolean):
+        Applies utility border classes to the component. To use it, you
+        need to omit the `border-` prefix, (for example use `border-sm`
+        as `border="sm"`).  Find a list of the built-in border classes
+        on the [borders page](/styles/borders).
+      elevation (string, number):
+        Designates an elevation applied to the component between 0 and
+        24. You can find more information on the [elevation page](/styles/elevation).
+      rounded (string, number, boolean):
+        Adds a border radius to the input.
+      tile (boolean):
+        Removes any applied **border-radius** from the component.
+      active (boolean):
+        Controls the **active** state of the item. This is typically
+        used to highlight the component.
       base_color (string):
         Sets the color of the input when it is not focused.
+      prepend_icon (enum):
+        Prepends an icon to the outside the component's input, uses the
+        same syntax as `v-icon`.
+
+        Enum values: [
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
+        ]
+      append_icon (enum):
+        Creates a [v-icon](/api/v-icon/) component after default content
+        in the **append** slot.
+
+        Enum values: [
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
+        ]
+      readonly (boolean):
+        Puts input in readonly state.
+      max_height (string, number):
+        Sets the maximum height for the component.
+      max_width (string, number):
+        Sets the maximum width for the component.
+      min_height (string, number):
+        Sets the minimum height for the component.
+      min_width (string, number):
+        Sets the minimum width for the component.
+      loading (string, boolean):
+        Displays linear progress bar. Can either be a String which specifies
+        which color is applied to the progress bar (any material color
+        or theme color - **primary**, **secondary**, **success**, **info**,
+        **warning**, **error**) or a Boolean which uses the component
+        **color** (set by color prop - if it's supported by the component)
+        or the primary color.
+      position ('fixed', 'relative', 'absolute', 'static', 'sticky'):
+        Sets the position for the component.
+      variant (enum):
+        Applies a distinct style to the component.
+
+        Enum values: [
+          'outlined', 'plain', 'underlined', 'filled', 'solo', 'solo-inverted',
+          'solo-filled'
+        ]
       bg_color (string):
         Applies specified color to the control's background. Used on
         components that also support the **color** prop. - supports utility
         colors (for example `success` or `purple`) or css color (`#033`
         or `rgba(255, 0, 0, 0.5)`). Find a list of built-in classes on
         the [colors page](/styles/colors#material-colors).
-      mode ('rgb', 'rgba', 'hsl', 'hsla', 'hex', 'hexa'):
-        The current selected input type. Syncable with `v-model:mode`.
-      counter (string, number, boolean):
-        Creates counter for input length; if no number is specified,
-        it defaults to 25. Does not apply any validation.
-      persistent_placeholder (boolean):
-        Forces placeholder to always be visible.
-      persistent_counter (boolean):
-        Forces counter to always be visible.
-      suffix (string):
-        Displays suffix text.
-      append_icon (enum):
-        Creates a [v-icon](/api/v-icon/) component after default content
-        in the **append** slot.
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
+      divided (boolean):
+        Adds a divider between the header and controls.
+      direction ('horizontal', 'vertical'):
+        Changes the direction of the input.
+      hide_header (boolean):
+        Hide the picker header.
+      messages (string, string[]):
+        Displays a list of messages or a single message if using a string.
       center_affix (boolean):
         Vertically align **appendInner**, **prependInner**, **clearIcon**
         and **label** in the center.
@@ -4115,13 +4115,6 @@ class VColorInput(HtmlElement):
         and apply color.
       icon_color (string, boolean):
         Sets the color of the prepend/append icons.
-      prepend_icon (enum):
-        Prepends an icon to the outside the component's input, uses the
-        same syntax as `v-icon`.
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
       hide_spin_buttons (boolean):
         Hides spin buttons on the input when type is set to `number`.
       hint (string):
@@ -4129,29 +4122,18 @@ class VColorInput(HtmlElement):
         open with the [persistent-hint](#props-persistent-hint) property.
       persistent_hint (boolean):
         Forces [hint](#props-hint) to always be visible.
-      messages (string, string[]):
-        Displays a list of messages or a single message if using a string.
-      direction ('horizontal', 'vertical'):
-        Changes the direction of the input.
       error_messages (string, string[]):
         Puts the input in an error state and passes through custom error
         messages. Will be combined with any validations that occur from
         the **rules** prop. This field will not trigger validation.
       max_errors (string, number):
         Control the maximum number of shown errors from validation.
-      readonly (boolean):
-        Puts input in readonly state.
-      rules (enum):
+      rules (js_fn):
         Accepts a mixed array of types `function`, `boolean` and `string`.
         Functions pass an input value as an argument and must return
         either `true` / `false` or a `string` containing an error message.
         The input field will enter an error state if a function returns
         (or any value in the array contains) `false` or is a `string`.
-
-        Enum values: [
-          (, string, boolean, PromiseLike<ValidationResult>, js_fn, false,
-          true), js_fn, [string, any, string])[]
-        ]
       validate_on (enum):
         Change what type of event triggers validation to run.
 
@@ -4170,11 +4152,37 @@ class VColorInput(HtmlElement):
         Hides hint and validation errors. When set to `auto` messages
         will be rendered only if there's a message (hint, error message,
         counter value etc) to display.
+      counter (string, number, boolean):
+        Creates counter for input length; if no number is specified,
+        it defaults to 25. Does not apply any validation.
+      hide_pip (boolean):
+        Hide pip icon
+      color_pip (boolean):
+        Synchronize pip color with current value
+      pip_icon (string):
+        The icon used for pip
+      pip_location ('append', 'prepend', 'prepend-inner', 'append-inner'):
+        Move pip icon to a different slot
+      pip_variant ('flat', 'text', 'elevated', 'tonal', 'outlined', 'plain'):
+        Variant of the pip control
+      cancel_text (string):
+        Text for the cancel button
+      ok_text (string):
+        Text for the ok button
+      hide_actions (boolean):
+        Prevent showing the default actions buttons. Does not affect
+        `<component :is="actions" />`
+      persistent_placeholder (boolean):
+        Forces placeholder to always be visible.
+      persistent_counter (boolean):
+        Forces counter to always be visible.
+      suffix (string):
+        Displays suffix text.
       append_inner_icon (enum):
         Creates a [v-icon](/api/v-icon/) component in the **append-inner** slot.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       clearable (boolean):
         Allows for the component to be cleared.
@@ -4182,11 +4190,8 @@ class VColorInput(HtmlElement):
         The icon used when the **clearable** prop is set to true.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
-      active (boolean):
-        Controls the **active** state of the item. This is typically
-        used to highlight the component.
       dirty (boolean):
         Manually apply the dirty state styling.
       persistent_clear (boolean):
@@ -4196,38 +4201,14 @@ class VColorInput(HtmlElement):
         Creates a [v-icon](/api/v-icon/) component in the **prepend-inner** slot.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       single_line (boolean):
         Label does not move on focus/dirty.
-      loading (string, boolean):
-        Displays linear progress bar. Can either be a String which specifies
-        which color is applied to the progress bar (any material color
-        or theme color - **primary**, **secondary**, **success**, **info**,
-        **warning**, **error**) or a Boolean which uses the component
-        **color** (set by color prop - if it's supported by the component)
-        or the primary color.
       counter_value (number, js_fn):
         Function returns the counter display text.
       model_modifiers (unknown):
         **FOR INTERNAL USE ONLY**
-      hide_pip (boolean):
-        Hide pip icon
-      color_pip (boolean):
-        Synchronize pip color with current value
-      pip_icon (string):
-        The icon used for pip
-      pip_location ('prepend', 'append', 'prepend-inner', 'append-inner'):
-        Move pip icon to a different slot
-      pip_variant ('text', 'flat', 'elevated', 'tonal', 'outlined', 'plain'):
-        Variant of the pip control
-      cancel_text (string):
-        Text for the cancel button
-      ok_text (string):
-        Text for the ok button
-      hide_actions (boolean):
-        Prevent showing the default actions buttons. Does not affect
-        `<component :is="actions" />`
       canvas_height (string, number):
         Height of canvas.
       dot_size (string, number):
@@ -4238,18 +4219,14 @@ class VColorInput(HtmlElement):
         Hides sliders.
       hide_inputs (boolean):
         Hides inputs.
-      modes (('rgb', 'rgba', 'hsl', 'hsla', 'hex', 'hexa')[]):
+      modes (('rgb' , 'rgba' , 'hsl' , 'hsla' , 'hex' , 'hexa')[]):
         Sets available input types.
       show_swatches (boolean):
         Displays color swatches.
       swatches_max_height (string, number):
         Sets the maximum height of the swatches section.
-      divided (boolean):
-        Adds a divider between the header and controls.
       landscape (boolean):
         Puts the picker into landscape mode.
-      hide_header (boolean):
-        Hide the picker header.
       hide_title (boolean):
         Hide the picker title.
       hide_eye_dropper (boolean):
@@ -4258,19 +4235,20 @@ class VColorInput(HtmlElement):
         Icon used to trigger EyeDropper API.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       swatches (enum):
         Sets the available color swatches to select from. 2D array of
         rows and columns, accepts any color format the picker does.
 
         Enum values: [
-          (, string, number, {      readonly h: number      readonly s:
-          number      readonly v: number      readonly a?: number, undefined
-             }, {      readonly r: number      readonly g: number
-          readonly b: number      readonly a?: number, undefined    },
-          {      readonly h: number      readonly s: number      readonly
-          l: number      readonly a?: number, undefined    })[][]
+          (  , string  , number  , {      readonly h: number      readonly
+          s: number      readonly v: number      readonly a?: number ,
+          undefined    }  , {      readonly r: number      readonly g:
+          number      readonly b: number      readonly a?: number , undefined
+             }  , {      readonly h: number      readonly s: number
+            readonly l: number      readonly a?: number , undefined
+          })[][]
         ]
       update_modelValue (event):
         Event that is emitted when the component's model changes.
@@ -4291,70 +4269,65 @@ class VColorInput(HtmlElement):
     def __init__(self, children=None, **kwargs):
         super().__init__("VColorInput", children, **kwargs)
         self._attr_names += [
-            "title",
             "flat",
-            "border",
-            "type",
-            ("model_value", "modelValue"),
-            "error",
-            "reverse",
-            "density",
-            ("max_width", "maxWidth"),
-            ("min_width", "minWidth"),
-            "width",
-            "elevation",
-            "position",
-            "rounded",
-            "tile",
             "tag",
-            "theme",
-            "color",
-            "variant",
+            "type",
+            "reverse",
             "name",
+            "mode",
+            "error",
+            "details",
+            "label",
+            "title",
             "autocomplete",
             "disabled",
+            "height",
             "placeholder",
+            "width",
             "id",
             "prefix",
             "role",
             "autofocus",
-            "label",
+            "theme",
+            ("model_value", "modelValue"),
+            "location",
+            "color",
+            "density",
+            "border",
+            "elevation",
+            "rounded",
+            "tile",
+            "active",
             ("base_color", "baseColor"),
-            ("bg_color", "bgColor"),
-            "mode",
-            "counter",
-            ("persistent_placeholder", "persistentPlaceholder"),
-            ("persistent_counter", "persistentCounter"),
-            "suffix",
+            ("prepend_icon", "prependIcon"),
             ("append_icon", "appendIcon"),
+            "readonly",
+            ("max_height", "maxHeight"),
+            ("max_width", "maxWidth"),
+            ("min_height", "minHeight"),
+            ("min_width", "minWidth"),
+            "loading",
+            "position",
+            "variant",
+            ("bg_color", "bgColor"),
+            "divided",
+            "direction",
+            ("hide_header", "hideHeader"),
+            "messages",
             ("center_affix", "centerAffix"),
             "glow",
             ("icon_color", "iconColor"),
-            ("prepend_icon", "prependIcon"),
             ("hide_spin_buttons", "hideSpinButtons"),
             "hint",
             ("persistent_hint", "persistentHint"),
-            "messages",
-            "direction",
             ("error_messages", "errorMessages"),
             ("max_errors", "maxErrors"),
-            "readonly",
             "rules",
             ("validate_on", "validateOn"),
             ("validation_value", "validationValue"),
             "focused",
             ("hide_details", "hideDetails"),
-            ("append_inner_icon", "appendInnerIcon"),
-            "clearable",
-            ("clear_icon", "clearIcon"),
-            "active",
-            "dirty",
-            ("persistent_clear", "persistentClear"),
-            ("prepend_inner_icon", "prependInnerIcon"),
-            ("single_line", "singleLine"),
-            "loading",
-            ("counter_value", "counterValue"),
-            ("model_modifiers", "modelModifiers"),
+            "counter",
             ("hide_pip", "hidePip"),
             ("color_pip", "colorPip"),
             ("pip_icon", "pipIcon"),
@@ -4363,6 +4336,18 @@ class VColorInput(HtmlElement):
             ("cancel_text", "cancelText"),
             ("ok_text", "okText"),
             ("hide_actions", "hideActions"),
+            ("persistent_placeholder", "persistentPlaceholder"),
+            ("persistent_counter", "persistentCounter"),
+            "suffix",
+            ("append_inner_icon", "appendInnerIcon"),
+            "clearable",
+            ("clear_icon", "clearIcon"),
+            "dirty",
+            ("persistent_clear", "persistentClear"),
+            ("prepend_inner_icon", "prependInnerIcon"),
+            ("single_line", "singleLine"),
+            ("counter_value", "counterValue"),
+            ("model_modifiers", "modelModifiers"),
             ("canvas_height", "canvasHeight"),
             ("dot_size", "dotSize"),
             ("hide_canvas", "hideCanvas"),
@@ -4371,9 +4356,7 @@ class VColorInput(HtmlElement):
             "modes",
             ("show_swatches", "showSwatches"),
             ("swatches_max_height", "swatchesMaxHeight"),
-            "divided",
             "landscape",
-            ("hide_header", "hideHeader"),
             ("hide_title", "hideTitle"),
             ("hide_eye_dropper", "hideEyeDropper"),
             ("eye_dropper_icon", "eyeDropperIcon"),
@@ -4410,11 +4393,32 @@ class VColorPicker(HtmlElement):
         Sets the width of the color picker.
       theme (string):
         Specify a theme for this component and all of its children.
+      model_value (string, Record<string, unknown>):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
+      location (Anchor):
+        Specifies the component's location. Can combine by using a space
+        separated string.
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
       border (string, number, boolean):
         Applies utility border classes to the component. To use it, you
         need to omit the `border-` prefix, (for example use `border-sm`
         as `border="sm"`).  Find a list of the built-in border classes
         on the [borders page](/styles/borders).
+      elevation (string, number):
+        Designates an elevation applied to the component between 0 and
+        24. You can find more information on the [elevation page](/styles/elevation).
+      rounded (string, number, boolean):
+        Designates the **border-radius** applied to the component. This
+        can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
+        **circle**, and **shaped**. Find more information on available
+        border radius classes on the [Border Radius page](/styles/border-radius).
+      tile (boolean):
+        Removes any applied **border-radius** from the component.
       max_height (string, number):
         Sets the maximum height for the component.
       max_width (string, number):
@@ -4423,29 +4427,8 @@ class VColorPicker(HtmlElement):
         Sets the minimum height for the component.
       min_width (string, number):
         Sets the minimum width for the component.
-      elevation (string, number):
-        Designates an elevation applied to the component between 0 and
-        24. You can find more information on the [elevation page](/styles/elevation).
-      location (Anchor):
-        Specifies the component's location. Can combine by using a space
-        separated string.
-      position ('fixed', 'relative', 'static', 'absolute', 'sticky'):
+      position ('fixed', 'relative', 'absolute', 'static', 'sticky'):
         Sets the position for the component.
-      rounded (string, number, boolean):
-        Designates the **border-radius** applied to the component. This
-        can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
-        **circle**, and **shaped**. Find more information on available
-        border radius classes on the [Border Radius page](/styles/border-radius).
-      tile (boolean):
-        Removes any applied **border-radius** from the component.
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
-      model_value (string, Record<string, unknown>):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
       bg_color (string):
         Applies specified color to the control's background. Used on
         components that also support the **color** prop. - supports utility
@@ -4466,7 +4449,7 @@ class VColorPicker(HtmlElement):
         Hides sliders.
       hide_inputs (boolean):
         Hides inputs.
-      modes (('rgb', 'rgba', 'hsl', 'hsla', 'hex', 'hexa')[]):
+      modes (('rgb' , 'rgba' , 'hsl' , 'hsla' , 'hex' , 'hexa')[]):
         Sets available input types.
       show_swatches (boolean):
         Displays color swatches.
@@ -4482,19 +4465,20 @@ class VColorPicker(HtmlElement):
         Icon used to trigger EyeDropper API.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       swatches (enum):
         Sets the available color swatches to select from. 2D array of
         rows and columns, accepts any color format the picker does.
 
         Enum values: [
-          (, string, number, {      readonly h: number      readonly s:
-          number      readonly v: number      readonly a?: number, undefined
-             }, {      readonly r: number      readonly g: number
-          readonly b: number      readonly a?: number, undefined    },
-          {      readonly h: number      readonly s: number      readonly
-          l: number      readonly a?: number, undefined    })[][]
+          (  , string  , number  , {      readonly h: number      readonly
+          s: number      readonly v: number      readonly a?: number ,
+          undefined    }  , {      readonly r: number      readonly g:
+          number      readonly b: number      readonly a?: number , undefined
+             }  , {      readonly h: number      readonly s: number
+            readonly l: number      readonly a?: number , undefined
+          })[][]
         ]
       update_modelValue (event):
         Event that is emitted when the component's model changes.
@@ -4512,18 +4496,18 @@ class VColorPicker(HtmlElement):
             "height",
             "width",
             "theme",
+            ("model_value", "modelValue"),
+            "location",
+            "color",
             "border",
+            "elevation",
+            "rounded",
+            "tile",
             ("max_height", "maxHeight"),
             ("max_width", "maxWidth"),
             ("min_height", "minHeight"),
             ("min_width", "minWidth"),
-            "elevation",
-            "location",
             "position",
-            "rounded",
-            "tile",
-            "color",
-            ("model_value", "modelValue"),
             ("bg_color", "bgColor"),
             "divided",
             ("hide_header", "hideHeader"),
@@ -4557,17 +4541,41 @@ class VCombobox(HtmlElement):
         Removes box shadow when using a variant with elevation.
       type (string):
         Sets input type.
-      reverse (boolean):
-        Reverses the orientation.
-      name (string):
-        Sets the component's name attribute.
+      model_value (any):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
       error (boolean):
         Puts the input in a manual error state.
-      label (string):
-        Sets the text of the [v-label](/api/v-label/) or [v-field-label](/api/v-field-label/)
-        component.
-      menu (boolean):
-        Renders with the menu open by default.
+      reverse (boolean):
+        Reverses the orientation.
+      density ('default', 'comfortable', 'compact'):
+        Adjusts the vertical height used by the component.
+      max_width (string, number):
+        Sets the maximum width for the component.
+      min_width (string, number):
+        Sets the minimum width for the component.
+      width (string, number):
+        Sets the width for the component.
+      rounded (string, number, boolean):
+        Adds a border radius to the input.
+      tile (boolean):
+        Removes any applied **border-radius** from the component.
+      theme (string):
+        Specify a theme for this component and all of its children.
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
+      variant (enum):
+        Applies a distinct style to the component.
+
+        Enum values: [
+          'outlined', 'plain', 'underlined', 'filled', 'solo', 'solo-inverted',
+          'solo-filled'
+        ]
+      name (string):
+        Sets the component's name attribute.
       delimiters (string[]):
         Accepts an array of strings that will trigger a new tag when
         typing. Does not replace the normal Tab and Enter keys.
@@ -4582,8 +4590,6 @@ class VCombobox(HtmlElement):
         Changes select to multiple. Accepts array for value.
       placeholder (string):
         Sets the input’s placeholder text.
-      width (string, number):
-        Sets the width for the component.
       id (string):
         Sets the DOM id on the component.
       prefix (string):
@@ -4592,141 +4598,11 @@ class VCombobox(HtmlElement):
         The role attribute applied to the input.
       autofocus (boolean):
         Enables autofocus.
-      theme (string):
-        Specify a theme for this component and all of its children.
-      items (any[]):
-        Can be an array of objects or strings. By default objects should
-        have **title** and **value** properties, and can optionally have
-        a **props** property containing any [VListItem props](/api/v-list-item/#props).
-        Keys to use for these can be changed with the **item-title**,
-        **item-value**, and **item-props** props.
-      active (boolean):
-        Controls the **active** state of the item. This is typically
-        used to highlight the component.
-      base_color (string):
-        Sets the color of the input when it is not focused.
-      prepend_icon (enum):
-        Prepends an icon to the outside the component's input, uses the
-        same syntax as `v-icon`.
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
-      append_icon (enum):
-        Creates a [v-icon](/api/v-icon/) component after default content
-        in the **append** slot.
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
-      readonly (boolean):
-        Puts input in readonly state.
-      density ('default', 'comfortable', 'compact'):
-        Adjusts the vertical height used by the component.
-      max_width (string, number):
-        Sets the maximum width for the component.
-      min_width (string, number):
-        Sets the minimum width for the component.
-      loading (string, boolean):
-        Displays linear progress bar. Can either be a String which specifies
-        which color is applied to the progress bar (any material color
-        or theme color - **primary**, **secondary**, **success**, **info**,
-        **warning**, **error**) or a Boolean which uses the component
-        **color** (set by color prop - if it's supported by the component)
-        or the primary color.
-      rounded (string, number, boolean):
-        Adds a border radius to the input.
-      tile (boolean):
-        Removes any applied **border-radius** from the component.
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
-      variant (enum):
-        Applies a distinct style to the component.
-
-        Enum values: [
-          'outlined', 'plain', 'underlined', 'filled', 'solo', 'solo-inverted',
-          'solo-filled'
-        ]
-      model_value (any):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
-      bg_color (string):
-        Applies specified color to the control's background. Used on
-        components that also support the **color** prop. - supports utility
-        colors (for example `success` or `purple`) or css color (`#033`
-        or `rgba(255, 0, 0, 0.5)`). Find a list of built-in classes on
-        the [colors page](/styles/colors#material-colors).
-      eager (boolean):
-        Forces the component's content to render when it mounts. This
-        is useful if you have content that will not be rendered in the
-        DOM that you want crawled for SEO.
-      item_props (SelectItemKey):
-        Props object that will be applied to each item component. `true`
-        will treat the original object as raw props and pass it directly
-        to the component.
-      direction ('horizontal', 'vertical'):
-        Changes the direction of the input.
-      messages (string, string[]):
-        Displays a list of messages or a single message if using a string.
-      center_affix (boolean):
-        Vertically align **appendInner**, **prependInner**, **clearIcon**
-        and **label** in the center.
-      glow (boolean):
-        Makes prepend/append icons full opacity when the field is focused
-        and apply color.
-      icon_color (string, boolean):
-        Sets the color of the prepend/append icons.
-      hide_spin_buttons (boolean):
-        Hides spin buttons on the input when type is set to `number`.
-      hint (string):
-        Displays hint text below the input when focused. Force this always
-        open with the [persistent-hint](#props-persistent-hint) property.
-      persistent_hint (boolean):
-        Forces [hint](#props-hint) to always be visible.
-      error_messages (string, string[]):
-        Puts the input in an error state and passes through custom error
-        messages. Will be combined with any validations that occur from
-        the **rules** prop. This field will not trigger validation.
-      max_errors (string, number):
-        Control the maximum number of shown errors from validation.
-      rules (enum):
-        Accepts a mixed array of types `function`, `boolean` and `string`.
-        Functions pass an input value as an argument and must return
-        either `true` / `false` or a `string` containing an error message.
-        The input field will enter an error state if a function returns
-        (or any value in the array contains) `false` or is a `string`.
-
-        Enum values: [
-          (, string, boolean, PromiseLike<ValidationResult>, js_fn, false,
-          true), js_fn, [string, any, string])[]
-        ]
-      validate_on (enum):
-        Change what type of event triggers validation to run.
-
-        Enum values: [
-          'eager', 'lazy', 'blur', 'input', 'submit', 'invalid-input',
-          'blur lazy', 'input lazy', 'submit lazy', 'invalid-input lazy',
-          'blur eager', 'input eager', 'submit eager', 'invalid-input eager',
-          'lazy blur', 'lazy input', 'lazy submit', 'lazy invalid-input',
-          'eager blur', 'eager input', 'eager submit', 'eager invalid-input'
-        ]
-      focused (boolean):
-        Forces a focused state styling on the component.
-      hide_details (boolean, 'auto'):
-        Hides hint and validation errors. When set to `auto` messages
-        will be rendered only if there's a message (hint, error message,
-        counter value etc) to display.
-      value_comparator (((a: any, b: any, recursionCache: { delete: (key: WeakKey) => boolean; get: (key: WeakKey) => any; has: (key: WeakKey) => boolean; set: (key: WeakKey, value: any) => WeakMap<WeakKey, any>; __@toStringTag@3729: string }) => boolean)):
-        Apply a custom comparison algorithm to compare **model-value**
-        and values contains in the **items** prop.
-      always_filter (boolean):
-        When enabled, dropdown list will always show items matching non-empty
-        value within the field. Recommended when the list is meant to
-        show suggestions rather than options to choose from. For optimal
-        UX, should be combined with `:menu-icon="false"` and `hide-selected`.
+      details (boolean):
+        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VField.json))
+      label (string):
+        Sets the text of the [v-label](/api/v-label/) or [v-field-label](/api/v-field-label/)
+        component.
       auto_select_first (boolean, 'exact'):
         When searching, will always highlight the first option and select
         it on blur. `exact` will only highlight and select exact matches.
@@ -4764,6 +4640,14 @@ class VCombobox(HtmlElement):
       closable_chips (boolean):
         Enables the [closable](/api/v-chip/#props-closable) prop on all
         [v-chip](/components/chips/) components.
+      close_text (string):
+        Text set to the inputs `aria-label` and `title` when input menu is closed.
+      open_text (string):
+        Text set to the inputs **aria-label** and **title** when input menu is open.
+      eager (boolean):
+        Forces the component's content to render when it mounts. This
+        is useful if you have content that will not be rendered in the
+        DOM that you want crawled for SEO.
       hide_no_data (boolean):
         Hides the menu when there are no options to show.  Useful for
         preventing the menu from opening before results are fetched asynchronously.
@@ -4775,27 +4659,57 @@ class VCombobox(HtmlElement):
         Pass props through to the `v-list` component. Accepts an object
         with anything from [v-list](/api/v-list/#props) props, camelCase
         keys are recommended.
-      item_title (SelectItemKey):
+      base_color (string):
+        Sets the color of the input when it is not focused.
+      bg_color (string):
+        Applies specified color to the control's background. Used on
+        components that also support the **color** prop. - supports utility
+        colors (for example `success` or `purple`) or css color (`#033`
+        or `rgba(255, 0, 0, 0.5)`). Find a list of built-in classes on
+        the [colors page](/styles/colors#material-colors).
+      items (any[]):
+        Can be an array of objects or strings. By default objects should
+        have **title** and **value** properties, and can optionally have
+        a **props** property containing any [VListItem props](/api/v-list-item/#props).
+        Keys to use for these can be changed with the **item-title**,
+        **item-value**, and **item-props** props.
+      item_title (SelectItemKey<any>):
         Property on supplied `items` that contains its title.
-      item_value (SelectItemKey):
+      item_value (SelectItemKey<any>):
         Property on supplied `items` that contains its value.
       item_children (SelectItemKey):
         This property currently has **no effect**.
+      item_props (SelectItemKey<any>):
+        Props object that will be applied to each item component. `true`
+        will treat the original object as raw props and pass it directly
+        to the component.
       item_type (SelectItemKey):
         MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/list-items.json))
       return_object (boolean):
         Changes the selection behavior to return the object directly
         rather than the value specified with **item-value**.
+      value_comparator ((a: any, b: any) => boolean):
+        Apply a custom comparison algorithm to compare **model-value**
+        and values contains in the **items** prop.
+      menu (boolean):
+        Renders with the menu open by default.
       menu_icon (enum):
         Sets the the spin icon.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       menu_props (unknown):
         Pass props through to the `v-menu` component. Accepts an object
         with anything from [v-menu](/api/v-menu/#props) props, camelCase
         keys are recommended.
+      transition (enum):
+        Sets the component transition. Can be one of the [built in](/styles/transitions/)
+        or custom transition.
+
+        Enum values: [
+          string, boolean, (TransitionProps & { component: Component })
+        ]
       no_data_text (string):
         Text shown when no items are provided to the component.
       open_on_clear (boolean):
@@ -4804,10 +4718,6 @@ class VCombobox(HtmlElement):
         Sets color of selected items.
       no_auto_scroll (boolean):
         MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/Select.json))
-      close_text (string):
-        Text set to the inputs `aria-label` and `title` when input menu is closed.
-      open_text (string):
-        Text set to the inputs **aria-label** and **title** when input menu is open.
       counter (string, number, boolean):
         Creates counter for input length; if no number is specified,
         it defaults to 25. Does not apply any validation.
@@ -4817,14 +4727,80 @@ class VCombobox(HtmlElement):
         Forces counter to always be visible.
       suffix (string):
         Displays suffix text.
+      append_icon (enum):
+        Creates a [v-icon](/api/v-icon/) component after default content
+        in the **append** slot.
+
+        Enum values: [
+          string, (string , [string, number])[], js_fn, FunctionalComponent
+        ]
+      center_affix (boolean):
+        Vertically align **appendInner**, **prependInner**, **clearIcon**
+        and **label** in the center.
+      glow (boolean):
+        Makes prepend/append icons full opacity when the field is focused
+        and apply color.
+      icon_color (string, boolean):
+        Sets the color of the prepend/append icons.
+      prepend_icon (enum):
+        Prepends an icon to the outside the component's input, uses the
+        same syntax as `v-icon`.
+
+        Enum values: [
+          string, (string , [string, number])[], js_fn, FunctionalComponent
+        ]
+      hide_spin_buttons (boolean):
+        Hides spin buttons on the input when type is set to `number`.
+      hint (string):
+        Displays hint text below the input when focused. Force this always
+        open with the [persistent-hint](#props-persistent-hint) property.
+      persistent_hint (boolean):
+        Forces [hint](#props-hint) to always be visible.
+      messages (string, string[]):
+        Displays a list of messages or a single message if using a string.
+      direction ('horizontal', 'vertical'):
+        Changes the direction of the input.
+      error_messages (string, string[]):
+        Puts the input in an error state and passes through custom error
+        messages. Will be combined with any validations that occur from
+        the **rules** prop. This field will not trigger validation.
+      max_errors (string, number):
+        Control the maximum number of shown errors from validation.
+      readonly (boolean):
+        Puts input in readonly state.
+      rules (js_fn):
+        Accepts a mixed array of types `function`, `boolean` and `string`.
+        Functions pass an input value as an argument and must return
+        either `true` / `false` or a `string` containing an error message.
+        The input field will enter an error state if a function returns
+        (or any value in the array contains) `false` or is a `string`.
+      validate_on (enum):
+        Change what type of event triggers validation to run.
+
+        Enum values: [
+          'eager', 'lazy', 'blur', 'input', 'submit', 'invalid-input',
+          'blur lazy', 'input lazy', 'submit lazy', 'invalid-input lazy',
+          'blur eager', 'input eager', 'submit eager', 'invalid-input eager',
+          'lazy blur', 'lazy input', 'lazy submit', 'lazy invalid-input',
+          'eager blur', 'eager input', 'eager submit', 'eager invalid-input'
+        ]
+      focused (boolean):
+        Forces a focused state styling on the component.
+      hide_details (boolean, 'auto'):
+        Hides hint and validation errors. When set to `auto` messages
+        will be rendered only if there's a message (hint, error message,
+        counter value etc) to display.
       clearable (boolean):
         Allows for the component to be cleared.
       clear_icon (enum):
         The icon used when the **clearable** prop is set to true.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
+      active (boolean):
+        Controls the **active** state of the item. This is typically
+        used to highlight the component.
       persistent_clear (boolean):
         Always show the clearable icon when the input is dirty (By default
         it only shows on hover).
@@ -4832,10 +4808,17 @@ class VCombobox(HtmlElement):
         Creates a [v-icon](/api/v-icon/) component in the **prepend-inner** slot.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       single_line (boolean):
         Label does not move on focus/dirty.
+      loading (string, boolean):
+        Displays linear progress bar. Can either be a String which specifies
+        which color is applied to the progress bar (any material color
+        or theme color - **primary**, **secondary**, **success**, **info**,
+        **warning**, **error**) or a Boolean which uses the component
+        **color** (set by color prop - if it's supported by the component)
+        or the primary color.
       counter_value (number, js_fn):
         Function returns the counter display text.
       model_modifiers (unknown):
@@ -4865,56 +4848,30 @@ class VCombobox(HtmlElement):
         self._attr_names += [
             "flat",
             "type",
-            "reverse",
-            "name",
+            ("model_value", "modelValue"),
             "error",
-            "label",
-            "menu",
+            "reverse",
+            "density",
+            ("max_width", "maxWidth"),
+            ("min_width", "minWidth"),
+            "width",
+            "rounded",
+            "tile",
+            "theme",
+            "color",
+            "variant",
+            "name",
             "delimiters",
             "autocomplete",
             "disabled",
             "multiple",
             "placeholder",
-            "width",
             "id",
             "prefix",
             "role",
             "autofocus",
-            "theme",
-            "items",
-            "active",
-            ("base_color", "baseColor"),
-            ("prepend_icon", "prependIcon"),
-            ("append_icon", "appendIcon"),
-            "readonly",
-            "density",
-            ("max_width", "maxWidth"),
-            ("min_width", "minWidth"),
-            "loading",
-            "rounded",
-            "tile",
-            "color",
-            "variant",
-            ("model_value", "modelValue"),
-            ("bg_color", "bgColor"),
-            "eager",
-            ("item_props", "itemProps"),
-            "direction",
-            "messages",
-            ("center_affix", "centerAffix"),
-            "glow",
-            ("icon_color", "iconColor"),
-            ("hide_spin_buttons", "hideSpinButtons"),
-            "hint",
-            ("persistent_hint", "persistentHint"),
-            ("error_messages", "errorMessages"),
-            ("max_errors", "maxErrors"),
-            "rules",
-            ("validate_on", "validateOn"),
-            "focused",
-            ("hide_details", "hideDetails"),
-            ("value_comparator", "valueComparator"),
-            ("always_filter", "alwaysFilter"),
+            "details",
+            "label",
             ("auto_select_first", "autoSelectFirst"),
             ("clear_on_select", "clearOnSelect"),
             ("filter_mode", "filterMode"),
@@ -4924,31 +4881,58 @@ class VCombobox(HtmlElement):
             ("filter_keys", "filterKeys"),
             "chips",
             ("closable_chips", "closableChips"),
+            ("close_text", "closeText"),
+            ("open_text", "openText"),
+            "eager",
             ("hide_no_data", "hideNoData"),
             ("hide_selected", "hideSelected"),
             ("list_props", "listProps"),
+            ("base_color", "baseColor"),
+            ("bg_color", "bgColor"),
+            "items",
             ("item_title", "itemTitle"),
             ("item_value", "itemValue"),
             ("item_children", "itemChildren"),
+            ("item_props", "itemProps"),
             ("item_type", "itemType"),
             ("return_object", "returnObject"),
+            ("value_comparator", "valueComparator"),
+            "menu",
             ("menu_icon", "menuIcon"),
             ("menu_props", "menuProps"),
+            "transition",
             ("no_data_text", "noDataText"),
             ("open_on_clear", "openOnClear"),
             ("item_color", "itemColor"),
             ("no_auto_scroll", "noAutoScroll"),
-            ("close_text", "closeText"),
-            ("open_text", "openText"),
             "counter",
             ("persistent_placeholder", "persistentPlaceholder"),
             ("persistent_counter", "persistentCounter"),
             "suffix",
+            ("append_icon", "appendIcon"),
+            ("center_affix", "centerAffix"),
+            "glow",
+            ("icon_color", "iconColor"),
+            ("prepend_icon", "prependIcon"),
+            ("hide_spin_buttons", "hideSpinButtons"),
+            "hint",
+            ("persistent_hint", "persistentHint"),
+            "messages",
+            "direction",
+            ("error_messages", "errorMessages"),
+            ("max_errors", "maxErrors"),
+            "readonly",
+            "rules",
+            ("validate_on", "validateOn"),
+            "focused",
+            ("hide_details", "hideDetails"),
             "clearable",
             ("clear_icon", "clearIcon"),
+            "active",
             ("persistent_clear", "persistentClear"),
             ("prepend_inner_icon", "prependInnerIcon"),
             ("single_line", "singleLine"),
+            "loading",
             ("counter_value", "counterValue"),
             ("model_modifiers", "modelModifiers"),
         ]
@@ -4971,21 +4955,21 @@ class VComponentIcon(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-component-icon>`_.
 
     Args:
+      tag (string, js_fn, FunctionalComponent):
+        Specify a custom tag used on the root element.
       icon (enum):
         Apply a specific icon using the [v-icon](/components/icons/) component.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
-      tag (string, js_fn, FunctionalComponent):
-        Specify a custom tag used on the root element.
     """
 
     def __init__(self, children=None, **kwargs):
         super().__init__("VComponentIcon", children, **kwargs)
         self._attr_names += [
-            "icon",
             "tag",
+            "icon",
         ]
         self._event_names += []
 
@@ -4996,6 +4980,9 @@ class VConfirmEdit(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-confirm-edit>`_.
 
     Args:
+      disabled (boolean, ('cancel' , 'save')[]):
+        Control the disabled state of action buttons. If not provided,
+        internal logic will be used to determine the disabled state.
       model_value (unknown):
         Represents the committed v-model value
       color (string):
@@ -5003,9 +4990,6 @@ class VConfirmEdit(HtmlElement):
         (for example `success` or `purple`) or css color (`#033` or `rgba(255,
         0, 0, 0.5)`). Find a list of built-in classes on the [colors
         page](/styles/colors#material-colors).
-      disabled (boolean, ('cancel', 'save')[]):
-        Control the disabled state of action buttons. If not provided,
-        internal logic will be used to determine the disabled state.
       cancel_text (string):
         Text for the cancel button
       ok_text (string):
@@ -5013,10 +4997,10 @@ class VConfirmEdit(HtmlElement):
       hide_actions (boolean):
         Prevent showing the default actions buttons. Does not affect
         `<component :is="actions" />`
-      update_modelValue (event):
-        Event that is emitted when the component's model changes.
       cancel (event):
         The event emitted when the user clicks the Cancel button
+      update_modelValue (event):
+        Event that is emitted when the component's model changes.
       save (event):
         The event emitted when the user clicks the Save button
     """
@@ -5024,16 +5008,16 @@ class VConfirmEdit(HtmlElement):
     def __init__(self, children=None, **kwargs):
         super().__init__("VConfirmEdit", children, **kwargs)
         self._attr_names += [
+            "disabled",
             ("model_value", "modelValue"),
             "color",
-            "disabled",
             ("cancel_text", "cancelText"),
             ("ok_text", "okText"),
             ("hide_actions", "hideActions"),
         ]
         self._event_names += [
-            ("update_modelValue", "update:modelValue"),
             "cancel",
+            ("update_modelValue", "update:modelValue"),
             "save",
         ]
 
@@ -5044,8 +5028,12 @@ class VContainer(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-container>`_.
 
     Args:
+      tag (string, js_fn, FunctionalComponent):
+        Specify a custom tag used on the root element.
       height (string, number):
         Sets the height for the component.
+      width (string, number):
+        Sets the width for the component.
       max_height (string, number):
         Sets the maximum height for the component.
       max_width (string, number):
@@ -5054,10 +5042,6 @@ class VContainer(HtmlElement):
         Sets the minimum height for the component.
       min_width (string, number):
         Sets the minimum width for the component.
-      width (string, number):
-        Sets the width for the component.
-      tag (string, js_fn, FunctionalComponent):
-        Specify a custom tag used on the root element.
       fluid (boolean):
         Removes viewport maximum-width size breakpoints.
     """
@@ -5065,13 +5049,13 @@ class VContainer(HtmlElement):
     def __init__(self, children=None, **kwargs):
         super().__init__("VContainer", children, **kwargs)
         self._attr_names += [
+            "tag",
             "height",
+            "width",
             ("max_height", "maxHeight"),
             ("max_width", "maxWidth"),
             ("min_height", "minHeight"),
             ("min_width", "minWidth"),
-            "width",
-            "tag",
             "fluid",
         ]
         self._event_names += []
@@ -5089,6 +5073,8 @@ class VCounter(HtmlElement):
         Sets the maximum allowed value.
       value (string, number):
         Sets the current counter value.
+      active (boolean):
+        Determines whether the counter is visible or not.
       transition (enum):
         Sets the component transition. Can be one of the [built in](/styles/transitions/)
         or custom transition.
@@ -5097,8 +5083,6 @@ class VCounter(HtmlElement):
           string, boolean, (TransitionProps & { component: Component }),
           { component: Component }
         ]
-      active (boolean):
-        Determines whether the counter is visible or not.
     """
 
     def __init__(self, children=None, **kwargs):
@@ -5107,8 +5091,8 @@ class VCounter(HtmlElement):
             "disabled",
             "max",
             "value",
-            "transition",
             "active",
+            "transition",
         ]
         self._event_names += []
 
@@ -5121,11 +5105,68 @@ class VDataIterator(HtmlElement):
     Args:
       search (string):
         Text input used to filter items.
+      tag (string, js_fn, FunctionalComponent):
+        Specify a custom tag used on the root element.
+      items (unknown[]):
+        An array of strings or objects used for automatically generating
+        children components.
       model_value (any[]):
         The v-model value of the component. If component supports the
         **multiple** prop, this defaults to an empty array.
-      tag (string, js_fn, FunctionalComponent):
-        Specify a custom tag used on the root element.
+      loading (boolean):
+        If `true` and no items are provided, then a loading text will be shown.
+      transition (enum):
+        Sets the component transition. Can be one of the [built in](/styles/transitions/)
+        or custom transition.
+
+        Enum values: [
+          string, boolean, (TransitionProps & { component: Component }),
+          { component: Component; hideOnLeave: boolean }
+        ]
+      value_comparator ((a: any, b: any) => boolean):
+        Apply a custom comparison algorithm to compare **model-value**
+        and values contains in the **items** prop.
+      item_value (SelectItemKey):
+        Property on supplied `items` that contains its value.
+      item_selectable (SelectItemKey):
+        Property on supplied `items` that contains the boolean value
+        indicating if the item is selectable.
+      return_object (boolean):
+        Changes the selection behavior to return the object directly
+        rather than the value specified with **item-value**.
+      show_select (boolean):
+        Shows the column with checkboxes for selecting items in the list.
+      select_strategy ('single', 'page', 'all'):
+        Defines the strategy of selecting items in the list. Possible
+        values are: 'single' (only one item can be selected at a time),
+        'page' ('Select all' button will select only items on the current
+        page), 'all' ('Select all' button will select all items in the
+        list).
+      page (string, number):
+        The current displayed page number (1-indexed).
+      sort_by (SortItem):
+        Changes which item property (or properties) should be used for
+        sort order. Can be used with `.sync` modifier.
+      multi_sort (boolean):
+        If `true` then one can sort on multiple properties.
+      must_sort (boolean):
+        If `true` then one can not disable sorting, it will always switch
+        between ascending and descending.
+      custom_key_sort (unknown):
+        Function used on specific keys within the item object. `customSort`
+        is skipped for columns with `customKeySort` specified.
+      items_per_page (string, number):
+        Changes how many items per page should be visible. Can be used
+        with `.sync` modifier. Setting this prop to `-1` will display
+        all items on the page.
+      expand_on_click (boolean):
+        Expands item when the row is clicked.
+      show_expand (boolean):
+        Shows the expand icon.
+      expanded (string[]):
+        Array of expanded items. Can be used with `.sync` modifier.
+      group_by (SortItem):
+        Configures attributes (and sort order) to group items together.
       filter_mode ('every', 'some', 'union', 'intersection'):
         Controls how the results of `customFilter` and `customKeyFilter`
         are combined. All modes only apply `customFilter` to columns
@@ -5146,117 +5187,40 @@ class VDataIterator(HtmlElement):
         is skipped for columns with `customKeyFilter` specified.
       filter_keys (string, string[]):
         Array of specific keys to filter on the item.
-      select_strategy ('single', 'page', 'all'):
-        Defines the strategy of selecting items in the list. Possible
-        values are: 'single' (only one item can be selected at a time),
-        'page' ('Select all' button will select only items on the current
-        page), 'all' ('Select all' button will select all items in the
-        list).
-      items (unknown[]):
-        An array of strings or objects used for automatically generating
-        children components.
-      item_value (SelectItemKey):
-        Property on supplied `items` that contains its value.
-      return_object (boolean):
-        Changes the selection behavior to return the object directly
-        rather than the value specified with **item-value**.
-      value_comparator (((a: any, b: any, recursionCache: { delete: (key: WeakKey) => boolean; get: (key: WeakKey) => any; has: (key: WeakKey) => boolean; set: (key: WeakKey, value: any) => WeakMap<WeakKey, any>; __@toStringTag@3888: string }) => boolean)):
-        Apply a custom comparison algorithm to compare **model-value**
-        and values contains in the **items** prop.
-      transition (enum):
-        Sets the component transition. Can be one of the [built in](/styles/transitions/)
-        or custom transition.
-
-        Enum values: [
-          string, boolean, (TransitionProps & { component: Component }),
-          { component: Component; hideOnLeave: boolean }
-        ]
-      loading (boolean):
-        If `true` and no items are provided, then a loading text will be shown.
-      item_selectable (SelectItemKey):
-        Property on supplied `items` that contains the boolean value
-        indicating if the item is selectable.
-      show_select (boolean):
-        Shows the column with checkboxes for selecting items in the list.
-      page (string, number):
-        The current displayed page number (1-indexed).
-      initial_sort_order ('desc', 'asc'):
-        Specifies the initial sort order when an **toggleSort** is called
-        for unsorted property.
-      sort_by (SortItem):
-        Array of column keys and sort orders that determines the sort
-        order of the table.
-      multi_sort (enum):
-        Let user sort by multiple properties/columns.  - **key**: (optional)
-        when set to `ctrl`, user is required to hold a keyboard key (Ctrl
-        on PC and Command on Mac) - **mode**: when user selects a new
-        column to sort by, it will be set first (`prepend`) or last (`append`)
-        in the sort priority. Defaults to `append` - **modifier**: (optional)
-        allows user to use both multi-sort modes (`append` and `prepend`)
-        simultaneously  **Note**: object notation requires at least **v3.11.0**
-
-        Enum values: [
-          boolean, { key: 'ctrl'; mode: 'prepend', 'append'; modifier: 'shift', 'alt' }
-        ]
-      must_sort (boolean):
-        Forces sorting on the column(s).
-      custom_key_sort (unknown):
-        Function used on specific keys within the item object. `customSort`
-        is skipped for columns with `customKeySort` specified.
-      items_per_page (string, number):
-        Changes how many items per page should be visible. Can be bound
-        to external variable using **v-model:itemsPerPage**.. Setting
-        this prop to `-1` will display all items on the page.
-      expand_on_click (boolean):
-        Expands item when the row is clicked.
-      show_expand (boolean):
-        Shows the expand icon.
-      expanded (string[]):
-        Array of expanded items. Can be bound to external variable using
-        **v-model:expanded**.
-      group_by (SortItem):
-        Configures attributes (and sort order) to group items together.
       update_modelValue (event):
         Event that is emitted when the component's model changes.
       update_expanded (event):
-        Emits when the **expanded** items are updated.
+        The `.sync` event for `expanded` prop.
       update_groupBy (event):
-        Emits when the **group-by** prop is updated.
+        The `.sync` event for `groupBy` prop.
       update_page (event):
-        Emits when the **page** prop is updated.
+        The `.sync` event for `page` prop.
       update_itemsPerPage (event):
-        Emits when the **items-per-page** prop is updated.
+        The `.sync` event for `itemsPerPage` prop.
       update_sortBy (event):
-        Emits when the **sortBy** prop is updated.
+        The `.sync` event for `sortBy` prop.
       update_options (event):
-        Emits when pagination related properties (page, itemsPerPage,
-        sortBy, groupBy, search) is updated.
+        The `.sync` event for `options` prop.
       update_currentItems (event):
-        Emits with the items currently being displayed.
+        The `.sync` event for `currentItems` prop.
     """
 
     def __init__(self, children=None, **kwargs):
         super().__init__("VDataIterator", children, **kwargs)
         self._attr_names += [
             "search",
-            ("model_value", "modelValue"),
             "tag",
-            ("filter_mode", "filterMode"),
-            ("no_filter", "noFilter"),
-            ("custom_filter", "customFilter"),
-            ("custom_key_filter", "customKeyFilter"),
-            ("filter_keys", "filterKeys"),
-            ("select_strategy", "selectStrategy"),
             "items",
-            ("item_value", "itemValue"),
-            ("return_object", "returnObject"),
-            ("value_comparator", "valueComparator"),
-            "transition",
+            ("model_value", "modelValue"),
             "loading",
+            "transition",
+            ("value_comparator", "valueComparator"),
+            ("item_value", "itemValue"),
             ("item_selectable", "itemSelectable"),
+            ("return_object", "returnObject"),
             ("show_select", "showSelect"),
+            ("select_strategy", "selectStrategy"),
             "page",
-            ("initial_sort_order", "initialSortOrder"),
             ("sort_by", "sortBy"),
             ("multi_sort", "multiSort"),
             ("must_sort", "mustSort"),
@@ -5266,6 +5230,11 @@ class VDataIterator(HtmlElement):
             ("show_expand", "showExpand"),
             "expanded",
             ("group_by", "groupBy"),
+            ("filter_mode", "filterMode"),
+            ("no_filter", "noFilter"),
+            ("custom_filter", "customFilter"),
+            ("custom_key_filter", "customKeyFilter"),
+            ("filter_keys", "filterKeys"),
         ]
         self._event_names += [
             ("update_modelValue", "update:modelValue"),
@@ -5287,23 +5256,103 @@ class VDataTable(HtmlElement):
     Args:
       search (string):
         Text input used to filter items.
-      model_value (unknown):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
-      density ('default', 'comfortable', 'compact'):
-        Adjusts the vertical height of the table rows.
+      tag (string, js_fn, FunctionalComponent):
+        Specify a custom tag used on the root element.
       height (string, number):
         Set an explicit height of table.
       width (string, number):
         Sets the width for the component.
-      sticky (boolean):
-        Deprecated, use `fixed-header` instead.
-      tag (string, js_fn, FunctionalComponent):
-        Specify a custom tag used on the root element.
       theme (string):
         Specify a theme for this component and all of its children.
+      items (any[]):
+        An array of strings or objects used for automatically generating
+        children components.
+      model_value (unknown):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
       color (string):
-        Applies a color to sort badges in the table header.
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
+      density ('default', 'comfortable', 'compact'):
+        Adjusts the vertical height of the table rows.
+      loading (string, boolean):
+        Displays linear progress bar. Can either be a String which specifies
+        which color is applied to the progress bar (any material color
+        or theme color - **primary**, **secondary**, **success**, **info**,
+        **warning**, **error**) or a Boolean which uses the component
+        **color** (set by color prop - if it's supported by the component)
+        or the primary color.
+      sticky (boolean):
+        Deprecated, use `fixed-header` instead.
+      mobile (boolean):
+        Determines the display mode of the component. If true, the component
+        will be displayed in mobile mode. If false, the component will
+        be displayed in desktop mode. If null, will be based on the current
+        mobile-breakpoint
+      mobile_breakpoint (number, 'xs', 'sm', 'md', 'lg', 'xl', 'xxl'):
+        Overrides the display configuration default screen size that
+        the component should be considered in mobile.
+      hover (boolean):
+        Adds a hover effects to a table rows.
+      next_icon (enum):
+        Next icon.
+
+        Enum values: [
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
+        ]
+      prev_icon (enum):
+        Previous icon.
+
+        Enum values: [
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
+        ]
+      value_comparator ((a: any, b: any) => boolean):
+        Apply a custom comparison algorithm to compare **model-value**
+        and values contains in the **items** prop.
+      item_value (SelectItemKey<any>):
+        Property on supplied `items` that contains its value.
+      item_selectable (SelectItemKey<any>):
+        Property on supplied `items` that indicates whether the item is selectable.
+      return_object (boolean):
+        Changes the selection behavior to return the object directly
+        rather than the value specified with **item-value**.
+      show_select (boolean):
+        Shows the select checkboxes in both the header and rows (if using default rows).
+      select_strategy ('single', 'page', 'all'):
+        Defines the strategy of selecting items in the list. Possible
+        values are: 'single' (only one item can be selected at a time),
+        'page' ('Select all' button will select only items on the current
+        page), 'all' ('Select all' button will select all items in the
+        list).
+      page (string, number):
+        The current displayed page number (1-indexed).
+      sort_by (SortItem):
+        Changes which item property (or properties) should be used for
+        sort order. Can be used with `.sync` modifier.
+      multi_sort (boolean):
+        If `true` then one can sort on multiple properties.
+      must_sort (boolean):
+        If `true` then one can not disable sorting, it will always switch
+        between ascending and descending.
+      custom_key_sort (unknown):
+        Function used on specific keys within the item object. `customSort`
+        is skipped for columns with `customKeySort` specified.
+      items_per_page (string, number):
+        Changes how many items per page should be visible. Can be used
+        with `.sync` modifier. Setting this prop to `-1` will display
+        all items on the page.
+      expand_on_click (boolean):
+        Expands item when the row is clicked.
+      show_expand (boolean):
+        Shows the expand toggle in default rows.
+      expanded (string[]):
+        Whether the item is expanded or not.
+      group_by (SortItem):
+        Configures attributes (and sort order) to group items together.
+        Can be customized further with `group-header` and `group-summary`
+        slots.
       filter_mode ('every', 'some', 'union', 'intersection'):
         Controls how the results of `customFilter` and `customKeyFilter`
         are combined. All modes only apply `customFilter` to columns
@@ -5324,108 +5373,17 @@ class VDataTable(HtmlElement):
         is skipped for columns with `customKeyFilter` specified.
       filter_keys (string, string[]):
         Array of specific keys to filter on the item.
-      hide_no_data (boolean):
-        Hides the menu when there are no options to show.  Useful for
-        preventing the menu from opening before results are fetched asynchronously.
-         Also has the effect of opening the menu when the `items` array
-        changes if not already open.
-      expand_icon (enum):
-        Icon to display when the expandable row is collapsed.
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
-      collapse_icon (enum):
-        Icon to display when the expandable row is expanded.
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
-      select_strategy ('single', 'page', 'all'):
-        Defines the strategy of selecting items in the list. Possible
-        values are: 'single' (only one item can be selected at a time),
-        'page' ('Select all' button will select only items on the current
-        page), 'all' ('Select all' button will select all items in the
-        list).
-      items (any[]):
-        An array of strings or objects used for automatically generating
-        children components.
-      item_value (SelectItemKey):
-        Property on supplied `items` that contains its value.
-      return_object (boolean):
-        Changes the selection behavior to return the object directly
-        rather than the value specified with **item-value**.
-      value_comparator (((a: any, b: any, recursionCache: { delete: (key: WeakKey) => boolean; get: (key: WeakKey) => any; has: (key: WeakKey) => boolean; set: (key: WeakKey, value: any) => WeakMap<WeakKey, any>; __@toStringTag@3888: string }) => boolean)):
-        Apply a custom comparison algorithm to compare **model-value**
-        and values contains in the **items** prop.
-      no_data_text (string):
-        Text shown when no items are provided to the component.
-      loading (string, boolean):
-        Displays `loading` slot if set to `true`
-      mobile (boolean):
-        Determines the display mode of the component. If true, the component
-        will be displayed in mobile mode. If false, the component will
-        be displayed in desktop mode. If null, will be based on the current
-        mobile-breakpoint
-      item_selectable (SelectItemKey):
-        Property on supplied `items` that indicates whether the item is selectable.
-      show_select (boolean):
-        Shows the select checkboxes in both the header and rows (if using default rows).
-      page (string, number):
-        The current displayed page number (1-indexed).
-      initial_sort_order ('desc', 'asc'):
-        Specifies the initial sort order when an unsorted column is clicked.
-      sort_by (SortItem):
-        Changes which item property (or properties) should be used for
-        sort order. Can be bound to external variable using **v-model:sortBy**..
-      multi_sort (enum):
-        Let user sort by multiple properties/columns.  - **key**: (optional)
-        when set to `ctrl`, user is required to hold a keyboard key (Ctrl
-        on PC and Command on Mac) - **mode**: when user selects a new
-        column to sort by, it will be set first (`prepend`) or last (`append`)
-        in the sort priority. Defaults to `append` - **modifier**: (optional)
-        allows user to use both multi-sort modes (`append` and `prepend`)
-        simultaneously  **Note**: object notation requires at least **v3.11.0**
-
-        Enum values: [
-          boolean, { key: 'ctrl'; mode: 'prepend', 'append'; modifier: 'shift', 'alt' }
-        ]
-      must_sort (boolean):
-        Forces sorting on the column(s).
-      custom_key_sort (unknown):
-        Function used on specific keys within the item object. `customSort`
-        is skipped for columns with `customKeySort` specified.
-      items_per_page (string, number):
-        Changes how many items per page should be visible. Can be bound
-        to external variable using **v-model:itemsPerPage**.. Setting
-        this prop to `-1` will display all items on the page.
-      expand_on_click (boolean):
-        Expands item when the row is clicked.
-      show_expand (boolean):
-        Shows the expand toggle in default rows.
-      expanded (string[]):
-        Array of expanded items. Can be bound to external variable using
-        **v-model:expanded**.
-      group_by (SortItem):
-        Configures attributes (and sort order) to group items together.
-        Can be customized further with `group-header` and `group-summary`
-        slots.
       header_props (unknown):
         Pass props to the default header. See [`v-data-table-headers`
         API](/api/v-data-table-headers) for more information.
-      cell_props (enum):
+      cell_props (Record<string, any>, js_fn):
         An object of additional props to be passed to each `<td>` in
         the table body. Also accepts a function that will be called for
         each cell. If the same prop is defined both here and in `cellProps`
         in a headers object, the value from the headers object will be
         used.
-
-        Enum values: [
-          Record<string, any>, ((      data: Pick<        ItemKeySlot<any>,
-                 'value', 'item', 'index', 'internalItem', js_fn
-        ]
       disable_sort (boolean):
-        Toggles rendering of sort button.
+        Disables sorting completely.
       headers (enum):
         An array of objects that each describe a header column.
 
@@ -5433,7 +5391,7 @@ class VDataTable(HtmlElement):
           {  readonly key?:, (string & {}), 'data-table-group', 'data-table-select',
           'data-table-expand', undefined  readonly value?: SelectItemKey<any>
            readonly title?: string, undefined  readonly fixed?: boolean,
-          'end', 'start', undefined  readonly align?: 'end', 'start', 'center',
+          'start', 'end', undefined  readonly align?: 'start', 'end', 'center',
           undefined  readonly width?: string, number, undefined  readonly
           minWidth?: string, number, undefined  readonly maxWidth?: string,
           number, undefined  readonly nowrap?: boolean, undefined  readonly
@@ -5447,29 +5405,41 @@ class VDataTable(HtmlElement):
         ]
       loading_text (string):
         Text shown when the data is loading.
-      mobile_breakpoint (number, 'xs', 'sm', 'md', 'lg', 'xl', 'xxl'):
-        Overrides the display configuration default screen size that
-        the component should be considered in mobile.
+      hide_no_data (boolean):
+        Hides the menu when there are no options to show.  Useful for
+        preventing the menu from opening before results are fetched asynchronously.
+         Also has the effect of opening the menu when the `items` array
+        changes if not already open.
+      no_data_text (string):
+        Text shown when no items are provided to the component.
+      collapse_icon (enum):
+        Icon to display when the expandable row is expanded.
+
+        Enum values: [
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
+        ]
+      expand_icon (enum):
+        Icon to display when the expandable row is collapsed.
+
+        Enum values: [
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
+        ]
       group_collapse_icon (enum):
         Icon to display when the row group is expanded.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       group_expand_icon (enum):
         Icon to display when the row group is collapsed.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
-      row_props (enum):
+      row_props (Record<string, any>, js_fn):
         An object of additional props to be passed to each `<tr>` in
         the table body. Also accepts a function that will be called for
         each row.
-
-        Enum values: [
-          Record<string, any>, ((      data: Pick<ItemKeySlot<any>, 'item', 'index', js_fn
-        ]
       hide_default_body (boolean):
         Hides the default body.
       hide_default_footer (boolean):
@@ -5482,44 +5452,30 @@ class VDataTable(HtmlElement):
         Icon used for ascending sort button.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       sort_desc_icon (enum):
         Icon used for descending sort button.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       fixed_footer (boolean):
         Use the fixed-footer prop together with the height prop to fix
         the footer to the bottom of the table.
-      hover (boolean):
-        Adds a hover effects to a table rows.
       striped ('odd', 'even'):
         Applies a background to either **even** or **odd** rows.
-      prev_icon (enum):
-        Previous icon.
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
-      next_icon (enum):
-        Next icon.
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
       first_icon (enum):
         First icon.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       last_icon (enum):
         Last icon.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       items_per_page_text (string):
         Text for items-per-page dropdown.
@@ -5533,14 +5489,14 @@ class VDataTable(HtmlElement):
         Label for next page.
       last_page_label (string):
         Label for last page.
-      items_per_page_options ((number, { title: string; value: number })[]):
+      items_per_page_options ((number , { title: string; value: number })[]):
         Array of options to show in the items-per-page dropdown.
       show_current_page (boolean):
         Show current page number between prev/next icons.
       update_modelValue (event):
         Emits when the component's model changes.
       update_expanded (event):
-        Emits when the **expanded** items are updated.
+        Emits when the **expanded** prop is updated.
       update_groupBy (event):
         Emits when the **group-by** prop is updated.
       update_page (event):
@@ -5561,34 +5517,28 @@ class VDataTable(HtmlElement):
         self.ttsSensitive()
         self._attr_names += [
             "search",
-            ("model_value", "modelValue"),
-            "density",
+            "tag",
             "height",
             "width",
-            "sticky",
-            "tag",
             "theme",
-            "color",
-            ("filter_mode", "filterMode"),
-            ("no_filter", "noFilter"),
-            ("custom_filter", "customFilter"),
-            ("custom_key_filter", "customKeyFilter"),
-            ("filter_keys", "filterKeys"),
-            ("hide_no_data", "hideNoData"),
-            ("expand_icon", "expandIcon"),
-            ("collapse_icon", "collapseIcon"),
-            ("select_strategy", "selectStrategy"),
             "items",
-            ("item_value", "itemValue"),
-            ("return_object", "returnObject"),
-            ("value_comparator", "valueComparator"),
-            ("no_data_text", "noDataText"),
+            ("model_value", "modelValue"),
+            "color",
+            "density",
             "loading",
+            "sticky",
             "mobile",
+            ("mobile_breakpoint", "mobileBreakpoint"),
+            "hover",
+            ("next_icon", "nextIcon"),
+            ("prev_icon", "prevIcon"),
+            ("value_comparator", "valueComparator"),
+            ("item_value", "itemValue"),
             ("item_selectable", "itemSelectable"),
+            ("return_object", "returnObject"),
             ("show_select", "showSelect"),
+            ("select_strategy", "selectStrategy"),
             "page",
-            ("initial_sort_order", "initialSortOrder"),
             ("sort_by", "sortBy"),
             ("multi_sort", "multiSort"),
             ("must_sort", "mustSort"),
@@ -5598,12 +5548,20 @@ class VDataTable(HtmlElement):
             ("show_expand", "showExpand"),
             "expanded",
             ("group_by", "groupBy"),
+            ("filter_mode", "filterMode"),
+            ("no_filter", "noFilter"),
+            ("custom_filter", "customFilter"),
+            ("custom_key_filter", "customKeyFilter"),
+            ("filter_keys", "filterKeys"),
             ("header_props", "headerProps"),
             ("cell_props", "cellProps"),
             ("disable_sort", "disableSort"),
             "headers",
             ("loading_text", "loadingText"),
-            ("mobile_breakpoint", "mobileBreakpoint"),
+            ("hide_no_data", "hideNoData"),
+            ("no_data_text", "noDataText"),
+            ("collapse_icon", "collapseIcon"),
+            ("expand_icon", "expandIcon"),
             ("group_collapse_icon", "groupCollapseIcon"),
             ("group_expand_icon", "groupExpandIcon"),
             ("row_props", "rowProps"),
@@ -5614,10 +5572,7 @@ class VDataTable(HtmlElement):
             ("sort_asc_icon", "sortAscIcon"),
             ("sort_desc_icon", "sortDescIcon"),
             ("fixed_footer", "fixedFooter"),
-            "hover",
             "striped",
-            ("prev_icon", "prevIcon"),
-            ("next_icon", "nextIcon"),
             ("first_icon", "firstIcon"),
             ("last_icon", "lastIcon"),
             ("items_per_page_text", "itemsPerPageText"),
@@ -5647,34 +5602,29 @@ class VDataTableFooter(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-data-table-footer>`_.
 
     Args:
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
-      prev_icon (enum):
-        Previous icon.
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
       next_icon (enum):
         Next icon.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
+        ]
+      prev_icon (enum):
+        Previous icon.
+
+        Enum values: [
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       first_icon (enum):
         First icon.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       last_icon (enum):
         Last icon.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       items_per_page_text (string):
         Text for items-per-page dropdown.
@@ -5688,7 +5638,7 @@ class VDataTableFooter(HtmlElement):
         Label for next page.
       last_page_label (string):
         Label for last page.
-      items_per_page_options ((number, { title: string; value: number })[]):
+      items_per_page_options ((number , { title: string; value: number })[]):
         Array of options to show in the items-per-page dropdown.
       show_current_page (boolean):
         Show current page number between prev/next icons.
@@ -5697,9 +5647,8 @@ class VDataTableFooter(HtmlElement):
     def __init__(self, children=None, **kwargs):
         super().__init__("VDataTableFooter", children, **kwargs)
         self._attr_names += [
-            "color",
-            ("prev_icon", "prevIcon"),
             ("next_icon", "nextIcon"),
+            ("prev_icon", "prevIcon"),
             ("first_icon", "firstIcon"),
             ("last_icon", "lastIcon"),
             ("items_per_page_text", "itemsPerPageText"),
@@ -5720,12 +5669,11 @@ class VDataTableHeaders(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-data-table-headers>`_.
 
     Args:
-      density ('default', 'comfortable', 'compact'):
-        Adjusts the vertical height used by the component.
-      sticky (boolean):
-        Deprecated, use `fixed-header` instead.
       color (string):
-        Applies a color to sort badges in the table header.
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
       loading (string, boolean):
         Displays linear progress bar. Can either be a String which specifies
         which color is applied to the progress bar (any material color
@@ -5733,51 +5681,49 @@ class VDataTableHeaders(HtmlElement):
         **warning**, **error**) or a Boolean which uses the component
         **color** (set by color prop - if it's supported by the component)
         or the primary color.
+      sticky (boolean):
+        Deprecated, use `fixed-header` instead.
       mobile (boolean):
         Determines the display mode of the component. If true, the component
         will be displayed in mobile mode. If false, the component will
         be displayed in desktop mode. If null, will be based on the current
         mobile-breakpoint
-      initial_sort_order ('desc', 'asc'):
-        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VDataTableHeaders.json))
-      multi_sort (boolean):
-        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VDataTableHeaders.json))
-      header_props (unknown):
-        Additional props to be be passed to the default header
-      disable_sort (boolean):
-        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VDataTableHeaders.json))
       mobile_breakpoint (number, 'xs', 'sm', 'md', 'lg', 'xl', 'xxl'):
         Overrides the display configuration default screen size that
         the component should be considered in mobile.
+      multi_sort (boolean):
+        Sort on multiple columns at the same time.
+      header_props (unknown):
+        Additional props to be be passed to the default header
+      disable_sort (boolean):
+        Toggles rendering of sort button.
       fixed_header (boolean):
         Sticks the header to the top of the table.
       sort_asc_icon (enum):
         Icon used for ascending sort button.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       sort_desc_icon (enum):
         Icon used for descending sort button.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
     """
 
     def __init__(self, children=None, **kwargs):
         super().__init__("VDataTableHeaders", children, **kwargs)
         self._attr_names += [
-            "density",
-            "sticky",
             "color",
             "loading",
+            "sticky",
             "mobile",
-            ("initial_sort_order", "initialSortOrder"),
+            ("mobile_breakpoint", "mobileBreakpoint"),
             ("multi_sort", "multiSort"),
             ("header_props", "headerProps"),
             ("disable_sort", "disableSort"),
-            ("mobile_breakpoint", "mobileBreakpoint"),
             ("fixed_header", "fixedHeader"),
             ("sort_asc_icon", "sortAscIcon"),
             ("sort_desc_icon", "sortDescIcon"),
@@ -5791,44 +5737,32 @@ class VDataTableRow(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-data-table-row>`_.
 
     Args:
-      density ('default', 'comfortable', 'compact'):
-        Adjusts the vertical height used by the component.
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
-      item (unknown):
-        Data (key, index and column values) of the displayed item.
-      expand_icon (enum):
-        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VDataTableRow.json))
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
-      collapse_icon (enum):
-        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VDataTableRow.json))
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
       mobile (boolean):
         Determines the display mode of the component. If true, the component
         will be displayed in mobile mode. If false, the component will
         be displayed in desktop mode. If null, will be based on the current
         mobile-breakpoint
-      cell_props (enum):
-        Props to be applied to the cell.
-
-        Enum values: [
-          Record<string, any>, ((      data: Pick<        ItemKeySlot<unknown>,
-                 'value', 'item', 'index', 'internalItem', js_fn
-        ]
-      index (number):
-        Row index.
       mobile_breakpoint (number, 'xs', 'sm', 'md', 'lg', 'xl', 'xxl'):
         Overrides the display configuration default screen size that
         the component should be considered in mobile.
+      item (unknown):
+        Data (key, index and column values) of the displayed item.
+      cell_props (Record<string, any>, js_fn):
+        Props to be applied to the cell.
+      index (number):
+        Row index.
+      collapse_icon (enum):
+        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VDataTableRow.json))
+
+        Enum values: [
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
+        ]
+      expand_icon (enum):
+        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VDataTableRow.json))
+
+        Enum values: [
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
+        ]
       contextmenu (event):
         The event emitted when the user clicks the context menu button.
       dblclick (event):
@@ -5838,15 +5772,13 @@ class VDataTableRow(HtmlElement):
     def __init__(self, children=None, **kwargs):
         super().__init__("VDataTableRow", children, **kwargs)
         self._attr_names += [
-            "density",
-            "color",
-            "item",
-            ("expand_icon", "expandIcon"),
-            ("collapse_icon", "collapseIcon"),
             "mobile",
+            ("mobile_breakpoint", "mobileBreakpoint"),
+            "item",
             ("cell_props", "cellProps"),
             "index",
-            ("mobile_breakpoint", "mobileBreakpoint"),
+            ("collapse_icon", "collapseIcon"),
+            ("expand_icon", "expandIcon"),
         ]
         self._event_names += [
             "click",
@@ -5861,35 +5793,9 @@ class VDataTableRows(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-data-table-rows>`_.
 
     Args:
-      density ('default', 'comfortable', 'compact'):
-        Adjusts the vertical height used by the component.
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
-      hide_no_data (boolean):
-        Hides the menu when there are no options to show.  Useful for
-        preventing the menu from opening before results are fetched asynchronously.
-         Also has the effect of opening the menu when the `items` array
-        changes if not already open.
-      expand_icon (enum):
-        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VDataTableRow.json))
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
-      collapse_icon (enum):
-        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VDataTableRow.json))
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
       items (DataTableItem):
         An array of strings or objects used for automatically generating
         children components.
-      no_data_text (string):
-        Text shown when no items are provided to the component.
       loading (string, boolean):
         Displays `loading` slot if set to `true`
       mobile (boolean):
@@ -5897,59 +5803,67 @@ class VDataTableRows(HtmlElement):
         will be displayed in mobile mode. If false, the component will
         be displayed in desktop mode. If null, will be based on the current
         mobile-breakpoint
-      cell_props (enum):
+      mobile_breakpoint (number, 'xs', 'sm', 'md', 'lg', 'xl', 'xxl'):
+        Overrides the display configuration default screen size that
+        the component should be considered in mobile.
+      cell_props (Record<string, any>, js_fn):
         An object of additional props to be passed to each `<td>` in
         the table body. Also accepts a function that will be called for
         each cell. If the same prop is defined both here and in `cellProps`
         in a headers object, the value from the headers object will be
         used.
-
-        Enum values: [
-          Record<string, any>, ((      data: Pick<        ItemKeySlot<any>,
-                 'value', 'item', 'index', 'internalItem', js_fn
-        ]
       loading_text (string):
         Text shown when the data is loading.
-      mobile_breakpoint (number, 'xs', 'sm', 'md', 'lg', 'xl', 'xxl'):
-        Overrides the display configuration default screen size that
-        the component should be considered in mobile.
+      hide_no_data (boolean):
+        Hides the menu when there are no options to show.  Useful for
+        preventing the menu from opening before results are fetched asynchronously.
+         Also has the effect of opening the menu when the `items` array
+        changes if not already open.
+      no_data_text (string):
+        Text shown when no items are provided to the component.
+      collapse_icon (enum):
+        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VDataTableRow.json))
+
+        Enum values: [
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
+        ]
+      expand_icon (enum):
+        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VDataTableRow.json))
+
+        Enum values: [
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
+        ]
       group_collapse_icon (enum):
         MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VDataTableGroupHeaderRow.json))
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       group_expand_icon (enum):
         MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VDataTableGroupHeaderRow.json))
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
-      row_props (enum):
+      row_props (Record<string, any>, js_fn):
         An object of additional props to be passed to each `<tr>` in
         the table body. Also accepts a function that will be called for
         each row.
-
-        Enum values: [
-          Record<string, any>, ((      data: Pick<ItemKeySlot<any>, 'item', 'index', js_fn
-        ]
     """
 
     def __init__(self, children=None, **kwargs):
         super().__init__("VDataTableRows", children, **kwargs)
         self._attr_names += [
-            "density",
-            "color",
-            ("hide_no_data", "hideNoData"),
-            ("expand_icon", "expandIcon"),
-            ("collapse_icon", "collapseIcon"),
             "items",
-            ("no_data_text", "noDataText"),
             "loading",
             "mobile",
+            ("mobile_breakpoint", "mobileBreakpoint"),
             ("cell_props", "cellProps"),
             ("loading_text", "loadingText"),
-            ("mobile_breakpoint", "mobileBreakpoint"),
+            ("hide_no_data", "hideNoData"),
+            ("no_data_text", "noDataText"),
+            ("collapse_icon", "collapseIcon"),
+            ("expand_icon", "expandIcon"),
             ("group_collapse_icon", "groupCollapseIcon"),
             ("group_expand_icon", "groupExpandIcon"),
             ("row_props", "rowProps"),
@@ -5965,89 +5879,83 @@ class VDataTableServer(HtmlElement):
     Args:
       search (string):
         Text input used to filter items.
-      model_value (unknown):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
-      density ('default', 'comfortable', 'compact'):
-        Adjusts the vertical height used by the component.
+      tag (string, js_fn, FunctionalComponent):
+        Specify a custom tag used on the root element.
       height (string, number):
         Use the height prop to set the height of the table.
       width (string, number):
         Sets the width for the component.
-      sticky (boolean):
-        Deprecated, use `fixed-header` instead.
-      tag (string, js_fn, FunctionalComponent):
-        Specify a custom tag used on the root element.
       theme (string):
         Specify a theme for this component and all of its children.
+      items (any[]):
+        An array of strings or objects used for automatically generating
+        children components.
+      model_value (unknown):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
       color (string):
-        Applies a color to sort badges in the table header.
-      hide_no_data (boolean):
-        Hides the menu when there are no options to show.  Useful for
-        preventing the menu from opening before results are fetched asynchronously.
-         Also has the effect of opening the menu when the `items` array
-        changes if not already open.
-      expand_icon (enum):
-        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VDataTableRow.json))
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
+      density ('default', 'comfortable', 'compact'):
+        Adjusts the vertical height used by the component.
+      loading (string, boolean):
+        Displays linear progress bar. Can either be a String which specifies
+        which color is applied to the progress bar (any material color
+        or theme color - **primary**, **secondary**, **success**, **info**,
+        **warning**, **error**) or a Boolean which uses the component
+        **color** (set by color prop - if it's supported by the component)
+        or the primary color.
+      sticky (boolean):
+        Deprecated, use `fixed-header` instead.
+      mobile (boolean):
+        Determines the display mode of the component. If true, the component
+        will be displayed in mobile mode. If false, the component will
+        be displayed in desktop mode. If null, will be based on the current
+        mobile-breakpoint
+      mobile_breakpoint (number, 'xs', 'sm', 'md', 'lg', 'xl', 'xxl'):
+        Overrides the display configuration default screen size that
+        the component should be considered in mobile.
+      hover (boolean):
+        Will add a hover effect to a table's row when the mouse is over it.
+      next_icon (enum):
+        Next icon.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
-      collapse_icon (enum):
-        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VDataTableRow.json))
+      prev_icon (enum):
+        Previous icon.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
+      value_comparator ((a: any, b: any) => boolean):
+        Apply a custom comparison algorithm to compare **model-value**
+        and values contains in the **items** prop.
+      item_value (SelectItemKey<any>):
+        Property on supplied `items` that contains its value.
+      item_selectable (SelectItemKey<any>):
+        Property on supplied `items` that indicates whether the item is selectable.
+      return_object (boolean):
+        Changes the selection behavior to return the object directly
+        rather than the value specified with **item-value**.
+      show_select (boolean):
+        Shows the column with checkboxes for selecting items in the list.
       select_strategy ('single', 'page', 'all'):
         Defines the strategy of selecting items in the list. Possible
         values are: 'single' (only one item can be selected at a time),
         'page' ('Select all' button will select only items on the current
         page), 'all' ('Select all' button will select all items in the
         list).
-      items (any[]):
-        An array of strings or objects used for automatically generating
-        children components.
-      item_value (SelectItemKey):
-        Property on supplied `items` that contains its value.
-      return_object (boolean):
-        Changes the selection behavior to return the object directly
-        rather than the value specified with **item-value**.
-      value_comparator (((a: any, b: any, recursionCache: { delete: (key: WeakKey) => boolean; get: (key: WeakKey) => any; has: (key: WeakKey) => boolean; set: (key: WeakKey, value: any) => WeakMap<WeakKey, any>; __@toStringTag@3888: string }) => boolean)):
-        Apply a custom comparison algorithm to compare **model-value**
-        and values contains in the **items** prop.
-      no_data_text (string):
-        Text shown when no items are provided to the component.
-      loading (string, boolean):
-        Displays `loading` slot if set to `true`
-      mobile (boolean):
-        Determines the display mode of the component. If true, the component
-        will be displayed in mobile mode. If false, the component will
-        be displayed in desktop mode. If null, will be based on the current
-        mobile-breakpoint
-      item_selectable (SelectItemKey):
-        Property on supplied `items` that indicates whether the item is selectable.
-      show_select (boolean):
-        Shows the column with checkboxes for selecting items in the list.
       page (string, number):
         The current displayed page number (1-indexed).
-      initial_sort_order ('desc', 'asc'):
-        Specifies the initial sort order when an unsorted column is clicked.
       sort_by (SortItem):
         Array of column keys and sort orders that determines the sort
         order of the table.
-      multi_sort (enum):
-        Let user sort by multiple properties/columns.  - **key**: (optional)
-        when set to `ctrl`, user is required to hold a keyboard key (Ctrl
-        on PC and Command on Mac) - **mode**: when user selects a new
-        column to sort by, it will be set first (`prepend`) or last (`append`)
-        in the sort priority. Defaults to `append` - **modifier**: (optional)
-        allows user to use both multi-sort modes (`append` and `prepend`)
-        simultaneously  **Note**: object notation requires at least **v3.11.0**
-
-        Enum values: [
-          boolean, { key: 'ctrl'; mode: 'prepend', 'append'; modifier: 'shift', 'alt' }
-        ]
+      multi_sort (boolean):
+        Sort on multiple columns at the same time.
       must_sort (boolean):
         Forces sorting on the column(s).
       custom_key_sort (unknown):
@@ -6060,24 +5968,18 @@ class VDataTableServer(HtmlElement):
       show_expand (boolean):
         Shows the expand icon.
       expanded (string[]):
-        Array of expanded items. Can be bound to external variable using
-        **v-model:expanded**.
+        Whether the item is expanded or not.
       group_by (SortItem):
         Defines the grouping of the table items.
       header_props (unknown):
         Pass props to the default header. See [`v-data-table-server`
         API](/api/v-data-table-server) for more information.
-      cell_props (enum):
+      cell_props (Record<string, any>, js_fn):
         An object of additional props to be passed to each `<td>` in
         the table body. Also accepts a function that will be called for
         each cell. If the same prop is defined both here and in `cellProps`
         in a headers object, the value from the headers object will be
         used.
-
-        Enum values: [
-          Record<string, any>, ((      data: Pick<        ItemKeySlot<any>,
-                 'value', 'item', 'index', 'internalItem', js_fn
-        ]
       items_length (string, number):
         Number of all items.
       disable_sort (boolean):
@@ -6089,7 +5991,7 @@ class VDataTableServer(HtmlElement):
           {  readonly key?:, (string & {}), 'data-table-group', 'data-table-select',
           'data-table-expand', undefined  readonly value?: SelectItemKey<any>
            readonly title?: string, undefined  readonly fixed?: boolean,
-          'end', 'start', undefined  readonly align?: 'end', 'start', 'center',
+          'start', 'end', undefined  readonly align?: 'start', 'end', 'center',
           undefined  readonly width?: string, number, undefined  readonly
           minWidth?: string, number, undefined  readonly maxWidth?: string,
           number, undefined  readonly nowrap?: boolean, undefined  readonly
@@ -6103,29 +6005,41 @@ class VDataTableServer(HtmlElement):
         ]
       loading_text (string):
         Text shown when the data is loading.
-      mobile_breakpoint (number, 'xs', 'sm', 'md', 'lg', 'xl', 'xxl'):
-        Overrides the display configuration default screen size that
-        the component should be considered in mobile.
+      hide_no_data (boolean):
+        Hides the menu when there are no options to show.  Useful for
+        preventing the menu from opening before results are fetched asynchronously.
+         Also has the effect of opening the menu when the `items` array
+        changes if not already open.
+      no_data_text (string):
+        Text shown when no items are provided to the component.
+      collapse_icon (enum):
+        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VDataTableRow.json))
+
+        Enum values: [
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
+        ]
+      expand_icon (enum):
+        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VDataTableRow.json))
+
+        Enum values: [
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
+        ]
       group_collapse_icon (enum):
         MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VDataTableGroupHeaderRow.json))
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       group_expand_icon (enum):
         MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VDataTableGroupHeaderRow.json))
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
-      row_props (enum):
+      row_props (Record<string, any>, js_fn):
         An object of additional props to be passed to each `<tr>` in
         the table body. Also accepts a function that will be called for
         each row.
-
-        Enum values: [
-          Record<string, any>, ((      data: Pick<ItemKeySlot<any>, 'item', 'index', js_fn
-        ]
       hide_default_body (boolean):
         Hides the default body.
       hide_default_footer (boolean):
@@ -6139,44 +6053,30 @@ class VDataTableServer(HtmlElement):
         Icon used for ascending sort button.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       sort_desc_icon (enum):
         Icon used for descending sort button.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       fixed_footer (boolean):
         Use the fixed-footer prop together with the height prop to fix
         the footer to the bottom of the table.
-      hover (boolean):
-        Will add a hover effect to a table's row when the mouse is over it.
       striped ('odd', 'even'):
         Applies a background to either **even** or **odd** rows.
-      prev_icon (enum):
-        Previous icon.
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
-      next_icon (enum):
-        Next icon.
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
       first_icon (enum):
         First icon.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       last_icon (enum):
         Last icon.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       items_per_page_text (string):
         Text for items-per-page dropdown.
@@ -6190,7 +6090,7 @@ class VDataTableServer(HtmlElement):
         Label for next page.
       last_page_label (string):
         Label for last page.
-      items_per_page_options ((number, { title: string; value: number })[]):
+      items_per_page_options ((number , { title: string; value: number })[]):
         Array of options to show in the items-per-page dropdown.
       show_current_page (boolean):
         Show current page number between prev/next icons.
@@ -6215,29 +6115,28 @@ class VDataTableServer(HtmlElement):
         super().__init__("VDataTableServer", children, **kwargs)
         self._attr_names += [
             "search",
-            ("model_value", "modelValue"),
-            "density",
+            "tag",
             "height",
             "width",
-            "sticky",
-            "tag",
             "theme",
-            "color",
-            ("hide_no_data", "hideNoData"),
-            ("expand_icon", "expandIcon"),
-            ("collapse_icon", "collapseIcon"),
-            ("select_strategy", "selectStrategy"),
             "items",
-            ("item_value", "itemValue"),
-            ("return_object", "returnObject"),
-            ("value_comparator", "valueComparator"),
-            ("no_data_text", "noDataText"),
+            ("model_value", "modelValue"),
+            "color",
+            "density",
             "loading",
+            "sticky",
             "mobile",
+            ("mobile_breakpoint", "mobileBreakpoint"),
+            "hover",
+            ("next_icon", "nextIcon"),
+            ("prev_icon", "prevIcon"),
+            ("value_comparator", "valueComparator"),
+            ("item_value", "itemValue"),
             ("item_selectable", "itemSelectable"),
+            ("return_object", "returnObject"),
             ("show_select", "showSelect"),
+            ("select_strategy", "selectStrategy"),
             "page",
-            ("initial_sort_order", "initialSortOrder"),
             ("sort_by", "sortBy"),
             ("multi_sort", "multiSort"),
             ("must_sort", "mustSort"),
@@ -6253,7 +6152,10 @@ class VDataTableServer(HtmlElement):
             ("disable_sort", "disableSort"),
             "headers",
             ("loading_text", "loadingText"),
-            ("mobile_breakpoint", "mobileBreakpoint"),
+            ("hide_no_data", "hideNoData"),
+            ("no_data_text", "noDataText"),
+            ("collapse_icon", "collapseIcon"),
+            ("expand_icon", "expandIcon"),
             ("group_collapse_icon", "groupCollapseIcon"),
             ("group_expand_icon", "groupExpandIcon"),
             ("row_props", "rowProps"),
@@ -6264,10 +6166,7 @@ class VDataTableServer(HtmlElement):
             ("sort_asc_icon", "sortAscIcon"),
             ("sort_desc_icon", "sortDescIcon"),
             ("fixed_footer", "fixedFooter"),
-            "hover",
             "striped",
-            ("prev_icon", "prevIcon"),
-            ("next_icon", "nextIcon"),
             ("first_icon", "firstIcon"),
             ("last_icon", "lastIcon"),
             ("items_per_page_text", "itemsPerPageText"),
@@ -6298,23 +6197,82 @@ class VDataTableVirtual(HtmlElement):
     Args:
       search (string):
         Text input used to filter items.
-      model_value (unknown):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
-      density ('default', 'comfortable', 'compact'):
-        Adjusts the vertical height used by the component.
+      tag (string, js_fn, FunctionalComponent):
+        Specify a custom tag used on the root element.
       height (string, number):
         Use the height prop to set the height of the table.
       width (string, number):
         Sets the width for the component.
-      sticky (boolean):
-        Deprecated, use `fixed-header` instead.
-      tag (string, js_fn, FunctionalComponent):
-        Specify a custom tag used on the root element.
       theme (string):
         Specify a theme for this component and all of its children.
+      items (any[]):
+        An array of strings or objects used for automatically generating
+        children components.
+      model_value (unknown):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
       color (string):
-        Applies a color to sort badges in the table header.
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
+      density ('default', 'comfortable', 'compact'):
+        Adjusts the vertical height used by the component.
+      loading (string, boolean):
+        Displays linear progress bar. Can either be a String which specifies
+        which color is applied to the progress bar (any material color
+        or theme color - **primary**, **secondary**, **success**, **info**,
+        **warning**, **error**) or a Boolean which uses the component
+        **color** (set by color prop - if it's supported by the component)
+        or the primary color.
+      sticky (boolean):
+        Deprecated, use `fixed-header` instead.
+      mobile (boolean):
+        Determines the display mode of the component. If true, the component
+        will be displayed in mobile mode. If false, the component will
+        be displayed in desktop mode. If null, will be based on the current
+        mobile-breakpoint
+      mobile_breakpoint (number, 'xs', 'sm', 'md', 'lg', 'xl', 'xxl'):
+        Overrides the display configuration default screen size that
+        the component should be considered in mobile.
+      hover (boolean):
+        Will add a hover effect to a table's row when the mouse is over it.
+      value_comparator ((a: any, b: any) => boolean):
+        Apply a custom comparison algorithm to compare **model-value**
+        and values contains in the **items** prop.
+      item_value (SelectItemKey<any>):
+        Property on supplied `items` that contains its value.
+      item_selectable (SelectItemKey<any>):
+        Property on supplied `items` that indicates whether the item is selectable.
+      return_object (boolean):
+        Changes the selection behavior to return the object directly
+        rather than the value specified with **item-value**.
+      show_select (boolean):
+        Shows the column with checkboxes for selecting items in the list.
+      select_strategy ('single', 'page', 'all'):
+        Defines the strategy of selecting items in the list. Possible
+        values are: 'single' (only one item can be selected at a time),
+        'page' ('Select all' button will select only items on the current
+        page), 'all' ('Select all' button will select all items in the
+        list).
+      sort_by (SortItem):
+        Array of column keys and sort orders that determines the sort
+        order of the table.
+      multi_sort (boolean):
+        Sort on multiple columns at the same time.
+      must_sort (boolean):
+        Forces sorting on the column(s).
+      custom_key_sort (unknown):
+        Function used on specific keys within the item object. `customSort`
+        is skipped for columns with `customKeySort` specified.
+      expand_on_click (boolean):
+        Expands item when the row is clicked.
+      show_expand (boolean):
+        Shows the expand icon.
+      expanded (string[]):
+        Whether the item is expanded or not.
+      group_by (SortItem):
+        Defines the grouping of the table items.
       filter_mode ('every', 'some', 'union', 'intersection'):
         Controls how the results of `customFilter` and `customKeyFilter`
         are combined. All modes only apply `customFilter` to columns
@@ -6341,97 +6299,14 @@ class VDataTableVirtual(HtmlElement):
         is skipped for columns with `customKeyFilter` specified.
       filter_keys (string, string[]):
         Array of specific keys to filter on the item.
-      hide_no_data (boolean):
-        Hides the menu when there are no options to show.  Useful for
-        preventing the menu from opening before results are fetched asynchronously.
-         Also has the effect of opening the menu when the `items` array
-        changes if not already open.
-      expand_icon (enum):
-        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VDataTableRow.json))
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
-      collapse_icon (enum):
-        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VDataTableRow.json))
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
-      select_strategy ('single', 'page', 'all'):
-        Defines the strategy of selecting items in the list. Possible
-        values are: 'single' (only one item can be selected at a time),
-        'page' ('Select all' button will select only items on the current
-        page), 'all' ('Select all' button will select all items in the
-        list).
-      items (any[]):
-        An array of strings or objects used for automatically generating
-        children components.
-      item_value (SelectItemKey):
-        Property on supplied `items` that contains its value.
-      return_object (boolean):
-        Changes the selection behavior to return the object directly
-        rather than the value specified with **item-value**.
-      value_comparator (((a: any, b: any, recursionCache: { delete: (key: WeakKey) => boolean; get: (key: WeakKey) => any; has: (key: WeakKey) => boolean; set: (key: WeakKey, value: any) => WeakMap<WeakKey, any>; __@toStringTag@3888: string }) => boolean)):
-        Apply a custom comparison algorithm to compare **model-value**
-        and values contains in the **items** prop.
-      no_data_text (string):
-        Text shown when no items are provided to the component.
-      loading (string, boolean):
-        Displays `loading` slot if set to `true`
-      mobile (boolean):
-        Determines the display mode of the component. If true, the component
-        will be displayed in mobile mode. If false, the component will
-        be displayed in desktop mode. If null, will be based on the current
-        mobile-breakpoint
-      item_selectable (SelectItemKey):
-        Property on supplied `items` that indicates whether the item is selectable.
-      show_select (boolean):
-        Shows the column with checkboxes for selecting items in the list.
-      initial_sort_order ('desc', 'asc'):
-        Specifies the initial sort order when an unsorted column is clicked.
-      sort_by (SortItem):
-        Array of column keys and sort orders that determines the sort
-        order of the table.
-      multi_sort (enum):
-        Let user sort by multiple properties/columns.  - **key**: (optional)
-        when set to `ctrl`, user is required to hold a keyboard key (Ctrl
-        on PC and Command on Mac) - **mode**: when user selects a new
-        column to sort by, it will be set first (`prepend`) or last (`append`)
-        in the sort priority. Defaults to `append` - **modifier**: (optional)
-        allows user to use both multi-sort modes (`append` and `prepend`)
-        simultaneously  **Note**: object notation requires at least **v3.11.0**
-
-        Enum values: [
-          boolean, { key: 'ctrl'; mode: 'prepend', 'append'; modifier: 'shift', 'alt' }
-        ]
-      must_sort (boolean):
-        Forces sorting on the column(s).
-      custom_key_sort (unknown):
-        Function used on specific keys within the item object. `customSort`
-        is skipped for columns with `customKeySort` specified.
-      expand_on_click (boolean):
-        Expands item when the row is clicked.
-      show_expand (boolean):
-        Shows the expand icon.
-      expanded (string[]):
-        Array of expanded items. Can be bound to external variable using
-        **v-model:expanded**.
-      group_by (SortItem):
-        Defines the grouping of the table items.
       header_props (unknown):
         Pass props to the default header.
-      cell_props (enum):
+      cell_props (Record<string, any>, js_fn):
         An object of additional props to be passed to each `<td>` in
         the table body. Also accepts a function that will be called for
         each cell. If the same prop is defined both here and in `cellProps`
         in a headers object, the value from the headers object will be
         used.
-
-        Enum values: [
-          Record<string, any>, ((      data: Pick<        ItemKeySlot<any>,
-                 'value', 'item', 'index', 'internalItem', js_fn
-        ]
       disable_sort (boolean):
         Toggles rendering of sort button.
       headers (enum):
@@ -6441,7 +6316,7 @@ class VDataTableVirtual(HtmlElement):
           {  readonly key?:, (string & {}), 'data-table-group', 'data-table-select',
           'data-table-expand', undefined  readonly value?: SelectItemKey<any>
            readonly title?: string, undefined  readonly fixed?: boolean,
-          'end', 'start', undefined  readonly align?: 'end', 'start', 'center',
+          'start', 'end', undefined  readonly align?: 'start', 'end', 'center',
           undefined  readonly width?: string, number, undefined  readonly
           minWidth?: string, number, undefined  readonly maxWidth?: string,
           number, undefined  readonly nowrap?: boolean, undefined  readonly
@@ -6455,29 +6330,41 @@ class VDataTableVirtual(HtmlElement):
         ]
       loading_text (string):
         Text shown when the data is loading.
-      mobile_breakpoint (number, 'xs', 'sm', 'md', 'lg', 'xl', 'xxl'):
-        Overrides the display configuration default screen size that
-        the component should be considered in mobile.
+      hide_no_data (boolean):
+        Hides the menu when there are no options to show.  Useful for
+        preventing the menu from opening before results are fetched asynchronously.
+         Also has the effect of opening the menu when the `items` array
+        changes if not already open.
+      no_data_text (string):
+        Text shown when no items are provided to the component.
+      collapse_icon (enum):
+        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VDataTableRow.json))
+
+        Enum values: [
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
+        ]
+      expand_icon (enum):
+        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VDataTableRow.json))
+
+        Enum values: [
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
+        ]
       group_collapse_icon (enum):
         MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VDataTableGroupHeaderRow.json))
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       group_expand_icon (enum):
         MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VDataTableGroupHeaderRow.json))
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
-      row_props (enum):
+      row_props (Record<string, any>, js_fn):
         An object of additional props to be passed to each `<tr>` in
         the table body. Also accepts a function that will be called for
         each row.
-
-        Enum values: [
-          Record<string, any>, ((      data: Pick<ItemKeySlot<any>, 'item', 'index', js_fn
-        ]
       hide_default_body (boolean):
         Hides the default body.
       hide_default_header (boolean):
@@ -6488,19 +6375,17 @@ class VDataTableVirtual(HtmlElement):
         Icon used for ascending sort button.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       sort_desc_icon (enum):
         Icon used for descending sort button.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       fixed_footer (boolean):
         Use the fixed-footer prop together with the height prop to fix
         the footer to the bottom of the table.
-      hover (boolean):
-        Will add a hover effect to a table's row when the mouse is over it.
       striped ('odd', 'even'):
         Applies a background to either **even** or **odd** rows.
       item_height (string, number):
@@ -6524,33 +6409,25 @@ class VDataTableVirtual(HtmlElement):
         super().__init__("VDataTableVirtual", children, **kwargs)
         self._attr_names += [
             "search",
-            ("model_value", "modelValue"),
-            "density",
+            "tag",
             "height",
             "width",
-            "sticky",
-            "tag",
             "theme",
-            "color",
-            ("filter_mode", "filterMode"),
-            ("no_filter", "noFilter"),
-            ("custom_filter", "customFilter"),
-            ("custom_key_filter", "customKeyFilter"),
-            ("filter_keys", "filterKeys"),
-            ("hide_no_data", "hideNoData"),
-            ("expand_icon", "expandIcon"),
-            ("collapse_icon", "collapseIcon"),
-            ("select_strategy", "selectStrategy"),
             "items",
-            ("item_value", "itemValue"),
-            ("return_object", "returnObject"),
-            ("value_comparator", "valueComparator"),
-            ("no_data_text", "noDataText"),
+            ("model_value", "modelValue"),
+            "color",
+            "density",
             "loading",
+            "sticky",
             "mobile",
+            ("mobile_breakpoint", "mobileBreakpoint"),
+            "hover",
+            ("value_comparator", "valueComparator"),
+            ("item_value", "itemValue"),
             ("item_selectable", "itemSelectable"),
+            ("return_object", "returnObject"),
             ("show_select", "showSelect"),
-            ("initial_sort_order", "initialSortOrder"),
+            ("select_strategy", "selectStrategy"),
             ("sort_by", "sortBy"),
             ("multi_sort", "multiSort"),
             ("must_sort", "mustSort"),
@@ -6559,12 +6436,20 @@ class VDataTableVirtual(HtmlElement):
             ("show_expand", "showExpand"),
             "expanded",
             ("group_by", "groupBy"),
+            ("filter_mode", "filterMode"),
+            ("no_filter", "noFilter"),
+            ("custom_filter", "customFilter"),
+            ("custom_key_filter", "customKeyFilter"),
+            ("filter_keys", "filterKeys"),
             ("header_props", "headerProps"),
             ("cell_props", "cellProps"),
             ("disable_sort", "disableSort"),
             "headers",
             ("loading_text", "loadingText"),
-            ("mobile_breakpoint", "mobileBreakpoint"),
+            ("hide_no_data", "hideNoData"),
+            ("no_data_text", "noDataText"),
+            ("collapse_icon", "collapseIcon"),
+            ("expand_icon", "expandIcon"),
             ("group_collapse_icon", "groupCollapseIcon"),
             ("group_expand_icon", "groupExpandIcon"),
             ("row_props", "rowProps"),
@@ -6574,7 +6459,6 @@ class VDataTableVirtual(HtmlElement):
             ("sort_asc_icon", "sortAscIcon"),
             ("sort_desc_icon", "sortDescIcon"),
             ("fixed_footer", "fixedFooter"),
-            "hover",
             "striped",
             ("item_height", "itemHeight"),
             ("item_key", "itemKey"),
@@ -6594,63 +6478,29 @@ class VDateInput(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-date-input>`_.
 
     Args:
-      title (string):
-        Specify a title text for the component.
-      text (string):
-        Specify content text for the component.
       flat (boolean):
         Removes box shadow when using a variant with elevation.
-      border (string, number, boolean):
-        Applies utility border classes to the component. To use it, you
-        need to omit the `border-` prefix, (for example use `border-sm`
-        as `border="sm"`).  Find a list of the built-in border classes
-        on the [borders page](/styles/borders).
-      type (string):
-        Sets input type.
-      model_value (unknown):
-        Represents the committed v-model value
-      error (boolean):
-        Puts the input in a manual error state.
-      reverse (boolean):
-        Reverses the orientation.
-      density ('default', 'comfortable', 'compact'):
-        Adjusts the vertical height used by the component.
-      max_width (string, number):
-        Sets the maximum width for the component.
-      min_width (string, number):
-        Sets the minimum width for the component.
-      width (string, number):
-        Width of the picker.
-      elevation (string, number):
-        Designates an elevation applied to the component between 0 and
-        24. You can find more information on the [elevation page](/styles/elevation).
-      location (Anchor):
-        Specifies the date picker's location. Can combine by using a
-        space separated string.
-      position ('fixed', 'static', 'relative', 'absolute', 'sticky'):
-        Sets the position for the component.
-      rounded (string, number, boolean):
-        Adds a border radius to the input.
-      tile (boolean):
-        Removes any applied **border-radius** from the component.
       tag (string, js_fn, FunctionalComponent):
         Specify a custom tag used on the root element.
-      theme (string):
-        Specify a theme for this component and all of its children.
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
-      variant (enum):
-        Applies a distinct style to the component.
-
-        Enum values: [
-          'outlined', 'plain', 'underlined', 'filled', 'solo', 'solo-inverted',
-          'solo-filled'
-        ]
+      type (string):
+        Sets input type.
+      reverse (boolean):
+        Reverses the orientation.
       name (string):
         Sets the component's name attribute.
+      error (boolean):
+        Puts the input in a manual error state.
+      details (boolean):
+        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VField.json))
+      header (string):
+        Text shown when no **display-date** is set.
+      label (string):
+        Sets the text of the [v-label](/api/v-label/) or [v-field-label](/api/v-field-label/)
+        component.
+      menu (boolean):
+        Renders with the menu open by default.
+      title (string):
+        Specify a title text for the component.
       autocomplete (string):
         Helps influence browser's suggestions. Special value **suppress**
         manipulates fields `name` attribute while **off** relies on browser's
@@ -6658,6 +6508,8 @@ class VDateInput(HtmlElement):
         to the native `autocomplete` on the underlying element.
       disabled (boolean):
         Removes the ability to click or target the input.
+      height (string, number):
+        Sets the height for the component.
       max (unknown):
         Maximum allowed date/month (ISO 8601 format).
       min (unknown):
@@ -6667,6 +6519,8 @@ class VDateInput(HtmlElement):
         all dates between two selections.
       placeholder (string):
         Sets the input’s placeholder text.
+      width (string, number):
+        Width of the picker.
       id (string):
         Sets the DOM id on the component.
       prefix (string):
@@ -6675,39 +6529,129 @@ class VDateInput(HtmlElement):
         The role attribute applied to the input.
       autofocus (boolean):
         Enables autofocus.
-      header (string):
-        Text shown when no **display-date** is set.
-      label (string):
-        Sets the text of the [v-label](/api/v-label/) or [v-field-label](/api/v-field-label/)
-        component.
+      theme (string):
+        Specify a theme for this component and all of its children.
+      model_value (unknown):
+        Represents the committed v-model value
+      location (Anchor):
+        Specifies the date picker's location. Can combine by using a
+        space separated string.
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
+      density ('default', 'comfortable', 'compact'):
+        Adjusts the vertical height used by the component.
+      border (string, number, boolean):
+        Applies utility border classes to the component. To use it, you
+        need to omit the `border-` prefix, (for example use `border-sm`
+        as `border="sm"`).  Find a list of the built-in border classes
+        on the [borders page](/styles/borders).
+      elevation (string, number):
+        Designates an elevation applied to the component between 0 and
+        24. You can find more information on the [elevation page](/styles/elevation).
+      rounded (string, number, boolean):
+        Adds a border radius to the input.
+      tile (boolean):
+        Removes any applied **border-radius** from the component.
+      active (boolean):
+        Controls the **active** state of the item. This is typically
+        used to highlight the component.
       base_color (string):
         Sets the color of the input when it is not focused.
+      prepend_icon (enum):
+        Prepends an icon to the outside the component's input, uses the
+        same syntax as `v-icon`.
+
+        Enum values: [
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
+        ]
+      append_icon (enum):
+        Creates a [v-icon](/api/v-icon/) component after default content
+        in the **append** slot.
+
+        Enum values: [
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
+        ]
+      readonly (boolean):
+        Puts input in readonly state.
+      text (string):
+        Specify content text for the component.
+      max_height (string, number):
+        Sets the maximum height for the component.
+      max_width (string, number):
+        Sets the maximum width for the component.
+      min_height (string, number):
+        Sets the minimum height for the component.
+      min_width (string, number):
+        Sets the minimum width for the component.
+      loading (string, boolean):
+        Displays linear progress bar. Can either be a String which specifies
+        which color is applied to the progress bar (any material color
+        or theme color - **primary**, **secondary**, **success**, **info**,
+        **warning**, **error**) or a Boolean which uses the component
+        **color** (set by color prop - if it's supported by the component)
+        or the primary color.
+      position ('fixed', 'relative', 'absolute', 'static', 'sticky'):
+        Sets the position for the component.
+      variant (enum):
+        Applies a distinct style to the component.
+
+        Enum values: [
+          'outlined', 'plain', 'underlined', 'filled', 'solo', 'solo-inverted',
+          'solo-filled'
+        ]
+      transition (string):
+        The transition used when changing months into the future
       bg_color (string):
         Applies specified color to the control's background. Used on
         components that also support the **color** prop. - supports utility
         colors (for example `success` or `purple`) or css color (`#033`
         or `rgba(255, 0, 0, 0.5)`). Find a list of built-in classes on
         the [colors page](/styles/colors#material-colors).
-      menu (boolean):
-        Renders with the menu open by default.
-      transition (string):
-        The transition used when changing months into the future
-      counter (string, number, boolean):
-        Creates counter for input length; if no number is specified,
-        it defaults to 25. Does not apply any validation.
-      persistent_placeholder (boolean):
-        Forces placeholder to always be visible.
-      persistent_counter (boolean):
-        Forces counter to always be visible.
-      suffix (string):
-        Displays suffix text.
-      append_icon (enum):
-        Creates a [v-icon](/api/v-icon/) component after default content
-        in the **append** slot.
+      mobile (boolean):
+        Determines the display mode of the component. If true, the component
+        will be displayed in mobile mode. If false, the component will
+        be displayed in desktop mode. If null, will be based on the current
+        mobile-breakpoint
+      mobile_breakpoint (number, 'xs', 'sm', 'md', 'lg', 'xl', 'xxl'):
+        Overrides the display configuration default screen size that
+        the component should be considered in mobile.
+      divided (boolean):
+        Adds a divider between the header and controls.
+      direction ('horizontal', 'vertical'):
+        Changes the direction of the input.
+      weekdays ((0 , 1 , 2 , 3 , 4 , 5 , 6)[]):
+        Array of weekdays.
+      weekday_format ('long', 'short', 'narrow'):
+        Allows you to customize the format of the weekday string that
+        appears in the body of the calendar. Uses `'narrow'` by default.
+        (Note: not guaranteed to work when using custom date adapters.)
+      month (string, number):
+        Sets the month.
+      year (number):
+        Sets the year.
+      show_week (boolean):
+        Toggles visibility of the week numbers in the body of the calendar.
+      hide_header (boolean):
+        Hides the header.
+      messages (string, string[]):
+        Displays a list of messages or a single message if using a string.
+      next_icon (enum):
+        Sets the icon for next month/year button.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
+      prev_icon (enum):
+        Sets the icon for previous month/year button.
+
+        Enum values: [
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
+        ]
+      reverse_transition (string):
+        The transition used when changing months into the past
       center_affix (boolean):
         Vertically align **appendInner**, **prependInner**, **clearIcon**
         and **label** in the center.
@@ -6716,13 +6660,6 @@ class VDateInput(HtmlElement):
         and apply color.
       icon_color (string, boolean):
         Sets the color of the prepend/append icons.
-      prepend_icon (enum):
-        Prepends an icon to the outside the component's input, uses the
-        same syntax as `v-icon`.
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
       hide_spin_buttons (boolean):
         Hides spin buttons on the input when type is set to `number`.
       hint (string):
@@ -6730,29 +6667,18 @@ class VDateInput(HtmlElement):
         open with the [persistent-hint](#props-persistent-hint) property.
       persistent_hint (boolean):
         Forces [hint](#props-hint) to always be visible.
-      messages (string, string[]):
-        Displays a list of messages or a single message if using a string.
-      direction ('horizontal', 'vertical'):
-        Changes the direction of the input.
       error_messages (string, string[]):
         Puts the input in an error state and passes through custom error
         messages. Will be combined with any validations that occur from
         the **rules** prop. This field will not trigger validation.
       max_errors (string, number):
         Control the maximum number of shown errors from validation.
-      readonly (boolean):
-        Makes the picker readonly (doesn't allow to select new date).
-      rules (enum):
+      rules (js_fn):
         Accepts a mixed array of types `function`, `boolean` and `string`.
         Functions pass an input value as an argument and must return
         either `true` / `false` or a `string` containing an error message.
         The input field will enter an error state if a function returns
         (or any value in the array contains) `false` or is a `string`.
-
-        Enum values: [
-          (, string, boolean, PromiseLike<ValidationResult>, js_fn, false,
-          true), js_fn, [string, any, string])[]
-        ]
       validate_on (enum):
         Change what type of event triggers validation to run.
 
@@ -6771,11 +6697,27 @@ class VDateInput(HtmlElement):
         Hides hint and validation errors. When set to `auto` messages
         will be rendered only if there's a message (hint, error message,
         counter value etc) to display.
+      counter (string, number, boolean):
+        Creates counter for input length; if no number is specified,
+        it defaults to 25. Does not apply any validation.
+      cancel_text (string):
+        Text for the cancel button
+      ok_text (string):
+        Text for the ok button
+      hide_actions (boolean):
+        Hide the Cancel and OK buttons, and automatically update the
+        value when a date is selected.
+      persistent_placeholder (boolean):
+        Forces placeholder to always be visible.
+      persistent_counter (boolean):
+        Forces counter to always be visible.
+      suffix (string):
+        Displays suffix text.
       append_inner_icon (enum):
         Creates a [v-icon](/api/v-icon/) component in the **append-inner** slot.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       clearable (boolean):
         Allows for the component to be cleared.
@@ -6783,11 +6725,8 @@ class VDateInput(HtmlElement):
         The icon used when the **clearable** prop is set to true.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
-      active (boolean):
-        Controls the **active** state of the item. This is typically
-        used to highlight the component.
       dirty (boolean):
         Manually apply the dirty state styling.
       persistent_clear (boolean):
@@ -6797,65 +6736,23 @@ class VDateInput(HtmlElement):
         Creates a [v-icon](/api/v-icon/) component in the **prepend-inner** slot.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       single_line (boolean):
         Label does not move on focus/dirty.
-      loading (string, boolean):
-        Displays linear progress bar. Can either be a String which specifies
-        which color is applied to the progress bar (any material color
-        or theme color - **primary**, **secondary**, **success**, **info**,
-        **warning**, **error**) or a Boolean which uses the component
-        **color** (set by color prop - if it's supported by the component)
-        or the primary color.
       counter_value (number, js_fn):
         Function returns the counter display text.
       model_modifiers (unknown):
         **FOR INTERNAL USE ONLY**
-      mobile (boolean):
-        Determines the display mode of the component. If true, the component
-        will be displayed in mobile mode. If false, the component will
-        be displayed in desktop mode. If null, will be based on the current
-        mobile-breakpoint
-      cancel_text (string):
-        Text for the cancel button
-      ok_text (string):
-        Text for the ok button
-      hide_actions (boolean):
-        Hide the Cancel and OK buttons, and automatically update the
-        value when a date is selected.
-      divided (boolean):
-        Adds a divider between the header and controls.
       landscape (boolean):
-        Puts the picker into landscape mode.
-      hide_header (boolean):
-        Hide the picker header.
+        Changes the picker to landscape mode.
       hide_title (boolean):
         Hide the picker title.
-      mobile_breakpoint (number, 'xs', 'sm', 'md', 'lg', 'xl', 'xxl'):
-        Overrides the display configuration default screen size that
-        the component should be considered in mobile.
-      prev_icon (enum):
-        Icon used for the previous button.
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
-      next_icon (enum):
-        Icon used for the next button.
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
-      month (string, number):
-        Sets the month.
-      year (number):
-        Sets the year.
       display_format (string, js_fn):
         The format of the date that is displayed in the input. Can use
         any format [here](/features/dates/#format-options) or a custom
         function.
-      update_on (('blur', 'enter')[]):
+      update_on (('blur' , 'enter')[]):
         Specifies when the text input should update the model value.
         If empty, the text field will go into read-only state.
       input_format (string):
@@ -6864,57 +6761,22 @@ class VDateInput(HtmlElement):
       header_color (string):
         Allows you to set a different color for the header when used
         in conjunction with the `color` prop.
-      header_date_format (string):
-        Allows you to customize the format of the date selection text
-        that appears in the header of the calendar.
-      landscape_header_width (string, number):
-        Sets header width when in landscape mode.
       control_height (string, number):
         Sets the height of the controls.
-      control_variant ('docked', 'modal'):
-        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VDatePickerControls.json))
-      no_month_picker (boolean):
-        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VDatePickerControls.json))
       mode_icon (enum):
-        Icon used for the mode button.
+        Icon displayed next to the current month and year, toggles year
+        selection when clicked.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
-      month_text (string):
-        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VDatePickerControls.json))
-      year_text (string):
-        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VDatePickerControls.json))
       view_mode ('month', 'year', 'months'):
-        Sets the view mode of the date picker.
+        Determines which picker in the date or month picker is being
+        displayed. Allowed values: `'month'`, `'months'`, `'year'`.
       hide_weekdays (boolean):
         Hides the weekdays.
-      show_week (boolean):
-        Toggles visibility of the week numbers in the body of the calendar.
-      reverse_transition (string):
-        The transition used when changing months into the past
-      events (enum):
-        Array of dates or object defining events or colors or function
-        returning boolean/color/array of colors.
-
-        Enum values: [
-          string[], js_fn, boolean, string[]), Record<string, string, boolean, string[]>
-        ]
-      event_color (enum):
-        Sets the color for event dots. It can be string (all events will
-        have the same color) or `object` where attribute is the event
-        date and value is boolean/color/array of colors for specified
-        date or `function` taking date as a parameter and returning boolean/color/array
-        of colors for that date.
-
-        Enum values: [
-          string, boolean, string[], Record<string, string, boolean, string[]>,
-          js_fn, boolean, string[])
-        ]
       show_adjacent_months (boolean):
         Toggles visibility of days from previous and next months.
-      weekdays ((0, 1, 2, 4, 5, 6, 3)[]):
-        Array of weekdays.
       weeks_in_month ('static', 'dynamic'):
         A dynamic number of weeks in a month will grow and shrink depending
         on how many days are in the month. A static number always shows
@@ -6928,14 +6790,12 @@ class VDateInput(HtmlElement):
         guaranteed to work when using custom date adapters.)
       allowed_dates (unknown[], js_fn):
         Restricts which dates can be selected.
-      weekday_format ('long', 'short', 'narrow'):
-        Allows you to customize the format of the weekday string that
-        appears in the body of the calendar. Uses `'narrow'` by default.
-        (Note: not guaranteed to work when using custom date adapters.)
       allowed_months (number[], js_fn):
         Restricts which months can be selected.
       allowed_years (number[], js_fn):
         Restricts which years can be selected.
+      cancel (event):
+        The event emitted when the user clicks the Cancel button
       update_modelValue (event):
         Event that is emitted when the component's model changes.
       click_prepend (event):
@@ -6950,130 +6810,125 @@ class VDateInput(HtmlElement):
         Emitted when appended inner icon is clicked.
       click_prependInner (event):
         Emitted when prepended inner icon is clicked.
-      update_menu (event):
-        Event that is emitted when the component's menu state changes.
-      cancel (event):
-        The event emitted when the user clicks the Cancel button
       save (event):
         The event emitted when the user clicks the Save button
+      update_menu (event):
+        Event that is emitted when the component's menu state changes.
     """
 
     def __init__(self, children=None, **kwargs):
         super().__init__("VDateInput", children, **kwargs)
         self._attr_names += [
-            "title",
-            "text",
             "flat",
-            "border",
-            "type",
-            ("model_value", "modelValue"),
-            "error",
-            "reverse",
-            "density",
-            ("max_width", "maxWidth"),
-            ("min_width", "minWidth"),
-            "width",
-            "elevation",
-            "location",
-            "position",
-            "rounded",
-            "tile",
             "tag",
-            "theme",
-            "color",
-            "variant",
+            "type",
+            "reverse",
             "name",
+            "error",
+            "details",
+            "header",
+            "label",
+            "menu",
+            "title",
             "autocomplete",
             "disabled",
+            "height",
             "max",
             "min",
             "multiple",
             "placeholder",
+            "width",
             "id",
             "prefix",
             "role",
             "autofocus",
-            "header",
-            "label",
+            "theme",
+            ("model_value", "modelValue"),
+            "location",
+            "color",
+            "density",
+            "border",
+            "elevation",
+            "rounded",
+            "tile",
+            "active",
             ("base_color", "baseColor"),
-            ("bg_color", "bgColor"),
-            "menu",
-            "transition",
-            "counter",
-            ("persistent_placeholder", "persistentPlaceholder"),
-            ("persistent_counter", "persistentCounter"),
-            "suffix",
+            ("prepend_icon", "prependIcon"),
             ("append_icon", "appendIcon"),
+            "readonly",
+            "text",
+            ("max_height", "maxHeight"),
+            ("max_width", "maxWidth"),
+            ("min_height", "minHeight"),
+            ("min_width", "minWidth"),
+            "loading",
+            "position",
+            "variant",
+            "transition",
+            ("bg_color", "bgColor"),
+            "mobile",
+            ("mobile_breakpoint", "mobileBreakpoint"),
+            "divided",
+            "direction",
+            "weekdays",
+            ("weekday_format", "weekdayFormat"),
+            "month",
+            "year",
+            ("show_week", "showWeek"),
+            ("hide_header", "hideHeader"),
+            "messages",
+            ("next_icon", "nextIcon"),
+            ("prev_icon", "prevIcon"),
+            ("reverse_transition", "reverseTransition"),
             ("center_affix", "centerAffix"),
             "glow",
             ("icon_color", "iconColor"),
-            ("prepend_icon", "prependIcon"),
             ("hide_spin_buttons", "hideSpinButtons"),
             "hint",
             ("persistent_hint", "persistentHint"),
-            "messages",
-            "direction",
             ("error_messages", "errorMessages"),
             ("max_errors", "maxErrors"),
-            "readonly",
             "rules",
             ("validate_on", "validateOn"),
             ("validation_value", "validationValue"),
             "focused",
             ("hide_details", "hideDetails"),
+            "counter",
+            ("cancel_text", "cancelText"),
+            ("ok_text", "okText"),
+            ("hide_actions", "hideActions"),
+            ("persistent_placeholder", "persistentPlaceholder"),
+            ("persistent_counter", "persistentCounter"),
+            "suffix",
             ("append_inner_icon", "appendInnerIcon"),
             "clearable",
             ("clear_icon", "clearIcon"),
-            "active",
             "dirty",
             ("persistent_clear", "persistentClear"),
             ("prepend_inner_icon", "prependInnerIcon"),
             ("single_line", "singleLine"),
-            "loading",
             ("counter_value", "counterValue"),
             ("model_modifiers", "modelModifiers"),
-            "mobile",
-            ("cancel_text", "cancelText"),
-            ("ok_text", "okText"),
-            ("hide_actions", "hideActions"),
-            "divided",
             "landscape",
-            ("hide_header", "hideHeader"),
             ("hide_title", "hideTitle"),
-            ("mobile_breakpoint", "mobileBreakpoint"),
-            ("prev_icon", "prevIcon"),
-            ("next_icon", "nextIcon"),
-            "month",
-            "year",
             ("display_format", "displayFormat"),
             ("update_on", "updateOn"),
             ("input_format", "inputFormat"),
             ("header_color", "headerColor"),
-            ("header_date_format", "headerDateFormat"),
-            ("landscape_header_width", "landscapeHeaderWidth"),
             ("control_height", "controlHeight"),
-            ("control_variant", "controlVariant"),
-            ("no_month_picker", "noMonthPicker"),
             ("mode_icon", "modeIcon"),
-            ("month_text", "monthText"),
-            ("year_text", "yearText"),
             ("view_mode", "viewMode"),
             ("hide_weekdays", "hideWeekdays"),
-            ("show_week", "showWeek"),
-            ("reverse_transition", "reverseTransition"),
-            "events",
-            ("event_color", "eventColor"),
             ("show_adjacent_months", "showAdjacentMonths"),
-            "weekdays",
             ("weeks_in_month", "weeksInMonth"),
             ("first_day_of_week", "firstDayOfWeek"),
             ("first_day_of_year", "firstDayOfYear"),
             ("allowed_dates", "allowedDates"),
-            ("weekday_format", "weekdayFormat"),
             ("allowed_months", "allowedMonths"),
             ("allowed_years", "allowedYears"),
         ]
         self._event_names += [
+            "cancel",
             ("update_modelValue", "update:modelValue"),
             ("click_prepend", "click:prepend"),
             ("click_append", "click:append"),
@@ -7081,9 +6936,8 @@ class VDateInput(HtmlElement):
             ("click_clear", "click:clear"),
             ("click_appendInner", "click:appendInner"),
             ("click_prependInner", "click:prependInner"),
-            ("update_menu", "update:menu"),
-            "cancel",
             "save",
+            ("update_menu", "update:menu"),
         ]
 
 
@@ -7093,30 +6947,8 @@ class VDatePicker(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-date-picker>`_.
 
     Args:
-      tag (string, js_fn, FunctionalComponent):
-        Specify a custom tag used on the root element.
-      header (string):
-        Text shown when no **display-date** is set.
       title (string):
         Specify a title text for the component.
-      disabled (boolean):
-        Removes the ability to click or target the component.
-      height (string, number):
-        Sets the height for the component.
-      max (unknown):
-        Maximum allowed date/month (ISO 8601 format).
-      min (unknown):
-        Minimum allowed date/month (ISO 8601 format).
-      multiple (number, boolean, (string & {}), 'range'):
-        Allow the selection of multiple dates. The **range** value selects
-        all dates between two selections.
-      width (string, number):
-        Width of the picker.
-      theme (string):
-        Specify a theme for this component and all of its children.
-      active (string, string[]):
-        Controls the **active** state of the item. This is typically
-        used to highlight the component.
       text (string):
         Specify content text for the component.
       border (string, number, boolean):
@@ -7124,6 +6956,11 @@ class VDatePicker(HtmlElement):
         need to omit the `border-` prefix, (for example use `border-sm`
         as `border="sm"`).  Find a list of the built-in border classes
         on the [borders page](/styles/borders).
+      model_value (unknown):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
+      height (string, number):
+        Sets the height for the component.
       max_height (string, number):
         Sets the maximum height for the component.
       max_width (string, number):
@@ -7132,13 +6969,15 @@ class VDatePicker(HtmlElement):
         Sets the minimum height for the component.
       min_width (string, number):
         Sets the minimum width for the component.
+      width (string, number):
+        Width of the picker.
       elevation (string, number):
         Designates an elevation applied to the component between 0 and
         24. You can find more information on the [elevation page](/styles/elevation).
       location (Anchor):
         Specifies the component's location. Can combine by using a space
         separated string.
-      position ('fixed', 'relative', 'static', 'absolute', 'sticky'):
+      position ('fixed', 'static', 'relative', 'absolute', 'sticky'):
         Sets the position for the component.
       rounded (string, number, boolean):
         Designates the **border-radius** applied to the component. This
@@ -7147,26 +6986,82 @@ class VDatePicker(HtmlElement):
         border radius classes on the [Border Radius page](/styles/border-radius).
       tile (boolean):
         Removes any applied **border-radius** from the component.
+      tag (string, js_fn, FunctionalComponent):
+        Specify a custom tag used on the root element.
+      theme (string):
+        Specify a theme for this component and all of its children.
       color (string):
         Applies specified color to the control - supports utility colors
         (for example `success` or `purple`) or css color (`#033` or `rgba(255,
         0, 0, 0.5)`). Find a list of built-in classes on the [colors
         page](/styles/colors#material-colors).
-      model_value (unknown):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
-      transition (string):
-        The transition used when changing months into the future
+      disabled (boolean):
+        Removes the ability to click or target the component.
+      max (unknown):
+        Maximum allowed date/month (ISO 8601 format).
+      min (unknown):
+        Minimum allowed date/month (ISO 8601 format).
+      multiple (number, boolean, (string & {}), 'range'):
+        Allow the selection of multiple dates. The **range** value selects
+        all dates between two selections.
+      header (string):
+        Text shown when no **display-date** is set.
       bg_color (string):
         Applies specified color to the control's background. Used on
         components that also support the **color** prop. - supports utility
         colors (for example `success` or `purple`) or css color (`#033`
         or `rgba(255, 0, 0, 0.5)`). Find a list of built-in classes on
         the [colors page](/styles/colors#material-colors).
-      divided (boolean):
-        Adds a divider between the header and controls.
-      weekdays ((0, 1, 2, 3, 4, 5, 6)[]):
+      transition (string):
+        The transition used when changing months into the future
+      active (string, string[]):
+        Controls the **active** state of the item. This is typically
+        used to highlight the component.
+      year (number):
+        Sets the year.
+      month (string, number):
+        Sets the month.
+      header_color (string):
+        Allows you to set a different color for the header when used
+        in conjunction with the `color` prop.
+      control_height (string, number):
+        Sets the height of the controls.
+      next_icon (enum):
+        Sets the icon for next month/year button.
+
+        Enum values: [
+          string, (string , [string, number])[], js_fn, FunctionalComponent
+        ]
+      prev_icon (enum):
+        Sets the icon for previous month/year button.
+
+        Enum values: [
+          string, (string , [string, number])[], js_fn, FunctionalComponent
+        ]
+      mode_icon (enum):
+        Icon displayed next to the current month and year, toggles year
+        selection when clicked.
+
+        Enum values: [
+          string, (string , [string, number])[], js_fn, FunctionalComponent
+        ]
+      view_mode ('year', 'month', 'months'):
+        Determines which picker in the date or month picker is being
+        displayed. Allowed values: `'month'`, `'months'`, `'year'`.
+      hide_weekdays (boolean):
+        Hides the weekdays.
+      show_week (boolean):
+        Toggles visibility of the week numbers in the body of the calendar.
+      reverse_transition (string):
+        The transition used when changing months into the past
+      show_adjacent_months (boolean):
+        Toggles visibility of days from previous and next months.
+      weekdays ((0 , 1 , 2 , 4 , 5 , 6 , 3)[]):
         Array of weekdays.
+      weeks_in_month ('static', 'dynamic'):
+        A dynamic number of weeks in a month will grow and shrink depending
+        on how many days are in the month. A static number always shows
+        7 weeks.
       first_day_of_week (string, number):
         Sets the first day of the week, starting with 0 for Sunday. (Note:
         not guaranteed to work when using custom date adapters.)
@@ -7174,96 +7069,24 @@ class VDatePicker(HtmlElement):
         Sets the day that determines the first week of the year, starting
         with 0 for Sunday. For ISO 8601 this should be 4. (Note: not
         guaranteed to work when using custom date adapters.)
+      allowed_dates (unknown[], js_fn):
+        Restricts which dates can be selected.
       weekday_format ('long', 'short', 'narrow'):
         Allows you to customize the format of the weekday string that
         appears in the body of the calendar. Uses `'narrow'` by default.
         (Note: not guaranteed to work when using custom date adapters.)
-      month (string, number):
-        Sets the month.
-      events (enum):
-        Array of dates or object defining events or colors or function
-        returning boolean/color/array of colors.
-
-        Enum values: [
-          string[], js_fn, boolean, string[]), Record<string, string, boolean, string[]>
-        ]
-      event_color (enum):
-        Sets the color for event dots. It can be string (all events will
-        have the same color) or `object` where attribute is the event
-        date and value is boolean/color/array of colors for specified
-        date or `function` taking date as a parameter and returning boolean/color/array
-        of colors for that date.
-
-        Enum values: [
-          string, boolean, string[], Record<string, string, boolean, string[]>,
-          js_fn, boolean, string[])
-        ]
-      year (number):
-        Sets the year.
-      show_week (boolean):
-        Toggles visibility of the week numbers in the body of the calendar.
-      hide_header (boolean):
-        Hides the header.
-      next_icon (enum):
-        Sets the icon for next month/year button.
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
-      prev_icon (enum):
-        Sets the icon for previous month/year button.
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
-      reverse_transition (string):
-        The transition used when changing months into the past
-      landscape (boolean):
-        Changes the picker to landscape mode.
-      hide_title (boolean):
-        Hide the picker title.
-      header_color (string):
-        Allows you to set a different color for the header when used
-        in conjunction with the `color` prop.
-      header_date_format (string):
-        Allows you to customize the format of the date selection text
-        that appears in the header of the calendar.
-      landscape_header_width (string, number):
-        Sets header width when in landscape mode.
-      control_height (string, number):
-        Sets the height of the controls.
-      control_variant ('docked', 'modal'):
-        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VDatePickerControls.json))
-      no_month_picker (boolean):
-        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VDatePickerControls.json))
-      mode_icon (enum):
-        Icon displayed next to the current month and year, toggles year
-        selection when clicked.
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
-      month_text (string):
-        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VDatePickerControls.json))
-      year_text (string):
-        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VDatePickerControls.json))
-      view_mode ('month', 'year', 'months'):
-        Determines which picker in the date or month picker is being
-        displayed. Allowed values: `'month'`, `'months'`, `'year'`.
-      hide_weekdays (boolean):
-        Hides the weekdays.
-      show_adjacent_months (boolean):
-        Toggles visibility of days from previous and next months.
-      weeks_in_month ('static', 'dynamic'):
-        A dynamic number of weeks in a month will grow and shrink depending
-        on how many days are in the month. A static number always shows
-        7 weeks.
-      allowed_dates (unknown[], js_fn):
-        Restricts which dates can be selected.
       allowed_months (number[], js_fn):
         Restricts which months can be selected.
       allowed_years (number[], js_fn):
         Restricts which years can be selected.
+      divided (boolean):
+        Adds a divider between the header and controls.
+      landscape (boolean):
+        Changes the picker to landscape mode.
+      hide_header (boolean):
+        Hides the header.
+      hide_title (boolean):
+        Hide the picker title.
       update_modelValue (event):
         Event that is emitted when the component's model changes.
       update_month (event):
@@ -7277,64 +7100,56 @@ class VDatePicker(HtmlElement):
     def __init__(self, children=None, **kwargs):
         super().__init__("VDatePicker", children, **kwargs)
         self._attr_names += [
-            "tag",
-            "header",
             "title",
-            "disabled",
-            "height",
-            "max",
-            "min",
-            "multiple",
-            "width",
-            "theme",
-            "active",
             "text",
             "border",
+            ("model_value", "modelValue"),
+            "height",
             ("max_height", "maxHeight"),
             ("max_width", "maxWidth"),
             ("min_height", "minHeight"),
             ("min_width", "minWidth"),
+            "width",
             "elevation",
             "location",
             "position",
             "rounded",
             "tile",
+            "tag",
+            "theme",
             "color",
-            ("model_value", "modelValue"),
-            "transition",
+            "disabled",
+            "max",
+            "min",
+            "multiple",
+            "header",
             ("bg_color", "bgColor"),
-            "divided",
-            "weekdays",
-            ("first_day_of_week", "firstDayOfWeek"),
-            ("first_day_of_year", "firstDayOfYear"),
-            ("weekday_format", "weekdayFormat"),
-            "month",
-            "events",
-            ("event_color", "eventColor"),
+            "transition",
+            "active",
             "year",
-            ("show_week", "showWeek"),
-            ("hide_header", "hideHeader"),
+            "month",
+            ("header_color", "headerColor"),
+            ("control_height", "controlHeight"),
             ("next_icon", "nextIcon"),
             ("prev_icon", "prevIcon"),
-            ("reverse_transition", "reverseTransition"),
-            "landscape",
-            ("hide_title", "hideTitle"),
-            ("header_color", "headerColor"),
-            ("header_date_format", "headerDateFormat"),
-            ("landscape_header_width", "landscapeHeaderWidth"),
-            ("control_height", "controlHeight"),
-            ("control_variant", "controlVariant"),
-            ("no_month_picker", "noMonthPicker"),
             ("mode_icon", "modeIcon"),
-            ("month_text", "monthText"),
-            ("year_text", "yearText"),
             ("view_mode", "viewMode"),
             ("hide_weekdays", "hideWeekdays"),
+            ("show_week", "showWeek"),
+            ("reverse_transition", "reverseTransition"),
             ("show_adjacent_months", "showAdjacentMonths"),
+            "weekdays",
             ("weeks_in_month", "weeksInMonth"),
+            ("first_day_of_week", "firstDayOfWeek"),
+            ("first_day_of_year", "firstDayOfYear"),
             ("allowed_dates", "allowedDates"),
+            ("weekday_format", "weekdayFormat"),
             ("allowed_months", "allowedMonths"),
             ("allowed_years", "allowedYears"),
+            "divided",
+            "landscape",
+            ("hide_header", "hideHeader"),
+            ("hide_title", "hideTitle"),
         ]
         self._event_names += [
             ("update_modelValue", "update:modelValue"),
@@ -7350,42 +7165,34 @@ class VDatePickerControls(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-date-picker-controls>`_.
 
     Args:
+      text (string):
+        Specify content text for the component.
       disabled (string, boolean, string[]):
         Removes the ability to click or target the component.
       active (string, string[]):
         Controls the **active** state of the item. This is typically
         used to highlight the component.
-      text (string):
-        Specify content text for the component.
+      control_height (string, number):
+        Sets the height of the controls.
       next_icon (enum):
         Icon used for the next button.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       prev_icon (enum):
         Icon used for the previous button.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
-      control_height (string, number):
-        Sets the height of the controls.
-      control_variant ('docked', 'modal'):
-        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VDatePickerControls.json))
-      no_month_picker (boolean):
-        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VDatePickerControls.json))
       mode_icon (enum):
         Icon used for the mode button.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
-      month_text (string):
-        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VDatePickerControls.json))
-      year_text (string):
-        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VDatePickerControls.json))
-      view_mode ('month', 'year', 'months'):
+      view_mode ('year', 'month', 'months'):
         Sets the view mode of the date picker.
       click_year (event):
         Event fired when clicking the date text.
@@ -7395,26 +7202,20 @@ class VDatePickerControls(HtmlElement):
         Event fired when clicking the previous button.
       click_next (event):
         Event fired when clicking the next button.
-      click_prev_year (event):
-        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VDatePickerControls.json))
-      click_next_year (event):
-        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VDatePickerControls.json))
+      click_text (event):
+        Event fired when clicking the year.
     """
 
     def __init__(self, children=None, **kwargs):
         super().__init__("VDatePickerControls", children, **kwargs)
         self._attr_names += [
+            "text",
             "disabled",
             "active",
-            "text",
+            ("control_height", "controlHeight"),
             ("next_icon", "nextIcon"),
             ("prev_icon", "prevIcon"),
-            ("control_height", "controlHeight"),
-            ("control_variant", "controlVariant"),
-            ("no_month_picker", "noMonthPicker"),
             ("mode_icon", "modeIcon"),
-            ("month_text", "monthText"),
-            ("year_text", "yearText"),
             ("view_mode", "viewMode"),
         ]
         self._event_names += [
@@ -7422,8 +7223,7 @@ class VDatePickerControls(HtmlElement):
             ("click_month", "click:month"),
             ("click_prev", "click:prev"),
             ("click_next", "click:next"),
-            ("click_prev_year", "click:prev-year"),
-            ("click_next_year", "click:next-year"),
+            ("click_text", "click:text"),
         ]
 
 
@@ -7433,22 +7233,22 @@ class VDatePickerHeader(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-date-picker-header>`_.
 
     Args:
-      header (string):
-        Sets the header content.
-      append_icon (enum):
-        Creates a [v-icon](/api/v-icon/) component after default content
-        in the **append** slot.
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
       color (string):
         Applies specified color to the control - supports utility colors
         (for example `success` or `purple`) or css color (`#033` or `rgba(255,
         0, 0, 0.5)`). Find a list of built-in classes on the [colors
         page](/styles/colors#material-colors).
+      header (string):
+        Sets the header content.
       transition (string):
         Sets the transition when the header changes.
+      append_icon (enum):
+        Creates a [v-icon](/api/v-icon/) component after default content
+        in the **append** slot.
+
+        Enum values: [
+          string, (string , [string, number])[], js_fn, FunctionalComponent
+        ]
       click_append (event):
         Emitted when appended icon is clicked.
     """
@@ -7456,10 +7256,10 @@ class VDatePickerHeader(HtmlElement):
     def __init__(self, children=None, **kwargs):
         super().__init__("VDatePickerHeader", children, **kwargs)
         self._attr_names += [
-            "header",
-            ("append_icon", "appendIcon"),
             "color",
+            "header",
             "transition",
+            ("append_icon", "appendIcon"),
         ]
         self._event_names += [
             "click",
@@ -7473,6 +7273,14 @@ class VDatePickerMonth(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-date-picker-month>`_.
 
     Args:
+      model_value (unknown[]):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
       disabled (boolean):
         Removes the ability to click or target the component.
       max (unknown):
@@ -7481,18 +7289,26 @@ class VDatePickerMonth(HtmlElement):
         Sets the minimum date of the month.
       multiple (number, boolean, (string & {}), 'range'):
         Sets the multiple of the month.
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
-      model_value (unknown[]):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
       transition (string):
         The transition used when changing months into the future
-      weekdays ((0, 1, 2, 3, 4, 5, 6)[]):
+      year (string, number):
+        Sets the year.
+      month (string, number):
+        Sets the month.
+      hide_weekdays (boolean):
+        Hide the days of the week letters.
+      show_week (boolean):
+        Show the week number.
+      reverse_transition (string):
+        The transition used when changing months into the past
+      show_adjacent_months (boolean):
+        Show adjacent months.
+      weekdays ((0 , 1 , 2 , 4 , 5 , 6 , 3)[]):
         Sets the weekdays of the month.
+      weeks_in_month ('static', 'dynamic'):
+        A dynamic number of weeks in a month will grow and shrink depending
+        on how many days are in the month. A static number always shows
+        7 weeks.
       first_day_of_week (string, number):
         Sets the first day of the week, starting with 0 for Sunday. (Note:
         not guaranteed to work when using custom date adapters.)
@@ -7500,41 +7316,12 @@ class VDatePickerMonth(HtmlElement):
         Sets the day that determines the first week of the year, starting
         with 0 for Sunday. For ISO 8601 this should be 4. (Note: not
         guaranteed to work when using custom date adapters.)
+      allowed_dates (unknown[], js_fn):
+        Sets the allowed dates of the month.
       weekday_format ('long', 'short', 'narrow'):
         Allows you to customize the format of the weekday string that
         appears in the body of the calendar. Uses `'narrow'` by default.
         (Note: not guaranteed to work when using custom date adapters.)
-      month (string, number):
-        Sets the month.
-      events (enum):
-        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VDatePickerMonth.json))
-
-        Enum values: [
-          string[], js_fn, boolean, string[]), Record<string, string, boolean, string[]>
-        ]
-      event_color (enum):
-        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VDatePickerMonth.json))
-
-        Enum values: [
-          string, boolean, string[], Record<string, string, boolean, string[]>,
-          js_fn, boolean, string[])
-        ]
-      year (string, number):
-        Sets the year.
-      show_week (boolean):
-        Show the week number.
-      reverse_transition (string):
-        The transition used when changing months into the past
-      hide_weekdays (boolean):
-        Hide the days of the week letters.
-      show_adjacent_months (boolean):
-        Show adjacent months.
-      weeks_in_month ('static', 'dynamic'):
-        A dynamic number of weeks in a month will grow and shrink depending
-        on how many days are in the month. A static number always shows
-        7 weeks.
-      allowed_dates (unknown[], js_fn):
-        Sets the allowed dates of the month.
       update_modelValue (event):
         Event that is emitted when the component's model changes.
       update_month (event):
@@ -7546,27 +7333,25 @@ class VDatePickerMonth(HtmlElement):
     def __init__(self, children=None, **kwargs):
         super().__init__("VDatePickerMonth", children, **kwargs)
         self._attr_names += [
+            ("model_value", "modelValue"),
+            "color",
             "disabled",
             "max",
             "min",
             "multiple",
-            "color",
-            ("model_value", "modelValue"),
             "transition",
-            "weekdays",
-            ("first_day_of_week", "firstDayOfWeek"),
-            ("first_day_of_year", "firstDayOfYear"),
-            ("weekday_format", "weekdayFormat"),
-            "month",
-            "events",
-            ("event_color", "eventColor"),
             "year",
+            "month",
+            ("hide_weekdays", "hideWeekdays"),
             ("show_week", "showWeek"),
             ("reverse_transition", "reverseTransition"),
-            ("hide_weekdays", "hideWeekdays"),
             ("show_adjacent_months", "showAdjacentMonths"),
+            "weekdays",
             ("weeks_in_month", "weeksInMonth"),
+            ("first_day_of_week", "firstDayOfWeek"),
+            ("first_day_of_year", "firstDayOfYear"),
             ("allowed_dates", "allowedDates"),
+            ("weekday_format", "weekdayFormat"),
         ]
         self._event_names += [
             ("update_modelValue", "update:modelValue"),
@@ -7581,20 +7366,20 @@ class VDatePickerMonths(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-date-picker-months>`_.
 
     Args:
+      model_value (number):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
       height (string, number):
         Sets the height for the component.
-      max (unknown):
-        Sets the maximum selectable date. Months after this date will be disabled.
-      min (unknown):
-        Sets the minimum selectable date. Months before this date will be disabled.
       color (string):
         Applies specified color to the control - supports utility colors
         (for example `success` or `purple`) or css color (`#033` or `rgba(255,
         0, 0, 0.5)`). Find a list of built-in classes on the [colors
         page](/styles/colors#material-colors).
-      model_value (number):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
+      max (unknown):
+        Sets the maximum selectable date. Months after this date will be disabled.
+      min (unknown):
+        Sets the minimum selectable date. Months before this date will be disabled.
       year (number):
         Sets the year for the given months.
       allowed_months (number[], js_fn):
@@ -7606,11 +7391,11 @@ class VDatePickerMonths(HtmlElement):
     def __init__(self, children=None, **kwargs):
         super().__init__("VDatePickerMonths", children, **kwargs)
         self._attr_names += [
+            ("model_value", "modelValue"),
             "height",
+            "color",
             "max",
             "min",
-            "color",
-            ("model_value", "modelValue"),
             "year",
             ("allowed_months", "allowedMonths"),
         ]
@@ -7625,20 +7410,20 @@ class VDatePickerYears(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-date-picker-years>`_.
 
     Args:
+      model_value (number):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
       height (string, number):
         Sets the height for the component.
-      max (unknown):
-        Sets the maximum date of the month.
-      min (unknown):
-        Sets the minimum date of the month.
       color (string):
         Applies specified color to the control - supports utility colors
         (for example `success` or `purple`) or css color (`#033` or `rgba(255,
         0, 0, 0.5)`). Find a list of built-in classes on the [colors
         page](/styles/colors#material-colors).
-      model_value (number):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
+      max (unknown):
+        Sets the maximum date of the month.
+      min (unknown):
+        Sets the minimum date of the month.
       allowed_years (number[], js_fn):
         Restricts which years can be selected.
       update_modelValue (event):
@@ -7648,11 +7433,11 @@ class VDatePickerYears(HtmlElement):
     def __init__(self, children=None, **kwargs):
         super().__init__("VDatePickerYears", children, **kwargs)
         self._attr_names += [
+            ("model_value", "modelValue"),
             "height",
+            "color",
             "max",
             "min",
-            "color",
-            ("model_value", "modelValue"),
             ("allowed_years", "allowedYears"),
         ]
         self._event_names += [
@@ -7666,13 +7451,13 @@ class VDefaultsProvider(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-defaults-provider>`_.
 
     Args:
-      reset (string, number):
-        Reset the default values up the nested chain by {n} amount.
       disabled (boolean):
         Turns off all calculations of new default values for improved
         performance in situations where defaults propagation isn't necessary.
       root (string, boolean):
         Force current defaults to match the application root defaults.
+      reset (string, number):
+        Reset the default values up the nested chain by {n} amount.
       scoped (boolean):
         Prevents the ability for default values to be inherited from parent components.
       defaults ({  global: Record<string, unknown>  [string]: Record<string, unknown>}):
@@ -7683,9 +7468,9 @@ class VDefaultsProvider(HtmlElement):
     def __init__(self, children=None, **kwargs):
         super().__init__("VDefaultsProvider", children, **kwargs)
         self._attr_names += [
-            "reset",
             "disabled",
             "root",
+            "reset",
             "scoped",
             "defaults",
         ]
@@ -7698,14 +7483,11 @@ class VDialog(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-dialog>`_.
 
     Args:
-      disabled (boolean):
-        Removes the ability to click or target the component.
+      model_value (boolean):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
       height (string, number):
         Sets the height for the component.
-      width (string, number):
-        Sets the width for the component.
-      theme (string):
-        Specify a theme for this component and all of its children.
       max_height (string, number):
         Sets the maximum height for the component.
       max_width (string, number):
@@ -7714,45 +7496,24 @@ class VDialog(HtmlElement):
         Sets the minimum height for the component.
       min_width (string, number):
         Sets the minimum width for the component.
+      width (string, number):
+        Sets the width for the component.
       location (Anchor):
         Specifies the anchor point for positioning the component, using
         directional cues to align it either horizontally, vertically,
         or both..
       absolute (boolean):
         Applies **position: absolute** to the content element.
-      model_value (boolean):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
-      transition (enum):
-        Sets the component transition. Can be one of the [built in](/styles/transitions/)
-        or custom transition.
-
-        Enum values: [
-          string, boolean, (TransitionProps & { component: Component }),
-          {      component: ComponentPublicInstanceConstructor<
-          CreateComponentPublicInstanceWithMixins<          {} & { target?:
-          HTMLElement, [x: number, y: number], undefined } & {
-             $children?:, VNodeChild, { $stable?: boolean, undefined },
-          js_fn, js_fn, undefined }            'v-slots'?:, { default?:
-          false, js_fn, undefined }, undefined          } & { 'v-slot:default'?:
-          false, js_fn, js_fn, [x: number, y: number], undefined } & {
-                     $children?:, VNodeChild, { $stable?: boolean, undefined
-          }, js_fn, js_fn, undefined }            'v-slots'?:, { default?:
-          false, js_fn, undefined }, undefined          } & { 'v-slot:default'?:
-          false, js_fn, js_fn, [x: number, y: number], undefined } & {
-                     $children?:, VNodeChild, { $stable?: boolean, undefined
-          }, js_fn, js_fn, undefined }            'v-slots'?:, { default?:
-          false, js_fn, undefined }, undefined          } & { 'v-slot:default'?:
-          false, js_fn, js_fn
-        ]
+      theme (string):
+        Specify a theme for this component and all of its children.
+      disabled (boolean):
+        Removes the ability to click or target the component.
+      eager (boolean):
+        Forces the component's content to render when it mounts. This
+        is useful if you have content that will not be rendered in the
+        DOM that you want crawled for SEO.
       activator (Element, (string & {}), 'parent', ComponentPublicInstance):
         Explicitly sets the overlay's activator.
-      fullscreen (boolean):
-        Changes layout for fullscreen display.
-      scrollable (boolean):
-        When set to true, expects a `v-card` and a `v-card-text` component
-        with a designated height. For more information, check out the
-        [scrollable example](/components/dialogs#scrollable).
       close_on_back (boolean):
         Closes the overlay content when the browser's back button is
         pressed or `$router.back()` is called, cancelling the original
@@ -7805,10 +7566,6 @@ class VDialog(HtmlElement):
       open_delay (string, number):
         Milliseconds to wait before opening component. Only applies to
         hover and focus events.
-      eager (boolean):
-        Forces the component's content to render when it mounts. This
-        is useful if you have content that will not be rendered in the
-        DOM that you want crawled for SEO.
       location_strategy (LocationStrategyFunction):
         A function used to specifies how the component should position
         relative to its activator.
@@ -7821,20 +7578,44 @@ class VDialog(HtmlElement):
         from the target.
       stick_to_target (boolean):
         Enables the overlay content to go off-screen when scrolling.
-      viewport_margin (string, number):
-        Sets custom viewport margin for the overlay content
       scroll_strategy (ScrollStrategyFunction):
         Strategy used when the component is activate and user scrolls.
-      retain_focus (boolean):
-        Captures and keeps focus within the content element when using
-        **Tab** and **Shift**+**Tab**. Recommended to be `false` when
-        using external tools that require focus such as TinyMCE or vue-clipboard.
-      capture_focus (boolean):
-        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/focusTrap.json))
+      transition (enum):
+        Sets the component transition. Can be one of the [built in](/styles/transitions/)
+        or custom transition.
+
+        Enum values: [
+          string, boolean, (TransitionProps & { component: Component }),
+          {      component: ComponentPublicInstanceConstructor<
+          CreateComponentPublicInstanceWithMixins<          {} & { target?:
+          HTMLElement, [x: number, y: number], undefined } & {
+             $children?:, VNodeChild, { $stable?: boolean, undefined },
+          js_fn, js_fn, undefined }            'v-slots'?:, { default?:
+          false, js_fn, undefined }, undefined          } & { 'v-slot:default'?:
+          false, js_fn, js_fn, [x: number, y: number], undefined } & {
+                     $children?:, VNodeChild, { $stable?: boolean, undefined
+          }, js_fn, js_fn, undefined }            'v-slots'?:, { default?:
+          false, js_fn, undefined }, undefined          } & { 'v-slot:default'?:
+          false, js_fn, js_fn, [x: number, y: number], undefined } & {
+                     $children?:, VNodeChild, { $stable?: boolean, undefined
+          }, js_fn, js_fn, undefined }            'v-slots'?:, { default?:
+          false, js_fn, undefined }, undefined          } & { 'v-slot:default'?:
+          false, js_fn, js_fn
+        ]
       attach (string, boolean, Element):
         Specifies which DOM element the overlay content should teleport
         to. Can be a direct element reference, querySelector string,
         or `true` to disable teleporting. Uses `body` by default.
+      fullscreen (boolean):
+        Changes layout for fullscreen display.
+      retain_focus (boolean):
+        Tab focus will return to the first child of the dialog by default.
+        Disable this when using external tools that require focus such
+        as TinyMCE or vue-clipboard.
+      scrollable (boolean):
+        When set to true, expects a `v-card` and a `v-card-text` component
+        with a designated height. For more information, check out the
+        [scrollable example](/components/dialogs#scrollable).
       update_modelValue (event):
         Event that is emitted when the component's model changes.
       afterEnter (event):
@@ -7846,21 +7627,19 @@ class VDialog(HtmlElement):
     def __init__(self, children=None, **kwargs):
         super().__init__("VDialog", children, **kwargs)
         self._attr_names += [
-            "disabled",
+            ("model_value", "modelValue"),
             "height",
-            "width",
-            "theme",
             ("max_height", "maxHeight"),
             ("max_width", "maxWidth"),
             ("min_height", "minHeight"),
             ("min_width", "minWidth"),
+            "width",
             "location",
             "absolute",
-            ("model_value", "modelValue"),
-            "transition",
+            "theme",
+            "disabled",
+            "eager",
             "activator",
-            "fullscreen",
-            "scrollable",
             ("close_on_back", "closeOnBack"),
             "contained",
             ("content_class", "contentClass"),
@@ -7878,16 +7657,16 @@ class VDialog(HtmlElement):
             ("close_on_content_click", "closeOnContentClick"),
             ("close_delay", "closeDelay"),
             ("open_delay", "openDelay"),
-            "eager",
             ("location_strategy", "locationStrategy"),
             "origin",
             "offset",
             ("stick_to_target", "stickToTarget"),
-            ("viewport_margin", "viewportMargin"),
             ("scroll_strategy", "scrollStrategy"),
-            ("retain_focus", "retainFocus"),
-            ("capture_focus", "captureFocus"),
+            "transition",
             "attach",
+            "fullscreen",
+            ("retain_focus", "retainFocus"),
+            "scrollable",
         ]
         self._event_names += [
             ("update_modelValue", "update:modelValue"),
@@ -7902,18 +7681,18 @@ class VDialogBottomTransition(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-dialog-bottom-transition>`_.
 
     Args:
+      disabled (boolean):
+        Removes the ability to click or target the component.
       mode (string):
         Sets the transition mode (does not apply to transition-group).
         You can find more information on the Vue documentation [for transition
         modes](https://vuejs.org/api/built-in-components.html#transition).
-      disabled (boolean):
-        Removes the ability to click or target the component.
-      group (boolean):
-        Creates a `transition-group` component. You can find more information
-        in the [vue docs](https://vuejs.org/api/built-in-components.html#transitiongroup).
       origin (string):
         Sets the transition origin on the element. You can find more
         information on the MDN documentation [for transition origin](https://developer.mozilla.org/en-US/docs/Web/CSS/transform-origin).
+      group (boolean):
+        Creates a `transition-group` component. You can find more information
+        in the [vue docs](https://vuejs.org/api/built-in-components.html#transitiongroup).
       hide_on_leave (boolean):
         Hides the leaving element (no exit animation).
       leave_absolute (boolean):
@@ -7923,10 +7702,10 @@ class VDialogBottomTransition(HtmlElement):
     def __init__(self, children=None, **kwargs):
         super().__init__("VDialogBottomTransition", children, **kwargs)
         self._attr_names += [
-            "mode",
             "disabled",
-            "group",
+            "mode",
             "origin",
+            "group",
             ("hide_on_leave", "hideOnLeave"),
             ("leave_absolute", "leaveAbsolute"),
         ]
@@ -7939,18 +7718,18 @@ class VDialogTopTransition(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-dialog-top-transition>`_.
 
     Args:
+      disabled (boolean):
+        Removes the ability to click or target the component.
       mode (string):
         Sets the transition mode (does not apply to transition-group).
         You can find more information on the Vue documentation [for transition
         modes](https://vuejs.org/api/built-in-components.html#transition).
-      disabled (boolean):
-        Removes the ability to click or target the component.
-      group (boolean):
-        Creates a `transition-group` component. You can find more information
-        in the [vue docs](https://vuejs.org/api/built-in-components.html#transitiongroup).
       origin (string):
         Sets the transition origin on the element. You can find more
         information on the MDN documentation [for transition origin](https://developer.mozilla.org/en-US/docs/Web/CSS/transform-origin).
+      group (boolean):
+        Creates a `transition-group` component. You can find more information
+        in the [vue docs](https://vuejs.org/api/built-in-components.html#transitiongroup).
       hide_on_leave (boolean):
         Hides the leaving element (no exit animation).
       leave_absolute (boolean):
@@ -7960,10 +7739,10 @@ class VDialogTopTransition(HtmlElement):
     def __init__(self, children=None, **kwargs):
         super().__init__("VDialogTopTransition", children, **kwargs)
         self._attr_names += [
-            "mode",
             "disabled",
-            "group",
+            "mode",
             "origin",
+            "group",
             ("hide_on_leave", "hideOnLeave"),
             ("leave_absolute", "leaveAbsolute"),
         ]
@@ -8003,23 +7782,15 @@ class VDivider(HtmlElement):
         (for example `success` or `purple`) or css color (`#033` or `rgba(255,
         0, 0, 0.5)`). Find a list of built-in classes on the [colors
         page](/styles/colors#material-colors).
-      variant ('dotted', 'dashed', 'solid', 'double'):
-        Applies `border-style`.
-      inset (boolean):
-        Adds indentation (72px) for **normal** dividers, reduces max
-        height for **vertical**.
       opacity (string, number):
         Sets the component's opacity value
       vertical (boolean):
         Displays dividers vertically.
-      gradient (boolean):
-        Adds fading effect for both sides.
+      inset (boolean):
+        Adds indentation (72px) for **normal** dividers, reduces max
+        height for **vertical**.
       thickness (string, number):
         Sets the dividers thickness. Default unit is px.
-      content_offset (string, number, (string, number)[]):
-        Increases content spacing from the lines. When passed as an array,
-        the second value shifts slot content down (or right in vertical
-        mode).
     """
 
     def __init__(self, children=None, **kwargs):
@@ -8028,13 +7799,10 @@ class VDivider(HtmlElement):
             "length",
             "theme",
             "color",
-            "variant",
-            "inset",
             "opacity",
             "vertical",
-            "gradient",
+            "inset",
             "thickness",
-            ("content_offset", "contentOffset"),
         ]
         self._event_names += []
 
@@ -8047,18 +7815,16 @@ class VEmptyState(HtmlElement):
     Args:
       title (string):
         Specify a title text for the component.
-      height (string, number):
-        Sets the height for the component.
-      size (string, number):
-        The size used to control the dimensions of the media element
-        inside the component. Can be specified as a number or a string
-        (e.g., '50%', '100px').
-      width (string, number):
-        Sets the width for the component.
-      theme (string):
-        Specify a theme for this component and all of its children.
       text (string):
         Specify content text for the component.
+      icon (enum):
+        Apply a specific icon using the [v-icon](/components/icons/) component.
+
+        Enum values: [
+          string, (string , [string, number])[], js_fn, FunctionalComponent
+        ]
+      height (string, number):
+        Sets the height for the component.
       max_height (string, number):
         Sets the maximum height for the component.
       max_width (string, number):
@@ -8067,37 +7833,39 @@ class VEmptyState(HtmlElement):
         Sets the minimum height for the component.
       min_width (string, number):
         Sets the minimum width for the component.
-      href (string):
-        The URL the action button links to.
-      to (string):
-        The URL the action button links to.
+      width (string, number):
+        Sets the width for the component.
+      theme (string):
+        Specify a theme for this component and all of its children.
       color (string):
         Applies specified color to the control - supports utility colors
         (for example `success` or `purple`) or css color (`#033` or `rgba(255,
         0, 0, 0.5)`). Find a list of built-in classes on the [colors
         page](/styles/colors#material-colors).
-      icon (enum):
-        Apply a specific icon using the [v-icon](/components/icons/) component.
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
-      image (string):
-        Apply a specific image using [v-img](/components/images/).
+      size (string, number):
+        The size used to control the dimensions of the media element
+        inside the component. Can be specified as a number or a string
+        (e.g., '50%', '100px').
       bg_color (string):
         Applies specified color to the control's background. Used on
         components that also support the **color** prop. - supports utility
         colors (for example `success` or `purple`) or css color (`#033`
         or `rgba(255, 0, 0, 0.5)`). Find a list of built-in classes on
         the [colors page](/styles/colors#material-colors).
+      image (string):
+        Apply a specific image using [v-img](/components/images/).
       headline (string):
         A large headline often used for 404 pages.
       action_text (string):
         The text used for the action button.
-      justify ('start', 'end', 'center'):
+      justify ('end', 'start', 'center'):
         Control the justification of the text.
       text_width (string, number):
         Sets the width of the text container.
+      href (string):
+        The URL the action button links to.
+      to (string):
+        The URL the action button links to.
       click_action (event):
         Event emitted when the action button is clicked.
     """
@@ -8106,25 +7874,25 @@ class VEmptyState(HtmlElement):
         super().__init__("VEmptyState", children, **kwargs)
         self._attr_names += [
             "title",
-            "height",
-            "size",
-            "width",
-            "theme",
             "text",
+            "icon",
+            "height",
             ("max_height", "maxHeight"),
             ("max_width", "maxWidth"),
             ("min_height", "minHeight"),
             ("min_width", "minWidth"),
-            "href",
-            "to",
+            "width",
+            "theme",
             "color",
-            "icon",
-            "image",
+            "size",
             ("bg_color", "bgColor"),
+            "image",
             "headline",
             ("action_text", "actionText"),
             "justify",
             ("text_width", "textWidth"),
+            "href",
+            "to",
         ]
         self._event_names += [
             ("click_action", "click:action"),
@@ -8137,12 +7905,12 @@ class VExpandTransition(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-expand-transition>`_.
 
     Args:
+      disabled (boolean):
+        Removes the ability to click or target the component.
       mode ('default', 'in-out', 'out-in'):
         Sets the transition mode (does not apply to transition-group).
         You can find more information on the Vue documentation [for transition
         modes](https://vuejs.org/api/built-in-components.html#transition).
-      disabled (boolean):
-        Removes the ability to click or target the component.
       group (boolean):
         Creates a `transition-group` component. You can find more information
         in the [vue docs](https://vuejs.org/api/built-in-components.html#transitiongroup).
@@ -8151,8 +7919,8 @@ class VExpandTransition(HtmlElement):
     def __init__(self, children=None, **kwargs):
         super().__init__("VExpandTransition", children, **kwargs)
         self._attr_names += [
-            "mode",
             "disabled",
+            "mode",
             "group",
         ]
         self._event_names += []
@@ -8164,12 +7932,12 @@ class VExpandXTransition(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-expand-x-transition>`_.
 
     Args:
+      disabled (boolean):
+        Removes the ability to click or target the component.
       mode ('default', 'in-out', 'out-in'):
         Sets the transition mode (does not apply to transition-group).
         You can find more information on the Vue documentation [for transition
         modes](https://vuejs.org/api/built-in-components.html#transition).
-      disabled (boolean):
-        Removes the ability to click or target the component.
       group (boolean):
         Creates a `transition-group` component. You can find more information
         in the [vue docs](https://vuejs.org/api/built-in-components.html#transitiongroup).
@@ -8178,8 +7946,8 @@ class VExpandXTransition(HtmlElement):
     def __init__(self, children=None, **kwargs):
         super().__init__("VExpandXTransition", children, **kwargs)
         self._attr_names += [
-            "mode",
             "disabled",
+            "mode",
             "group",
         ]
         self._event_names += []
@@ -8191,24 +7959,12 @@ class VExpansionPanel(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-expansion-panel>`_.
 
     Args:
-      tag (string, js_fn, FunctionalComponent):
-        Specify a custom tag used on the root element.
       title (string):
         Specify a title text for the component.
-      disabled (boolean):
-        Disables the expansion-panel content.
-      height (string, number):
-        Sets the height for the component.
-      value (any):
-        Controls the opened/closed state of content.
-      width (string, number):
-        Sets the width for the component.
-      readonly (boolean):
-        Makes the expansion panel content read only.
-      ripple (boolean, { class: string; keys: string[] }):
-        Applies the [v-ripple](/directives/ripple) directive.
       text (string):
         Specify content text for the component.
+      height (string, number):
+        Sets the height for the component.
       max_height (string, number):
         Sets the maximum height for the component.
       max_width (string, number):
@@ -8217,11 +7973,11 @@ class VExpansionPanel(HtmlElement):
         Sets the minimum height for the component.
       min_width (string, number):
         Sets the minimum width for the component.
+      width (string, number):
+        Sets the width for the component.
       elevation (string, number):
         Designates an elevation applied to the component between 0 and
         24. You can find more information on the [elevation page](/styles/elevation).
-      selected_class (string):
-        Configure the active CSS class applied when an item is selected.
       static (boolean):
         Remove title size expansion when selected.
       rounded (string, number, boolean):
@@ -8231,37 +7987,49 @@ class VExpansionPanel(HtmlElement):
         border radius classes on the [Border Radius page](/styles/border-radius).
       tile (boolean):
         Removes any applied **border-radius** from the component.
+      tag (string, js_fn, FunctionalComponent):
+        Specify a custom tag used on the root element.
       color (string):
         Applies specified color to the control - supports utility colors
         (for example `success` or `purple`) or css color (`#033` or `rgba(255,
         0, 0, 0.5)`). Find a list of built-in classes on the [colors
         page](/styles/colors#material-colors).
+      disabled (boolean):
+        Disables the expansion-panel content.
+      value (any):
+        Controls the opened/closed state of content.
+      eager (boolean):
+        Forces the component's content to render when it mounts. This
+        is useful if you have content that will not be rendered in the
+        DOM that you want crawled for SEO.
       bg_color (string):
         Applies specified color to the control's background. Used on
         components that also support the **color** prop. - supports utility
         colors (for example `success` or `purple`) or css color (`#033`
         or `rgba(255, 0, 0, 0.5)`). Find a list of built-in classes on
         the [colors page](/styles/colors#material-colors).
-      eager (boolean):
-        Forces the component's content to render when it mounts. This
-        is useful if you have content that will not be rendered in the
-        DOM that you want crawled for SEO.
       expand_icon (enum):
         Icon used when the expansion panel is in a expandable state.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       collapse_icon (enum):
         Icon used when the expansion panel is in a collapsable state.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
+      readonly (boolean):
+        Makes the expansion panel content read only.
+      selected_class (string):
+        Configure the active CSS class applied when an item is selected.
       hide_actions (boolean):
         Hide the expand icon in the content title.
       focusable (boolean):
         Makes the expansion panel content focusable.
+      ripple (boolean, { class: string; keys: string[] }):
+        Applies the [v-ripple](/directives/ripple) directive.
       group_selected (event):
         Event that is emitted when an item is selected within a group.
     """
@@ -8269,31 +8037,31 @@ class VExpansionPanel(HtmlElement):
     def __init__(self, children=None, **kwargs):
         super().__init__("VExpansionPanel", children, **kwargs)
         self._attr_names += [
-            "tag",
             "title",
-            "disabled",
-            "height",
-            "value",
-            "width",
-            "readonly",
-            "ripple",
             "text",
+            "height",
             ("max_height", "maxHeight"),
             ("max_width", "maxWidth"),
             ("min_height", "minHeight"),
             ("min_width", "minWidth"),
+            "width",
             "elevation",
-            ("selected_class", "selectedClass"),
             "static",
             "rounded",
             "tile",
+            "tag",
             "color",
-            ("bg_color", "bgColor"),
+            "disabled",
+            "value",
             "eager",
+            ("bg_color", "bgColor"),
             ("expand_icon", "expandIcon"),
             ("collapse_icon", "collapseIcon"),
+            "readonly",
+            ("selected_class", "selectedClass"),
             ("hide_actions", "hideActions"),
             "focusable",
+            "ripple",
         ]
         self._event_names += [
             ("group_selected", "group:selected"),
@@ -8328,12 +8096,6 @@ class VExpansionPanelTitle(HtmlElement):
     Args:
       height (string, number):
         Sets the height for the component.
-      width (string, number):
-        Sets the width for the component.
-      readonly (boolean):
-        Makes the expansion panel content read only.
-      ripple (boolean, { class: string; keys: string[] }):
-        Applies the [v-ripple](/directives/ripple) directive.
       max_height (string, number):
         Sets the maximum height for the component.
       max_width (string, number):
@@ -8342,6 +8104,8 @@ class VExpansionPanelTitle(HtmlElement):
         Sets the minimum height for the component.
       min_width (string, number):
         Sets the minimum width for the component.
+      width (string, number):
+        Sets the width for the component.
       static (boolean):
         Remove title size expansion when selected.
       color (string):
@@ -8353,37 +8117,41 @@ class VExpansionPanelTitle(HtmlElement):
         Icon used when the expansion panel is in a expandable state.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       collapse_icon (enum):
         Icon used when the expansion panel is in a collapsable state.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
+      readonly (boolean):
+        Makes the expansion panel content read only.
       hide_actions (boolean):
         Hide the expand icon in the content title.
       focusable (boolean):
         Makes the expansion panel headers focusable.
+      ripple (boolean, { class: string; keys: string[] }):
+        Applies the [v-ripple](/directives/ripple) directive.
     """
 
     def __init__(self, children=None, **kwargs):
         super().__init__("VExpansionPanelTitle", children, **kwargs)
         self._attr_names += [
             "height",
-            "width",
-            "readonly",
-            "ripple",
             ("max_height", "maxHeight"),
             ("max_width", "maxWidth"),
             ("min_height", "minHeight"),
             ("min_width", "minWidth"),
+            "width",
             "static",
             "color",
             ("expand_icon", "expandIcon"),
             ("collapse_icon", "collapseIcon"),
+            "readonly",
             ("hide_actions", "hideActions"),
             "focusable",
+            "ripple",
         ]
         self._event_names += []
 
@@ -8396,25 +8164,12 @@ class VExpansionPanels(HtmlElement):
     Args:
       flat (boolean):
         Removes the expansion-panel's elevation and borders.
-      tag (string, js_fn, FunctionalComponent):
-        Specify a custom tag used on the root element.
-      disabled (boolean):
-        Puts all children components into a disabled state.
-      max (number):
-        Sets a maximum number of selections that can be made.
-      multiple (boolean):
-        Allows one to select multiple items.
-      theme (string):
-        Specify a theme for this component and all of its children.
-      readonly (boolean):
-        Makes the entire expansion panel read only.
-      ripple (boolean, { class: string; keys: string[] }):
-        Applies the [v-ripple](/directives/ripple) directive.
+      model_value (any):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
       elevation (string, number):
         Designates an elevation applied to the component between 0 and
         24. You can find more information on the [elevation page](/styles/elevation).
-      selected_class (string):
-        Configure the active CSS class applied when an item is selected.
       static (boolean):
         Remove title size expansion when selected.
       rounded (string, number, boolean):
@@ -8424,6 +8179,10 @@ class VExpansionPanels(HtmlElement):
         border radius classes on the [Border Radius page](/styles/border-radius).
       tile (boolean):
         Removes the border-radius.
+      tag (string, js_fn, FunctionalComponent):
+        Specify a custom tag used on the root element.
+      theme (string):
+        Specify a theme for this component and all of its children.
       color (string):
         Applies specified color to the control - supports utility colors
         (for example `success` or `purple`) or css color (`#033` or `rgba(255,
@@ -8431,38 +8190,46 @@ class VExpansionPanels(HtmlElement):
         page](/styles/colors#material-colors).
       variant ('default', 'inset', 'accordion', 'popout'):
         Applies a distinct style to the component.
-      model_value (any):
-        Controls expanded panel(s). Defaults to an empty array when using
-        **multiple** prop. It is recommended to set unique `value` prop
-        for the panels inside, otherwise index is used instead.
+      disabled (boolean):
+        Puts all children components into a disabled state.
+      max (number):
+        Sets a maximum number of selections that can be made.
+      multiple (boolean):
+        Allows one to select multiple items.
+      eager (boolean):
+        Forces the component's content to render when it mounts. This
+        is useful if you have content that will not be rendered in the
+        DOM that you want crawled for SEO.
       bg_color (string):
         Applies specified color to the control's background. Used on
         components that also support the **color** prop. - supports utility
         colors (for example `success` or `purple`) or css color (`#033`
         or `rgba(255, 0, 0, 0.5)`). Find a list of built-in classes on
         the [colors page](/styles/colors#material-colors).
-      mandatory (boolean, 'force'):
-        Forces at least one item to always be selected (if available).
-      eager (boolean):
-        Forces the component's content to render when it mounts. This
-        is useful if you have content that will not be rendered in the
-        DOM that you want crawled for SEO.
       expand_icon (enum):
         Icon used when the expansion panel is in a expandable state.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       collapse_icon (enum):
         Icon used when the expansion panel is in a collapsable state.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
+      mandatory (boolean, 'force'):
+        Forces at least one item to always be selected (if available).
+      readonly (boolean):
+        Makes the entire expansion panel read only.
+      selected_class (string):
+        Configure the active CSS class applied when an item is selected.
       hide_actions (boolean):
         Hide the expand icon in the content title.
       focusable (boolean):
         Makes the expansion-panel headers focusable.
+      ripple (boolean, { class: string; keys: string[] }):
+        Applies the [v-ripple](/directives/ripple) directive.
       update_modelValue (event):
         Event that is emitted when the component's model changes.
     """
@@ -8471,28 +8238,28 @@ class VExpansionPanels(HtmlElement):
         super().__init__("VExpansionPanels", children, **kwargs)
         self._attr_names += [
             "flat",
-            "tag",
-            "disabled",
-            "max",
-            "multiple",
-            "theme",
-            "readonly",
-            "ripple",
+            ("model_value", "modelValue"),
             "elevation",
-            ("selected_class", "selectedClass"),
             "static",
             "rounded",
             "tile",
+            "tag",
+            "theme",
             "color",
             "variant",
-            ("model_value", "modelValue"),
-            ("bg_color", "bgColor"),
-            "mandatory",
+            "disabled",
+            "max",
+            "multiple",
             "eager",
+            ("bg_color", "bgColor"),
             ("expand_icon", "expandIcon"),
             ("collapse_icon", "collapseIcon"),
+            "mandatory",
+            "readonly",
+            ("selected_class", "selectedClass"),
             ("hide_actions", "hideActions"),
             "focusable",
+            "ripple",
         ]
         self._event_names += [
             ("update_modelValue", "update:modelValue"),
@@ -8509,6 +8276,8 @@ class VFab(HtmlElement):
         The [Symbol](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol)
         used to hook into group functionality for components like [v-btn-toggle](/components/btn-toggle)
         and [v-bottom-navigation](/components/bottom-navigations/).
+      text (string, number, boolean):
+        Specify content text for the component.
       flat (boolean):
         Removes the button box shadow. This is different than using the 'flat' variant.
       replace (boolean):
@@ -8516,68 +8285,25 @@ class VFab(HtmlElement):
         of `router.push()` when clicked, so the navigation will not leave
         a history record. You can find more information about the [replace](https://router.vuejs.org/api/#replace)
         prop on the vue-router documentation.
-      tag (string, js_fn, FunctionalComponent):
-        Specify a custom tag used on the root element.
-      name (string):
-        Assign a specific name for layout registration.
-      disabled (boolean):
-        Removes the ability to click or target the component.
-      height (string, number):
-        Sets the height for the component.
-      size (string, number):
-        Sets the height and width of the component. Default unit is px.
-        Can also use the following predefined sizes: **x-small**, **small**,
-        **default**, **large**, and **x-large**.
-      value (any):
-        The value used when the component is selected in a group. If
-        not provided, a unique ID will be used.
-      width (string, number):
-        Sets the width for the component.
-      layout (boolean):
-        If true, will effect layout dimensions based on size and position.
-      theme (string):
-        Specify a theme for this component and all of its children.
-      active (boolean):
-        Controls the **active** state of the item. This is typically
-        used to highlight the component.
-      active_color (string):
-        The applied color when the component is in an active state.
-      base_color (string):
-        Sets the color of component when not focused.
-      prepend_icon (enum):
-        Creates a [v-icon](/api/v-icon/) component in the **prepend**
-        slot before default content.
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
-      append_icon (enum):
-        Creates a [v-icon](/api/v-icon/) component after default content
-        in the **append** slot.
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
-      block (boolean):
-        Expands the button to 100% of available space.
-      readonly (boolean):
-        Puts the button in a readonly state. Cannot be clicked or navigated
-        to by keyboard.
-      slim (boolean):
-        Reduces padding to 0 8px.
-      stacked (boolean):
-        Displays the button as a flex-column.
-      ripple (boolean, { class: string; keys: string[] }):
-        Applies the [v-ripple](/directives/ripple) directive.
-      text (string, number, boolean):
-        Specify content text for the component.
       border (string, number, boolean):
         Applies utility border classes to the component. To use it, you
         need to omit the `border-` prefix, (for example use `border-sm`
         as `border="sm"`).  Find a list of the built-in border classes
         on the [borders page](/styles/borders).
+      icon (enum):
+        Apply a specific icon using the [v-icon](/components/icons/)
+        component. The button will become _round_.
+
+        Enum values: [
+          boolean, string, (string , [string, number])[], js_fn, FunctionalComponent
+        ]
+      model_value (boolean):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
       density ('default', 'comfortable', 'compact'):
         Adjusts the vertical height used by the component.
+      height (string, number):
+        Sets the height for the component.
       max_height (string, number):
         Sets the maximum height for the component.
       max_width (string, number):
@@ -8586,21 +8312,14 @@ class VFab(HtmlElement):
         Sets the minimum height for the component.
       min_width (string, number):
         Sets the minimum width for the component.
+      width (string, number):
+        Sets the width for the component.
       elevation (string, number):
         Designates an elevation applied to the component between 0 and
         24. You can find more information on the [elevation page](/styles/elevation).
-      selected_class (string):
-        Configure the active CSS class applied when an item is selected.
-      loading (string, boolean):
-        Displays linear progress bar. Can either be a String which specifies
-        which color is applied to the progress bar (any material color
-        or theme color - **primary**, **secondary**, **success**, **info**,
-        **warning**, **error**) or a Boolean which uses the component
-        **color** (set by color prop - if it's supported by the component)
-        or the primary color.
       location (Anchor):
         The location of the fab relative to the layout. Only works when using **app**.
-      position ('fixed', 'relative', 'static', 'absolute', 'sticky'):
+      position ('fixed', 'static', 'relative', 'absolute', 'sticky'):
         Sets the position for the component.
       absolute (boolean):
         Applies **position: absolute** to the component.
@@ -8611,12 +8330,79 @@ class VFab(HtmlElement):
         border radius classes on the [Border Radius page](/styles/border-radius).
       tile (boolean):
         Removes any applied **border-radius** from the component.
-      href (string):
-        Designates the component as anchor and applies the **href** attribute.
+      tag (string, js_fn, FunctionalComponent):
+        Specify a custom tag used on the root element.
+      theme (string):
+        Specify a theme for this component and all of its children.
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
+      variant ('text', 'flat', 'elevated', 'tonal', 'outlined', 'plain'):
+        Applies a distinct style to the component.
+      name (string):
+        Assign a specific name for layout registration.
+      disabled (boolean):
+        Removes the ability to click or target the component.
+      size (string, number):
+        Sets the height and width of the component. Default unit is px.
+        Can also use the following predefined sizes: **x-small**, **small**,
+        **default**, **large**, and **x-large**.
+      value (any):
+        The value used when the component is selected in a group. If
+        not provided, a unique ID will be used.
       exact (boolean):
         Exactly match the link. Without this, '/' will match every route.
         You can find more information about the [**exact** prop](https://router.vuejs.org/api/#exact)
         on the vue-router documentation.
+      base_color (string):
+        Sets the color of component when not focused.
+      active_color (string):
+        The applied color when the component is in an active state.
+      slim (boolean):
+        Reduces padding to 0 8px.
+      offset (boolean):
+        Translates the Fab up or down, depending on if location is set
+        to **top** or **bottom**.
+      block (boolean):
+        Expands the button to 100% of available space.
+      transition (enum):
+        Sets the component transition. Can be one of the [built in](/styles/transitions/)
+        or custom transition.
+
+        Enum values: [
+          string, boolean, (TransitionProps & { component: Component })
+        ]
+      append_icon (enum):
+        Creates a [v-icon](/api/v-icon/) component after default content
+        in the **append** slot.
+
+        Enum values: [
+          string, (string , [string, number])[], js_fn, FunctionalComponent
+        ]
+      prepend_icon (enum):
+        Creates a [v-icon](/api/v-icon/) component in the **prepend**
+        slot before default content.
+
+        Enum values: [
+          string, (string , [string, number])[], js_fn, FunctionalComponent
+        ]
+      readonly (boolean):
+        Puts the button in a readonly state. Cannot be clicked or navigated
+        to by keyboard.
+      active (boolean):
+        Controls the **active** state of the item. This is typically
+        used to highlight the component.
+      loading (string, boolean):
+        Displays linear progress bar. Can either be a String which specifies
+        which color is applied to the progress bar (any material color
+        or theme color - **primary**, **secondary**, **success**, **info**,
+        **warning**, **error**) or a Boolean which uses the component
+        **color** (set by color prop - if it's supported by the component)
+        or the primary color.
+      href (string):
+        Designates the component as anchor and applies the **href** attribute.
       to (enum):
         Denotes the target route of the link. You can find more information
         about the [**to** prop](https://router.vuejs.org/api/#to) on
@@ -8625,35 +8411,10 @@ class VFab(HtmlElement):
         Enum values: [
           string, RouteLocationAsRelativeGeneric, RouteLocationAsPathGeneric
         ]
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
-      variant ('flat', 'text', 'elevated', 'tonal', 'outlined', 'plain'):
-        Applies a distinct style to the component.
-      icon (enum):
-        Apply a specific icon using the [v-icon](/components/icons/)
-        component. The button will become _round_.
-
-        Enum values: [
-          boolean, string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
-      model_value (boolean):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
-      transition (enum):
-        Sets the component transition. Can be one of the [built in](/styles/transitions/)
-        or custom transition.
-
-        Enum values: [
-          string, boolean, (TransitionProps & { component: Component })
-        ]
-      order (string, number):
-        Adjust the order of the component in relation to its registration order.
-      offset (boolean):
-        Translates the Fab up or down, depending on if location is set
-        to **top** or **bottom**.
+      selected_class (string):
+        Configure the active CSS class applied when an item is selected.
+      ripple (boolean, { class: string; keys: string[] }):
+        Applies the [v-ripple](/directives/ripple) directive.
       app (boolean):
         If true, attaches to the closest layout and positions according
         to the value of **location**.
@@ -8661,6 +8422,12 @@ class VFab(HtmlElement):
         Used to control the animation of the FAB.
       extended (boolean):
         An alternate style for the FAB that expects text.
+      layout (boolean):
+        If true, will effect layout dimensions based on size and position.
+      stacked (boolean):
+        Displays the button as a flex-column.
+      order (string, number):
+        Adjust the order of the component in relation to its registration order.
       update_modelValue (event):
         Event that is emitted when the component's model changes.
     """
@@ -8669,55 +8436,55 @@ class VFab(HtmlElement):
         super().__init__("VFab", children, **kwargs)
         self._attr_names += [
             "symbol",
+            "text",
             "flat",
             "replace",
-            "tag",
-            "name",
-            "disabled",
-            "height",
-            "size",
-            "value",
-            "width",
-            "layout",
-            "theme",
-            "active",
-            ("active_color", "activeColor"),
-            ("base_color", "baseColor"),
-            ("prepend_icon", "prependIcon"),
-            ("append_icon", "appendIcon"),
-            "block",
-            "readonly",
-            "slim",
-            "stacked",
-            "ripple",
-            "text",
             "border",
+            "icon",
+            ("model_value", "modelValue"),
             "density",
+            "height",
             ("max_height", "maxHeight"),
             ("max_width", "maxWidth"),
             ("min_height", "minHeight"),
             ("min_width", "minWidth"),
+            "width",
             "elevation",
-            ("selected_class", "selectedClass"),
-            "loading",
             "location",
             "position",
             "absolute",
             "rounded",
             "tile",
-            "href",
-            "exact",
-            "to",
+            "tag",
+            "theme",
             "color",
             "variant",
-            "icon",
-            ("model_value", "modelValue"),
-            "transition",
-            "order",
+            "name",
+            "disabled",
+            "size",
+            "value",
+            "exact",
+            ("base_color", "baseColor"),
+            ("active_color", "activeColor"),
+            "slim",
             "offset",
+            "block",
+            "transition",
+            ("append_icon", "appendIcon"),
+            ("prepend_icon", "prependIcon"),
+            "readonly",
+            "active",
+            "loading",
+            "href",
+            "to",
+            ("selected_class", "selectedClass"),
+            "ripple",
             "app",
             "appear",
             "extended",
+            "layout",
+            "stacked",
+            "order",
         ]
         self._event_names += [
             ("update_modelValue", "update:modelValue"),
@@ -8730,18 +8497,18 @@ class VFabTransition(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-fab-transition>`_.
 
     Args:
+      disabled (boolean):
+        Removes the ability to click or target the component.
       mode (string):
         Sets the transition mode (does not apply to transition-group).
         You can find more information on the Vue documentation [for transition
         modes](https://vuejs.org/api/built-in-components.html#transition).
-      disabled (boolean):
-        Removes the ability to click or target the component.
-      group (boolean):
-        Creates a `transition-group` component. You can find more information
-        in the [vue docs](https://vuejs.org/api/built-in-components.html#transitiongroup).
       origin (string):
         Sets the transition origin on the element. You can find more
         information on the MDN documentation [for transition origin](https://developer.mozilla.org/en-US/docs/Web/CSS/transform-origin).
+      group (boolean):
+        Creates a `transition-group` component. You can find more information
+        in the [vue docs](https://vuejs.org/api/built-in-components.html#transitiongroup).
       hide_on_leave (boolean):
         Hides the leaving element (no exit animation).
       leave_absolute (boolean):
@@ -8751,10 +8518,10 @@ class VFabTransition(HtmlElement):
     def __init__(self, children=None, **kwargs):
         super().__init__("VFabTransition", children, **kwargs)
         self._attr_names += [
-            "mode",
             "disabled",
-            "group",
+            "mode",
             "origin",
+            "group",
             ("hide_on_leave", "hideOnLeave"),
             ("leave_absolute", "leaveAbsolute"),
         ]
@@ -8767,18 +8534,18 @@ class VFadeTransition(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-fade-transition>`_.
 
     Args:
+      disabled (boolean):
+        Removes the ability to click or target the component.
       mode (string):
         Sets the transition mode (does not apply to transition-group).
         You can find more information on the Vue documentation [for transition
         modes](https://vuejs.org/api/built-in-components.html#transition).
-      disabled (boolean):
-        Removes the ability to click or target the component.
-      group (boolean):
-        Creates a `transition-group` component. You can find more information
-        in the [vue docs](https://vuejs.org/api/built-in-components.html#transitiongroup).
       origin (string):
         Sets the transition origin on the element. You can find more
         information on the MDN documentation [for transition origin](https://developer.mozilla.org/en-US/docs/Web/CSS/transform-origin).
+      group (boolean):
+        Creates a `transition-group` component. You can find more information
+        in the [vue docs](https://vuejs.org/api/built-in-components.html#transitiongroup).
       hide_on_leave (boolean):
         Hides the leaving element (no exit animation).
       leave_absolute (boolean):
@@ -8788,10 +8555,10 @@ class VFadeTransition(HtmlElement):
     def __init__(self, children=None, **kwargs):
         super().__init__("VFadeTransition", children, **kwargs)
         self._attr_names += [
-            "mode",
             "disabled",
-            "group",
+            "mode",
             "origin",
+            "group",
             ("hide_on_leave", "hideOnLeave"),
             ("leave_absolute", "leaveAbsolute"),
         ]
@@ -8806,34 +8573,13 @@ class VField(HtmlElement):
     Args:
       flat (boolean):
         Removes box shadow when using a variant with elevation.
-      reverse (boolean):
-        Reverses the orientation.
+      model_value (unknown):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
       error (boolean):
         Puts the input in a manual error state.
-      details (boolean):
-        Controls whether the field generates an `aria-describedby` attribute
-        for accessibility.
-      label (string):
-        Sets the text of the [v-label](/api/v-label/) or [v-field-label](/api/v-field-label/)
-        component.
-      disabled (boolean):
-        Removes the ability to click or target the input.
-      id (string):
-        Sets the DOM id on the component.
-      theme (string):
-        Specify a theme for this component and all of its children.
-      active (boolean):
-        Controls the **active** state of the item. This is typically
-        used to highlight the component.
-      base_color (string):
-        Sets the color of the input when it is not focused.
-      loading (string, boolean):
-        Displays linear progress bar. Can either be a String which specifies
-        which color is applied to the progress bar (any material color
-        or theme color - **primary**, **secondary**, **success**, **info**,
-        **warning**, **error**) or a Boolean which uses the component
-        **color** (set by color prop - if it's supported by the component)
-        or the primary color.
+      reverse (boolean):
+        Reverses the orientation.
       rounded (string, number, boolean):
         Designates the **border-radius** applied to the component. This
         can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
@@ -8841,6 +8587,8 @@ class VField(HtmlElement):
         border radius classes on the [Border Radius page](/styles/border-radius).
       tile (boolean):
         Removes any applied **border-radius** from the component.
+      theme (string):
+        Specify a theme for this component and all of its children.
       color (string):
         Applies specified color to the control - supports utility colors
         (for example `success` or `purple`) or css color (`#033` or `rgba(255,
@@ -8853,9 +8601,17 @@ class VField(HtmlElement):
           'outlined', 'plain', 'underlined', 'filled', 'solo', 'solo-inverted',
           'solo-filled'
         ]
-      model_value (unknown):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
+      disabled (boolean):
+        Removes the ability to click or target the input.
+      id (string):
+        Sets the DOM id on the component.
+      details (boolean):
+        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VField.json))
+      label (string):
+        Sets the text of the [v-label](/api/v-label/) or [v-field-label](/api/v-field-label/)
+        component.
+      base_color (string):
+        Sets the color of the input when it is not focused.
       bg_color (string):
         Applies specified color to the control's background. Used on
         components that also support the **color** prop. - supports utility
@@ -8876,7 +8632,7 @@ class VField(HtmlElement):
         Creates a [v-icon](/api/v-icon/) component in the **append-inner** slot.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       clearable (boolean):
         Allows for the component to be cleared.
@@ -8884,8 +8640,11 @@ class VField(HtmlElement):
         The icon used when the **clearable** prop is set to true.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
+      active (boolean):
+        Controls the **active** state of the item. This is typically
+        used to highlight the component.
       dirty (boolean):
         Manually apply the dirty state styling.
       persistent_clear (boolean):
@@ -8895,10 +8654,17 @@ class VField(HtmlElement):
         Creates a [v-icon](/api/v-icon/) component in the **prepend-inner** slot.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       single_line (boolean):
         Label does not move on focus/dirty.
+      loading (string, boolean):
+        Displays linear progress bar. Can either be a String which specifies
+        which color is applied to the progress bar (any material color
+        or theme color - **primary**, **secondary**, **success**, **info**,
+        **warning**, **error**) or a Boolean which uses the component
+        **color** (set by color prop - if it's supported by the component)
+        or the primary color.
       update_modelValue (event):
         Event that is emitted when the component's model changes.
       update_focused (event):
@@ -8915,21 +8681,19 @@ class VField(HtmlElement):
         super().__init__("VField", children, **kwargs)
         self._attr_names += [
             "flat",
-            "reverse",
+            ("model_value", "modelValue"),
             "error",
-            "details",
-            "label",
-            "disabled",
-            "id",
-            "theme",
-            "active",
-            ("base_color", "baseColor"),
-            "loading",
+            "reverse",
             "rounded",
             "tile",
+            "theme",
             "color",
             "variant",
-            ("model_value", "modelValue"),
+            "disabled",
+            "id",
+            "details",
+            "label",
+            ("base_color", "baseColor"),
             ("bg_color", "bgColor"),
             ("center_affix", "centerAffix"),
             "glow",
@@ -8938,10 +8702,12 @@ class VField(HtmlElement):
             ("append_inner_icon", "appendInnerIcon"),
             "clearable",
             ("clear_icon", "clearIcon"),
+            "active",
             "dirty",
             ("persistent_clear", "persistentClear"),
             ("prepend_inner_icon", "prependInnerIcon"),
             ("single_line", "singleLine"),
+            "loading",
         ]
         self._event_names += [
             ("update_modelValue", "update:modelValue"),
@@ -8978,58 +8744,21 @@ class VFileInput(HtmlElement):
     Args:
       flat (boolean):
         Removes box shadow when using a variant with elevation.
-      reverse (boolean):
-        Reverses the orientation.
-      name (string):
-        Sets the component's name attribute.
+      model_value (File, File[]):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
       error (boolean):
         Puts the input in a manual error state.
-      label (string):
-        Sets the text of the [v-label](/api/v-label/) or [v-field-label](/api/v-field-label/)
-        component.
-      disabled (boolean):
-        Removes the ability to click or target the input.
-      multiple (boolean):
-        Adds the **multiple** attribute to the input, allowing multiple file selections.
-      width (string, number):
-        Sets the width for the component.
-      id (string):
-        Sets the DOM id on the component.
-      theme (string):
-        Specify a theme for this component and all of its children.
-      active (boolean):
-        Controls the **active** state of the item. This is typically
-        used to highlight the component.
-      base_color (string):
-        Sets the color of the input when it is not focused.
-      prepend_icon (enum):
-        Prepends an icon to the component, uses the same syntax as `v-icon`.
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
-      append_icon (enum):
-        Creates a [v-icon](/api/v-icon/) component after default content
-        in the **append** slot.
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
-      readonly (boolean):
-        Puts input in readonly state.
+      reverse (boolean):
+        Reverses the orientation.
       density ('default', 'comfortable', 'compact'):
         Adjusts the vertical height used by the component.
       max_width (string, number):
         Sets the maximum width for the component.
       min_width (string, number):
         Sets the minimum width for the component.
-      loading (string, boolean):
-        Displays linear progress bar. Can either be a String which specifies
-        which color is applied to the progress bar (any material color
-        or theme color - **primary**, **secondary**, **success**, **info**,
-        **warning**, **error**) or a Boolean which uses the component
-        **color** (set by color prop - if it's supported by the component)
-        or the primary color.
+      width (string, number):
+        Sets the width for the component.
       rounded (string, number, boolean):
         Designates the **border-radius** applied to the component. This
         can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
@@ -9037,6 +8766,8 @@ class VFileInput(HtmlElement):
         border radius classes on the [Border Radius page](/styles/border-radius).
       tile (boolean):
         Removes any applied **border-radius** from the component.
+      theme (string):
+        Specify a theme for this component and all of its children.
       color (string):
         Applies specified color to the control - supports utility colors
         (for example `success` or `purple`) or css color (`#033` or `rgba(255,
@@ -9049,19 +8780,38 @@ class VFileInput(HtmlElement):
           'outlined', 'plain', 'underlined', 'filled', 'solo', 'solo-inverted',
           'solo-filled'
         ]
-      model_value (File, File[]):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
+      name (string):
+        Sets the component's name attribute.
+      disabled (boolean):
+        Removes the ability to click or target the input.
+      multiple (boolean):
+        Adds the **multiple** attribute to the input, allowing multiple file selections.
+      id (string):
+        Sets the DOM id on the component.
+      details (boolean):
+        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VField.json))
+      label (string):
+        Sets the text of the [v-label](/api/v-label/) or [v-field-label](/api/v-field-label/)
+        component.
+      chips (boolean):
+        Changes display of selections to chips.
+      base_color (string):
+        Sets the color of the input when it is not focused.
       bg_color (string):
         Applies specified color to the control's background. Used on
         components that also support the **color** prop. - supports utility
         colors (for example `success` or `purple`) or css color (`#033`
         or `rgba(255, 0, 0, 0.5)`). Find a list of built-in classes on
         the [colors page](/styles/colors#material-colors).
-      direction ('horizontal', 'vertical'):
-        Changes the direction of the input.
-      messages (string, string[]):
-        Displays a list of messages or a single message if using a string.
+      counter (boolean):
+        Displays the number of selected files.
+      append_icon (enum):
+        Creates a [v-icon](/api/v-icon/) component after default content
+        in the **append** slot.
+
+        Enum values: [
+          string, (string , [string, number])[], js_fn, FunctionalComponent
+        ]
       center_affix (boolean):
         Vertically align **appendInner**, **prependInner**, **clearIcon**
         and **label** in the center.
@@ -9070,6 +8820,12 @@ class VFileInput(HtmlElement):
         and apply color.
       icon_color (string, boolean):
         Sets the color of the prepend/append icons.
+      prepend_icon (enum):
+        Prepends an icon to the component, uses the same syntax as `v-icon`.
+
+        Enum values: [
+          string, (string , [string, number])[], js_fn, FunctionalComponent
+        ]
       hide_spin_buttons (boolean):
         Hides spin buttons on the input when type is set to `number`.
       hint (string):
@@ -9077,23 +8833,24 @@ class VFileInput(HtmlElement):
         open with the [persistent-hint](#props-persistent-hint) property.
       persistent_hint (boolean):
         Forces [hint](#props-hint) to always be visible.
+      messages (string, string[]):
+        Displays a list of messages or a single message if using a string.
+      direction ('horizontal', 'vertical'):
+        Changes the direction of the input.
       error_messages (string, string[]):
         Puts the input in an error state and passes through custom error
         messages. Will be combined with any validations that occur from
         the **rules** prop. This field will not trigger validation.
       max_errors (string, number):
         Control the maximum number of shown errors from validation.
-      rules (enum):
+      readonly (boolean):
+        Puts input in readonly state.
+      rules (js_fn):
         Accepts a mixed array of types `function`, `boolean` and `string`.
         Functions pass an input value as an argument and must return
         either `true` / `false` or a `string` containing an error message.
         The input field will enter an error state if a function returns
         (or any value in the array contains) `false` or is a `string`.
-
-        Enum values: [
-          (, string, boolean, PromiseLike<ValidationResult>, js_fn, false,
-          true), js_fn, [string, any, string])[]
-        ]
       validate_on (enum):
         Change what type of event triggers validation to run.
 
@@ -9112,15 +8869,11 @@ class VFileInput(HtmlElement):
         Hides hint and validation errors. When set to `auto` messages
         will be rendered only if there's a message (hint, error message,
         counter value etc) to display.
-      chips (boolean):
-        Changes display of selections to chips.
-      counter (boolean):
-        Displays the number of selected files.
       append_inner_icon (enum):
         Creates a [v-icon](/api/v-icon/) component in the **append-inner** slot.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       clearable (boolean):
         Allows for the component to be cleared.
@@ -9128,8 +8881,11 @@ class VFileInput(HtmlElement):
         The icon used when the **clearable** prop is set to true.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
+      active (boolean):
+        Controls the **active** state of the item. This is typically
+        used to highlight the component.
       dirty (boolean):
         Manually apply the dirty state styling.
       persistent_clear (boolean):
@@ -9139,10 +8895,17 @@ class VFileInput(HtmlElement):
         Creates a [v-icon](/api/v-icon/) component in the **prepend-inner** slot.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       single_line (boolean):
         Label does not move on focus/dirty.
+      loading (string, boolean):
+        Displays linear progress bar. Can either be a String which specifies
+        which color is applied to the progress bar (any material color
+        or theme color - **primary**, **secondary**, **success**, **info**,
+        **warning**, **error**) or a Boolean which uses the component
+        **color** (set by color prop - if it's supported by the component)
+        or the primary color.
       counter_size_string (string):
         The text displayed when using the **counter** and **show-size**
         props. Can also be customized globally on the [internationalization
@@ -9191,54 +8954,55 @@ class VFileInput(HtmlElement):
         super().__init__("VFileInput", children, **kwargs)
         self._attr_names += [
             "flat",
-            "reverse",
-            "name",
+            ("model_value", "modelValue"),
             "error",
-            "label",
-            "disabled",
-            "multiple",
-            "width",
-            "id",
-            "theme",
-            "active",
-            ("base_color", "baseColor"),
-            ("prepend_icon", "prependIcon"),
-            ("append_icon", "appendIcon"),
-            "readonly",
+            "reverse",
             "density",
             ("max_width", "maxWidth"),
             ("min_width", "minWidth"),
-            "loading",
+            "width",
             "rounded",
             "tile",
+            "theme",
             "color",
             "variant",
-            ("model_value", "modelValue"),
+            "name",
+            "disabled",
+            "multiple",
+            "id",
+            "details",
+            "label",
+            "chips",
+            ("base_color", "baseColor"),
             ("bg_color", "bgColor"),
-            "direction",
-            "messages",
+            "counter",
+            ("append_icon", "appendIcon"),
             ("center_affix", "centerAffix"),
             "glow",
             ("icon_color", "iconColor"),
+            ("prepend_icon", "prependIcon"),
             ("hide_spin_buttons", "hideSpinButtons"),
             "hint",
             ("persistent_hint", "persistentHint"),
+            "messages",
+            "direction",
             ("error_messages", "errorMessages"),
             ("max_errors", "maxErrors"),
+            "readonly",
             "rules",
             ("validate_on", "validateOn"),
             ("validation_value", "validationValue"),
             "focused",
             ("hide_details", "hideDetails"),
-            "chips",
-            "counter",
             ("append_inner_icon", "appendInnerIcon"),
             "clearable",
             ("clear_icon", "clearIcon"),
+            "active",
             "dirty",
             ("persistent_clear", "persistentClear"),
             ("prepend_inner_icon", "prependInnerIcon"),
             ("single_line", "singleLine"),
+            "loading",
             ("counter_size_string", "counterSizeString"),
             ("counter_string", "counterString"),
             ("hide_input", "hideInput"),
@@ -9266,31 +9030,28 @@ class VFileUpload(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-file-upload>`_.
 
     Args:
-      length (string, number):
-        Sets the dividers length. Default unit is px.
-      tag (string, js_fn, FunctionalComponent):
-        Specify a custom tag used on the root element.
-      name (string):
-        Sets the component's name attribute.
       title (string):
         Specify a title text for the component.
-      disabled (boolean):
-        Removes the ability to click or target the component.
-      height (string, number):
-        Sets the height for the component.
-      multiple (boolean):
-        Allows multiple files to be uploaded.
-      width (string, number):
-        Sets the width for the component.
-      theme (string):
-        Specify a theme for this component and all of its children.
+      length (string, number):
+        Sets the dividers length. Default unit is px.
       border (string, number, boolean):
         Applies utility border classes to the component. To use it, you
         need to omit the `border-` prefix, (for example use `border-sm`
         as `border="sm"`).  Find a list of the built-in border classes
         on the [borders page](/styles/borders).
+      icon (enum):
+        Apply a specific icon using the [v-icon](/components/icons/) component.
+
+        Enum values: [
+          string, (string , [string, number])[], js_fn, FunctionalComponent
+        ]
+      model_value (File, File[]):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
       density ('default', 'comfortable', 'compact'):
         Adjusts the vertical height used by the component.
+      height (string, number):
+        Sets the height for the component.
       max_height (string, number):
         Sets the maximum height for the component.
       max_width (string, number):
@@ -9299,13 +9060,15 @@ class VFileUpload(HtmlElement):
         Sets the minimum height for the component.
       min_width (string, number):
         Sets the minimum width for the component.
+      width (string, number):
+        Sets the width for the component.
       elevation (string, number):
         Designates an elevation applied to the component between 0 and
         24. You can find more information on the [elevation page](/styles/elevation).
       location (Anchor):
         Specifies the component's location. Can combine by using a space
         separated string.
-      position ('fixed', 'relative', 'static', 'absolute', 'sticky'):
+      position ('fixed', 'static', 'relative', 'absolute', 'sticky'):
         Sets the position for the component.
       rounded (string, number, boolean):
         Designates the **border-radius** applied to the component. This
@@ -9314,20 +9077,23 @@ class VFileUpload(HtmlElement):
         border radius classes on the [Border Radius page](/styles/border-radius).
       tile (boolean):
         Removes any applied **border-radius** from the component.
+      tag (string, js_fn, FunctionalComponent):
+        Specify a custom tag used on the root element.
+      theme (string):
+        Specify a theme for this component and all of its children.
       color (string):
         Applies specified color to the control - supports utility colors
         (for example `success` or `purple`) or css color (`#033` or `rgba(255,
         0, 0, 0.5)`). Find a list of built-in classes on the [colors
         page](/styles/colors#material-colors).
-      icon (enum):
-        Apply a specific icon using the [v-icon](/components/icons/) component.
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
-      model_value (File, File[]):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
+      name (string):
+        Sets the component's name attribute.
+      disabled (boolean):
+        Removes the ability to click or target the component.
+      multiple (boolean):
+        Allows multiple files to be uploaded.
+      subtitle (string):
+        Specify a subtitle text for the component.
       opacity (string, number):
         Sets the component's opacity value
       scrim (string, boolean):
@@ -9340,8 +9106,6 @@ class VFileUpload(HtmlElement):
       open_delay (string, number):
         Milliseconds to wait before opening component. Only applies to
         hover and focus events.
-      subtitle (string):
-        Specify a subtitle text for the component.
       clearable (boolean):
         Allows for the component to be cleared.
       thickness (string, number):
@@ -9370,34 +9134,34 @@ class VFileUpload(HtmlElement):
     def __init__(self, children=None, **kwargs):
         super().__init__("VFileUpload", children, **kwargs)
         self._attr_names += [
-            "length",
-            "tag",
-            "name",
             "title",
-            "disabled",
-            "height",
-            "multiple",
-            "width",
-            "theme",
+            "length",
             "border",
+            "icon",
+            ("model_value", "modelValue"),
             "density",
+            "height",
             ("max_height", "maxHeight"),
             ("max_width", "maxWidth"),
             ("min_height", "minHeight"),
             ("min_width", "minWidth"),
+            "width",
             "elevation",
             "location",
             "position",
             "rounded",
             "tile",
+            "tag",
+            "theme",
             "color",
-            "icon",
-            ("model_value", "modelValue"),
+            "name",
+            "disabled",
+            "multiple",
+            "subtitle",
             "opacity",
             "scrim",
             ("close_delay", "closeDelay"),
             ("open_delay", "openDelay"),
-            "subtitle",
             "clearable",
             "thickness",
             ("show_size", "showSize"),
@@ -9496,8 +9260,6 @@ class VFileUploadItem(HtmlElement):
       slim (boolean):
         Reduces horizontal spacing for badges, icons, tooltips, and avatars
         to create a more compact visual representation.
-      prepend_gap (string, number):
-        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VListItem.json))
       nav (boolean):
         Reduces the width v-list-item takes up as well as adding a border radius.
       append_icon (enum):
@@ -9505,35 +9267,20 @@ class VFileUploadItem(HtmlElement):
         in the **append** slot.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       prepend_icon (enum):
         Creates a [v-icon](/api/v-icon/) component in the **prepend**
         slot before default content.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       clearable (boolean):
         Allows for the component to be cleared.
       active (boolean):
         Controls the **active** state of the item. This is typically
         used to highlight the component.
-      file (File):
-        The file object uploaded
-      file_icon (string):
-        The icon prepending each uploaded file. This will be a preview
-        image if the file is an image.
-      show_size (boolean):
-        Show the size of the file
-      append_avatar (string):
-        Appends a [v-avatar](/components/avatars/) component after default
-        content in the **append** slot.
-      prepend_avatar (string):
-        Prepends a [v-avatar](/components/avatars/) component in the
-        **prepend** slot before default content.
-      ripple (boolean, { class: string; keys: string[] }):
-        Applies the [v-ripple](/directives/ripple) directive.
       href (string):
         Designates the component as anchor and applies the **href** attribute.
       to (enum):
@@ -9544,6 +9291,21 @@ class VFileUploadItem(HtmlElement):
         Enum values: [
           string, RouteLocationAsRelativeGeneric, RouteLocationAsPathGeneric
         ]
+      ripple (boolean, { class: string; keys: string[] }):
+        Applies the [v-ripple](/directives/ripple) directive.
+      show_size (boolean):
+        Show the size of the file
+      file (File):
+        The file object uploaded
+      file_icon (string):
+        The icon prepending each uploaded file. This will be a preview
+        image if the file is an image.
+      append_avatar (string):
+        Appends a [v-avatar](/components/avatars/) component after default
+        content in the **append** slot.
+      prepend_avatar (string):
+        Prepends a [v-avatar](/components/avatars/) component in the
+        **prepend** slot before default content.
       click_remove (event):
         Emitted when the remove icon is clicked
     """
@@ -9578,20 +9340,19 @@ class VFileUploadItem(HtmlElement):
             ("active_class", "activeClass"),
             "lines",
             "slim",
-            ("prepend_gap", "prependGap"),
             "nav",
             ("append_icon", "appendIcon"),
             ("prepend_icon", "prependIcon"),
             "clearable",
             "active",
-            "file",
-            ("file_icon", "fileIcon"),
-            ("show_size", "showSize"),
-            ("append_avatar", "appendAvatar"),
-            ("prepend_avatar", "prependAvatar"),
-            "ripple",
             "href",
             "to",
+            "ripple",
+            ("show_size", "showSize"),
+            "file",
+            ("file_icon", "fileIcon"),
+            ("append_avatar", "appendAvatar"),
+            ("prepend_avatar", "prependAvatar"),
         ]
         self._event_names += [
             "click",
@@ -9605,19 +9366,13 @@ class VFooter(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-footer>`_.
 
     Args:
-      tag (string, js_fn, FunctionalComponent):
-        Specify a custom tag used on the root element.
-      name (string):
-        Assign a specific name for layout registration.
-      height (string, number):
-        Sets the height for the component.
-      theme (string):
-        Specify a theme for this component and all of its children.
       border (string, number, boolean):
         Applies utility border classes to the component. To use it, you
         need to omit the `border-` prefix, (for example use `border-sm`
         as `border="sm"`).  Find a list of the built-in border classes
         on the [borders page](/styles/borders).
+      height (string, number):
+        Sets the height for the component.
       elevation (string, number):
         Designates an elevation applied to the component between 0 and
         24. You can find more information on the [elevation page](/styles/elevation).
@@ -9630,34 +9385,40 @@ class VFooter(HtmlElement):
         border radius classes on the [Border Radius page](/styles/border-radius).
       tile (boolean):
         Removes any applied **border-radius** from the component.
+      tag (string, js_fn, FunctionalComponent):
+        Specify a custom tag used on the root element.
+      theme (string):
+        Specify a theme for this component and all of its children.
       color (string):
         Applies specified color to the control - supports utility colors
         (for example `success` or `purple`) or css color (`#033` or `rgba(255,
         0, 0, 0.5)`). Find a list of built-in classes on the [colors
         page](/styles/colors#material-colors).
-      order (string, number):
-        Adjust the order of the component in relation to its registration order.
+      name (string):
+        Assign a specific name for layout registration.
       app (boolean):
         Determines the position of the footer. If true, the footer would
         be given a fixed position at the bottom of the viewport. If false,
         the footer is set to the bottom of the page.
+      order (string, number):
+        Adjust the order of the component in relation to its registration order.
     """
 
     def __init__(self, children=None, **kwargs):
         super().__init__("VFooter", children, **kwargs)
         self._attr_names += [
-            "tag",
-            "name",
-            "height",
-            "theme",
             "border",
+            "height",
             "elevation",
             "absolute",
             "rounded",
             "tile",
+            "tag",
+            "theme",
             "color",
-            "order",
+            "name",
             "app",
+            "order",
         ]
         self._event_names += []
 
@@ -9668,15 +9429,15 @@ class VForm(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-form>`_.
 
     Args:
-      disabled (boolean):
-        Puts all children inputs into a disabled state.
-      readonly (boolean):
-        Puts all children inputs into a readonly state.
       model_value (boolean):
         The value representing the validity of the form. If the value
         is `null` then no validation has taken place yet, or the form
         has been reset. Otherwise the value will be a `boolean` that
         indicates if validation has passed or not.
+      disabled (boolean):
+        Puts all children inputs into a disabled state.
+      readonly (boolean):
+        Puts all children inputs into a readonly state.
       validate_on (enum):
         Changes the events in which validation occurs.
 
@@ -9689,24 +9450,24 @@ class VForm(HtmlElement):
         ]
       fast_fail (boolean):
         Stop validation as soon as any rules fail.
-      submit (event):
-        Emitted when form is submitted.
       update_modelValue (event):
         Event emitted when the form's validity changes.
+      submit (event):
+        Emitted when form is submitted.
     """
 
     def __init__(self, children=None, **kwargs):
         super().__init__("VForm", children, **kwargs)
         self._attr_names += [
+            ("model_value", "modelValue"),
             "disabled",
             "readonly",
-            ("model_value", "modelValue"),
             ("validate_on", "validateOn"),
             ("fast_fail", "fastFail"),
         ]
         self._event_names += [
-            "submit",
             ("update_modelValue", "update:modelValue"),
+            "submit",
         ]
 
 
@@ -9848,11 +9609,11 @@ class VHover(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-hover>`_.
 
     Args:
-      disabled (boolean):
-        Removes hover functionality.
       model_value (boolean):
         The v-model value of the component. If component supports the
         **multiple** prop, this defaults to an empty array.
+      disabled (boolean):
+        Removes hover functionality.
       close_delay (string, number):
         Milliseconds to wait before closing component. Only applies to
         hover and focus events.
@@ -9866,8 +9627,8 @@ class VHover(HtmlElement):
     def __init__(self, children=None, **kwargs):
         super().__init__("VHover", children, **kwargs)
         self._attr_names += [
-            "disabled",
             ("model_value", "modelValue"),
+            "disabled",
             ("close_delay", "closeDelay"),
             ("open_delay", "openDelay"),
         ]
@@ -9890,7 +9651,7 @@ class VIcon(HtmlElement):
         Apply a specific icon using the [v-icon](/components/icons/) component.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       tag (string, js_fn, FunctionalComponent):
         Specify a custom tag used on the root element.
@@ -9945,6 +9706,26 @@ class VIconBtn(HtmlElement):
         Sets the width for the component.
       theme (string):
         Specify a theme for this component and all of its children.
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
+      border (string, number, boolean):
+        Applies utility border classes to the component. To use it, you
+        need to omit the `border-` prefix, (for example use `border-sm`
+        as `border="sm"`).  Find a list of the built-in border classes
+        on the [borders page](/styles/borders).
+      elevation (string, number):
+        Designates an elevation applied to the component between 0 and
+        24. You can find more information on the [elevation page](/styles/elevation).
+      rounded (string, number, boolean):
+        Designates the **border-radius** applied to the component. This
+        can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
+        **circle**, and **shaped**. Find more information on available
+        border radius classes on the [Border Radius page](/styles/border-radius).
+      tile (boolean):
+        Removes any applied **border-radius** from the component.
       active (boolean):
         When undefined (default), the component utilizes its default
         variant, otherwise it will use the activeVariant if active is
@@ -9956,35 +9737,15 @@ class VIconBtn(HtmlElement):
         to by keyboard.
       text (string, number, boolean):
         Specify content text for the component.
-      border (string, number, boolean):
-        Applies utility border classes to the component. To use it, you
-        need to omit the `border-` prefix, (for example use `border-sm`
-        as `border="sm"`).  Find a list of the built-in border classes
-        on the [borders page](/styles/borders).
-      elevation (string, number):
-        Designates an elevation applied to the component between 0 and
-        24. You can find more information on the [elevation page](/styles/elevation).
       loading (boolean):
         Displays circular progress bar in place of the icon.
-      rounded (string, number, boolean):
-        Designates the **border-radius** applied to the component. This
-        can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
-        **circle**, and **shaped**. Find more information on available
-        border radius classes on the [Border Radius page](/styles/border-radius).
-      tile (boolean):
-        Removes any applied **border-radius** from the component.
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
       variant ('flat', 'text', 'elevated', 'tonal', 'outlined', 'plain'):
         Applies a distinct style to the component.
       icon (enum):
         Apply a specific icon using the [v-icon](/components/icons/) component.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       opacity (string, number):
         Sets the component's opacity value
@@ -9992,7 +9753,7 @@ class VIconBtn(HtmlElement):
         An array of tuples that define the button sizes for each named size.
 
         Enum values: [
-          ['small', 'default', 'x-small', 'large', 'x-large', number][]
+          ['small' , 'default' , 'x-small' , 'large' , 'x-large', number][]
         ]
       icon_color (string):
         Explicit color applied to the icon.
@@ -10006,7 +9767,7 @@ class VIconBtn(HtmlElement):
         An array of tuples that define the icon sizes for each named size.
 
         Enum values: [
-          ['small', 'default', 'x-small', 'large', 'x-large', number][]
+          ['small' , 'default' , 'x-small' , 'large' , 'x-large', number][]
         ]
       icon_size (string, number):
         The specific size of the icon, can use named sizes.
@@ -10014,7 +9775,7 @@ class VIconBtn(HtmlElement):
         When active is a boolean, this icon is used when active is true.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       active_variant ('flat', 'text', 'elevated', 'tonal', 'outlined', 'plain'):
         When active is a boolean, this variant is used when active is true.
@@ -10031,16 +9792,16 @@ class VIconBtn(HtmlElement):
             "size",
             "width",
             "theme",
+            "color",
+            "border",
+            "elevation",
+            "rounded",
+            "tile",
             "active",
             ("active_color", "activeColor"),
             "readonly",
             "text",
-            "border",
-            "elevation",
             "loading",
-            "rounded",
-            "tile",
-            "color",
             "variant",
             "icon",
             "opacity",
@@ -10212,6 +9973,11 @@ class VInfiniteScroll(HtmlElement):
         Sets the height for the component.
       width (string, number):
         Sets the width for the component.
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
       max_height (string, number):
         Sets the maximum height for the component.
       max_width (string, number):
@@ -10220,11 +9986,6 @@ class VInfiniteScroll(HtmlElement):
         Sets the minimum height for the component.
       min_width (string, number):
         Sets the minimum width for the component.
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
       direction ('horizontal', 'vertical'):
         Specifies if scroller is **vertical** or **horizontal**.
       side ('start', 'end', 'both'):
@@ -10249,11 +10010,11 @@ class VInfiniteScroll(HtmlElement):
             "mode",
             "height",
             "width",
+            "color",
             ("max_height", "maxHeight"),
             ("max_width", "maxWidth"),
             ("min_height", "minHeight"),
             ("min_width", "minWidth"),
-            "color",
             "direction",
             "side",
             "margin",
@@ -10307,7 +10068,7 @@ class VInput(HtmlElement):
         in the **append** slot.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       center_affix (boolean):
         Vertically align **appendInner**, **prependInner**, **clearIcon**
@@ -10321,7 +10082,7 @@ class VInput(HtmlElement):
         Prepends an icon to the component, uses the same syntax as `v-icon`.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       hide_spin_buttons (boolean):
         Hides spin buttons on the input when type is set to `number`.
@@ -10342,17 +10103,12 @@ class VInput(HtmlElement):
         Control the maximum number of shown errors from validation.
       readonly (boolean):
         Puts input in readonly state.
-      rules (enum):
+      rules (js_fn):
         Accepts a mixed array of types `function`, `boolean` and `string`.
         Functions pass an input value as an argument and must return
         either `true` / `false` or a `string` containing an error message.
         The input field will enter an error state if a function returns
         (or any value in the array contains) `false` or is a `string`.
-
-        Enum values: [
-          (, string, boolean, PromiseLike<ValidationResult>, js_fn, false,
-          true), js_fn, [string, any, string])[]
-        ]
       validate_on (enum):
         Change what type of event triggers validation to run.
 
@@ -10459,24 +10215,24 @@ class VItemGroup(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-item-group>`_.
 
     Args:
-      model_value (unknown):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
       tag (string, js_fn, FunctionalComponent):
         Specify a custom tag used on the root element.
-      theme (string):
-        Specify a theme for this component and all of its children.
       disabled (boolean):
         Puts all children components into a disabled state.
       max (number):
         Sets a maximum number of selections that can be made.
       multiple (boolean):
         Allows one to select multiple items.
-      mandatory (boolean, 'force'):
-        Forces at least one item to always be selected (if available).
+      theme (string):
+        Specify a theme for this component and all of its children.
+      model_value (unknown):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
       selected_class (string):
         Configure the selected CSS class. This class will be available
         in `v-item` default scoped slot.
+      mandatory (boolean, 'force'):
+        Forces at least one item to always be selected (if available).
       update_modelValue (event):
         Event that is emitted when the component's model changes.
     """
@@ -10484,14 +10240,14 @@ class VItemGroup(HtmlElement):
     def __init__(self, children=None, **kwargs):
         super().__init__("VItemGroup", children, **kwargs)
         self._attr_names += [
-            ("model_value", "modelValue"),
             "tag",
-            "theme",
             "disabled",
             "max",
             "multiple",
-            "mandatory",
+            "theme",
+            ("model_value", "modelValue"),
             ("selected_class", "selectedClass"),
+            "mandatory",
         ]
         self._event_names += [
             ("update_modelValue", "update:modelValue"),
@@ -10508,6 +10264,11 @@ class VKbd(HtmlElement):
         Specify a custom tag used on the root element.
       theme (string):
         Specify a theme for this component and all of its children.
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
       border (string, number, boolean):
         Applies utility border classes to the component. To use it, you
         need to omit the `border-` prefix, (for example use `border-sm`
@@ -10523,11 +10284,6 @@ class VKbd(HtmlElement):
         border radius classes on the [Border Radius page](/styles/border-radius).
       tile (boolean):
         Removes any applied **border-radius** from the component.
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
     """
 
     def __init__(self, children=None, **kwargs):
@@ -10535,11 +10291,11 @@ class VKbd(HtmlElement):
         self._attr_names += [
             "tag",
             "theme",
+            "color",
             "border",
             "elevation",
             "rounded",
             "tile",
-            "color",
         ]
         self._event_names += []
 
@@ -10550,17 +10306,17 @@ class VLabel(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-label>`_.
 
     Args:
-      text (string):
-        Specify content text for the component.
       theme (string):
         Specify a theme for this component and all of its children.
+      text (string):
+        Specify content text for the component.
     """
 
     def __init__(self, children=None, **kwargs):
         super().__init__("VLabel", children, **kwargs)
         self._attr_names += [
-            "text",
             "theme",
+            "text",
         ]
         self._event_names += [
             "click",
@@ -10575,12 +10331,6 @@ class VLayout(HtmlElement):
     Args:
       height (string, number):
         Sets the height for the component.
-      width (string, number):
-        Sets the width for the component.
-      full_height (boolean):
-        Sets the component height to 100%.
-      overlaps (string[]):
-        **FOR INTERNAL USE ONLY**
       max_height (string, number):
         Sets the maximum height for the component.
       max_width (string, number):
@@ -10589,19 +10339,25 @@ class VLayout(HtmlElement):
         Sets the minimum height for the component.
       min_width (string, number):
         Sets the minimum width for the component.
+      width (string, number):
+        Sets the width for the component.
+      full_height (boolean):
+        Sets the component height to 100%.
+      overlaps (string[]):
+        **FOR INTERNAL USE ONLY**
     """
 
     def __init__(self, children=None, **kwargs):
         super().__init__("VLayout", children, **kwargs)
         self._attr_names += [
             "height",
-            "width",
-            ("full_height", "fullHeight"),
-            "overlaps",
             ("max_height", "maxHeight"),
             ("max_width", "maxWidth"),
             ("min_height", "minHeight"),
             ("min_width", "minWidth"),
+            "width",
+            ("full_height", "fullHeight"),
+            "overlaps",
         ]
         self._event_names += []
 
@@ -10612,30 +10368,30 @@ class VLayoutItem(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-layout-item>`_.
 
     Args:
-      model_value (boolean):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
-      position ('top', 'bottom', 'left', 'right'):
-        The position of the item.
-      absolute (boolean):
-        Applies **position: absolute** to the component.
       name (string):
         Assign a specific name for layout registration.
       size (string, number):
         Sets the height and width of the component.
+      model_value (boolean):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
+      absolute (boolean):
+        Applies **position: absolute** to the component.
       order (string, number):
         Adjust the order of the component in relation to its registration order.
+      position ('top', 'left', 'right', 'bottom'):
+        The position of the item.
     """
 
     def __init__(self, children=None, **kwargs):
         super().__init__("VLayoutItem", children, **kwargs)
         self._attr_names += [
-            ("model_value", "modelValue"),
-            "position",
-            "absolute",
             "name",
             "size",
+            ("model_value", "modelValue"),
+            "absolute",
             "order",
+            "position",
         ]
         self._event_names += []
 
@@ -10652,6 +10408,9 @@ class VLazy(HtmlElement):
         Sets the height for the component.
       width (string, number):
         Sets the width for the component.
+      model_value (boolean):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
       max_height (string, number):
         Sets the maximum height for the component.
       max_width (string, number):
@@ -10660,9 +10419,6 @@ class VLazy(HtmlElement):
         Sets the minimum height for the component.
       min_width (string, number):
         Sets the minimum width for the component.
-      model_value (boolean):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
       transition (enum):
         Sets the component transition. Can be one of the [built in](/styles/transitions/)
         or custom transition.
@@ -10683,11 +10439,11 @@ class VLazy(HtmlElement):
             "tag",
             "height",
             "width",
+            ("model_value", "modelValue"),
             ("max_height", "maxHeight"),
             ("max_width", "maxWidth"),
             ("min_height", "minHeight"),
             ("min_width", "minWidth"),
-            ("model_value", "modelValue"),
             "transition",
             "options",
         ]
@@ -10706,7 +10462,7 @@ class VLigatureIcon(HtmlElement):
         Apply a specific icon using the [v-icon](/components/icons/) component.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       tag (string, js_fn, FunctionalComponent):
         Specify a custom tag used on the root element.
@@ -10750,28 +10506,18 @@ class VList(HtmlElement):
         containing more item objects. Keys to use for these can be changed
         with the **item-title**, **item-value**, **item-props**, and
         **item-children** props.
-      active_color (string):
-        Deprecated, use `color` instead.
-      base_color (string):
-        Sets the color of component when not focused.
-      slim (boolean):
-        Reduces horizontal spacing for badges, icons, tooltips, and avatars
-        within slim list items to create a more compact visual representation.
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
+      density ('default', 'comfortable', 'compact'):
+        Adjusts the vertical height used by the component.
       border (string, number, boolean):
         Applies utility border classes to the component. To use it, you
         need to omit the `border-` prefix, (for example use `border-sm`
         as `border="sm"`).  Find a list of the built-in border classes
         on the [borders page](/styles/borders).
-      density ('default', 'comfortable', 'compact'):
-        Adjusts the vertical height used by the component.
-      max_height (string, number):
-        Sets the maximum height for the component.
-      max_width (string, number):
-        Sets the maximum width for the component.
-      min_height (string, number):
-        Sets the minimum height for the component.
-      min_width (string, number):
-        Sets the minimum width for the component.
       elevation (string, number):
         Designates an elevation applied to the component between 0 and
         24. You can find more information on the [elevation page](/styles/elevation).
@@ -10782,11 +10528,21 @@ class VList(HtmlElement):
         border radius classes on the [Border Radius page](/styles/border-radius).
       tile (boolean):
         Removes any applied **border-radius** from the component.
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
+      active_color (string):
+        Deprecated, use `color` instead.
+      base_color (string):
+        Sets the color of component when not focused.
+      slim (boolean):
+        Reduces horizontal spacing for badges, icons, tooltips, and avatars
+        within slim list items to create a more compact visual representation.
+      max_height (string, number):
+        Sets the maximum height for the component.
+      max_width (string, number):
+        Sets the maximum width for the component.
+      min_height (string, number):
+        Sets the minimum height for the component.
+      min_width (string, number):
+        Sets the minimum width for the component.
       variant ('flat', 'text', 'elevated', 'tonal', 'outlined', 'plain'):
         Applies a distinct style to the component.
       bg_color (string):
@@ -10803,59 +10559,17 @@ class VList(HtmlElement):
         Forces at least one item to always be selected (if available).
       active_class (string):
         The class applied to the component when it is in an active state.
-      item_props (SelectItemKey):
-        Props object that will be applied to each item component. `true`
-        will treat the original object as raw props and pass it directly
-        to the component.
       selected (unknown):
         An array containing the values of currently selected items. Can
         be two-way bound with `v-model:selected`.
-      value_comparator (((a: any, b: any, recursionCache: { delete: (key: WeakKey) => boolean; get: (key: WeakKey) => any; has: (key: WeakKey) => boolean; set: (key: WeakKey, value: any) => WeakMap<WeakKey, any>; __@toStringTag@3729: string }) => boolean)):
+      value_comparator ((a: any, b: any) => boolean):
         Apply a custom comparison algorithm to compare **model-value**
         and values contains in the **items** prop.
-      filterable (boolean):
-        **FOR INTERNAL USE ONLY** Prevents list item selection using
-        [space] key and pass it back to the text input. Used internally
-        for VAutocomplete and VCombobox.
-      expand_icon (enum):
-        Icon to display when the list item is collapsed.
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
-      collapse_icon (enum):
-        Icon to display when the list item is expanded.
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
-      prepend_gap (string, number):
-        Sets the horizontal spacing between prepend slot and the main
-        content within list item. Also affects indent to ensure expected
-        alignment of group children.
-      indent (string, number):
-        Overrides the indent size for nested groups.
-      activatable (boolean):
-        Designates whether the list items are activatable. Additionally,
-        sets necessary accessibility attributes internally.
-      selectable (boolean):
-        Designates whether the list items are selectable. Additionally,
-        sets necessary accessibility attributes internally.
-      opened (unknown):
-        An array containing the values of currently opened groups. Can
-        be two-way bound with `v-model:opened`.
-      items_registration ('props', 'render'):
-        When set to 'props', skips rendering collapsed items/nodes (for
-        significant performance gains).
-      active_strategy (ActiveStrategy):
-        Affects how items with children behave when activated. If not
-        specified, the **single-independent** strategy will be used.
-        - **leaf:** Only leaf nodes (items without children) can be activated.
-        - **single-leaf:** Similar as **leaf**, but only a single item
-        can be activated at a time. - **independent:** All nodes can
-        be activated whether they have children or not. - **single-independent:**
-        Similar as **independent**, but only a single item can be activated
-        at a time.
+      item_value (SelectItemKey<any>):
+        Property on supplied `items` that contains its value.
+      return_object (boolean):
+        Changes the selection behavior to return the object directly
+        rather than the value specified with **item-value**.
       select_strategy (SelectStrategy):
         Affects how items with children behave when selected. - **leaf:**
         Only leaf nodes (items without children) can be selected. - **independent:**
@@ -10866,24 +10580,57 @@ class VList(HtmlElement):
         to the model. - **trunk**: Same as classic but if all of a node's
         children are selected then only that node will be added to the
         model.
+      collapse_icon (enum):
+        Icon to display when the list item is expanded.
+
+        Enum values: [
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
+        ]
+      expand_icon (enum):
+        Icon to display when the list item is collapsed.
+
+        Enum values: [
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
+        ]
+      opened (unknown):
+        An array containing the values of currently opened groups. Can
+        be two-way bound with `v-model:opened`.
+      filterable (boolean):
+        **FOR INTERNAL USE ONLY** Prevents list item selection using
+        [space] key and pass it back to the text input. Used internally
+        for VAutocomplete and VCombobox.
+      activatable (boolean):
+        Designates whether the list items are activatable. Additionally,
+        sets necessary accessibility attributes internally.
+      selectable (boolean):
+        Designates whether the list items are selectable. Additionally,
+        sets necessary accessibility attributes internally.
+      active_strategy (ActiveStrategy):
+        Affects how items with children behave when activated. If not
+        specified, the **single-independent** strategy will be used.
+        - **leaf:** Only leaf nodes (items without children) can be activated.
+        - **single-leaf:** Similar as **leaf**, but only a single item
+        can be activated at a time. - **independent:** All nodes can
+        be activated whether they have children or not. - **single-independent:**
+        Similar as **independent**, but only a single item can be activated
+        at a time.
       open_strategy (OpenStrategy):
         Affects how items with children behave when expanded. - **multiple:**
         Any number of groups can be open at once. - **single:** Only
         one group at each level can be open, opening a group will cause
         others to close. - **list:** Multiple, but all other groups will
         close when an item is selected.
-      item_title (SelectItemKey):
+      item_title (SelectItemKey<any>):
         Property on supplied `items` that contains its title.
-      item_value (SelectItemKey):
-        Property on supplied `items` that contains its value.
-      item_children (SelectItemKey):
+      item_children (SelectItemKey<any>):
         Property on supplied `items` that contains its children.
+      item_props (SelectItemKey<any>):
+        Props object that will be applied to each item component. `true`
+        will treat the original object as raw props and pass it directly
+        to the component.
       item_type (SelectItemKey):
         Designates the key on the supplied items that is used for determining
         the nodes type.
-      return_object (boolean):
-        Changes the selection behavior to return the object directly
-        rather than the value specified with **item-value**.
       click_open (event):
         Emitted when the list item is opened.
       click_select (event):
@@ -10909,44 +10656,41 @@ class VList(HtmlElement):
             "width",
             "theme",
             "items",
+            "color",
+            "density",
+            "border",
+            "elevation",
+            "rounded",
+            "tile",
             ("active_color", "activeColor"),
             ("base_color", "baseColor"),
             "slim",
-            "border",
-            "density",
             ("max_height", "maxHeight"),
             ("max_width", "maxWidth"),
             ("min_height", "minHeight"),
             ("min_width", "minWidth"),
-            "elevation",
-            "rounded",
-            "tile",
-            "color",
             "variant",
             ("bg_color", "bgColor"),
             "lines",
             "mandatory",
             ("active_class", "activeClass"),
-            ("item_props", "itemProps"),
             "selected",
             ("value_comparator", "valueComparator"),
-            "filterable",
-            ("expand_icon", "expandIcon"),
+            ("item_value", "itemValue"),
+            ("return_object", "returnObject"),
+            ("select_strategy", "selectStrategy"),
             ("collapse_icon", "collapseIcon"),
-            ("prepend_gap", "prependGap"),
-            "indent",
+            ("expand_icon", "expandIcon"),
+            "opened",
+            "filterable",
             "activatable",
             "selectable",
-            "opened",
-            ("items_registration", "itemsRegistration"),
             ("active_strategy", "activeStrategy"),
-            ("select_strategy", "selectStrategy"),
             ("open_strategy", "openStrategy"),
             ("item_title", "itemTitle"),
-            ("item_value", "itemValue"),
             ("item_children", "itemChildren"),
+            ("item_props", "itemProps"),
             ("item_type", "itemType"),
-            ("return_object", "returnObject"),
         ]
         self._event_names += [
             ("click_open", "click:open"),
@@ -10985,33 +10729,33 @@ class VListGroup(HtmlElement):
         Icon to display when the list item is collapsed.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       collapse_icon (enum):
         Icon to display when the list item is expanded.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       append_icon (enum):
         Creates a [v-icon](/api/v-icon/) component after default content
         in the **append** slot.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       prepend_icon (enum):
         Prepends an icon to the component, uses the same syntax as `v-icon`.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
-      fluid (boolean):
-        Removes the left padding assigned for action icons from group items.
       raw_id (string, number):
         Defines the root element's id attribute in the component. If
         it is provided, the id attribute will be dynamically generated
         in the format: "v-list-group--id-[rawId]".
+      fluid (boolean):
+        Removes the left padding assigned for action icons from group items.
       subgroup (boolean):
         Designate the component as nested list group.
     """
@@ -11030,8 +10774,8 @@ class VListGroup(HtmlElement):
             ("collapse_icon", "collapseIcon"),
             ("append_icon", "appendIcon"),
             ("prepend_icon", "prependIcon"),
-            "fluid",
             ("raw_id", "rawId"),
+            "fluid",
             "subgroup",
         ]
         self._event_names += []
@@ -11088,6 +10832,29 @@ class VListItem(HtmlElement):
         Sets the width for the component.
       theme (string):
         Specify a theme for this component and all of its children.
+      color (string):
+        Applies specified color to the control when in an **active**
+        state or **input-value** is **true** - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors),
+      density ('default', 'comfortable', 'compact'):
+        Adjusts the vertical height used by the component.
+      border (string, number, boolean):
+        Applies utility border classes to the component. To use it, you
+        need to omit the `border-` prefix, (for example use `border-sm`
+        as `border="sm"`).  Find a list of the built-in border classes
+        on the [borders page](/styles/borders).
+      elevation (string, number):
+        Designates an elevation applied to the component between 0 and
+        24. You can find more information on the [elevation page](/styles/elevation).
+      rounded (string, number, boolean):
+        Designates the **border-radius** applied to the component. This
+        can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
+        **circle**, and **shaped**. Find more information on available
+        border radius classes on the [Border Radius page](/styles/border-radius).
+      tile (boolean):
+        Removes any applied **border-radius** from the component.
       active (boolean):
         Controls the **active** state of the item. This is typically
         used to highlight the component.
@@ -11100,27 +10867,20 @@ class VListItem(HtmlElement):
         slot before default content.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       append_icon (enum):
         Creates a [v-icon](/api/v-icon/) component after default content
         in the **append** slot.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       slim (boolean):
         Reduces horizontal spacing for badges, icons, tooltips, and avatars
         to create a more compact visual representation.
       ripple (boolean, { class: string; keys: string[] }):
         Applies the [v-ripple](/directives/ripple) directive.
-      border (string, number, boolean):
-        Applies utility border classes to the component. To use it, you
-        need to omit the `border-` prefix, (for example use `border-sm`
-        as `border="sm"`).  Find a list of the built-in border classes
-        on the [borders page](/styles/borders).
-      density ('default', 'comfortable', 'compact'):
-        Adjusts the vertical height used by the component.
       max_height (string, number):
         Sets the maximum height for the component.
       max_width (string, number):
@@ -11129,16 +10889,6 @@ class VListItem(HtmlElement):
         Sets the minimum height for the component.
       min_width (string, number):
         Sets the minimum width for the component.
-      elevation (string, number):
-        Designates an elevation applied to the component between 0 and
-        24. You can find more information on the [elevation page](/styles/elevation).
-      rounded (string, number, boolean):
-        Designates the **border-radius** applied to the component. This
-        can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
-        **circle**, and **shaped**. Find more information on available
-        border radius classes on the [Border Radius page](/styles/border-radius).
-      tile (boolean):
-        Removes any applied **border-radius** from the component.
       href (string):
         Designates the component as anchor and applies the **href** attribute.
       exact (boolean):
@@ -11153,12 +10903,6 @@ class VListItem(HtmlElement):
         Enum values: [
           string, RouteLocationAsRelativeGeneric, RouteLocationAsPathGeneric
         ]
-      color (string):
-        Applies specified color to the control when in an **active**
-        state or **input-value** is **true** - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors),
       variant ('flat', 'text', 'elevated', 'tonal', 'outlined', 'plain'):
         Applies a distinct style to the component.
       lines (false, 'one', 'two', 'three'):
@@ -11176,8 +10920,6 @@ class VListItem(HtmlElement):
       prepend_avatar (string):
         Prepends a [v-avatar](/components/avatars/) component in the
         **prepend** slot before default content.
-      prepend_gap (string, number):
-        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VListItem.json))
     """
 
     def __init__(self, children=None, **kwargs):
@@ -11193,6 +10935,12 @@ class VListItem(HtmlElement):
             "value",
             "width",
             "theme",
+            "color",
+            "density",
+            "border",
+            "elevation",
+            "rounded",
+            "tile",
             "active",
             ("active_color", "activeColor"),
             ("base_color", "baseColor"),
@@ -11200,26 +10948,19 @@ class VListItem(HtmlElement):
             ("append_icon", "appendIcon"),
             "slim",
             "ripple",
-            "border",
-            "density",
             ("max_height", "maxHeight"),
             ("max_width", "maxWidth"),
             ("min_height", "minHeight"),
             ("min_width", "minWidth"),
-            "elevation",
-            "rounded",
-            "tile",
             "href",
             "exact",
             "to",
-            "color",
             "variant",
             "lines",
             ("active_class", "activeClass"),
             "subtitle",
             ("append_avatar", "appendAvatar"),
             ("prepend_avatar", "prependAvatar"),
-            ("prepend_gap", "prependGap"),
         ]
         self._event_names += [
             "click",
@@ -11319,12 +11060,12 @@ class VListSubheader(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-list-subheader>`_.
 
     Args:
-      tag (string, js_fn, FunctionalComponent):
-        Specify a custom tag used on the root element.
       title (string):
         Specify a title text for the component.
       sticky (boolean):
         Sticks the header to the top of the table.
+      tag (string, js_fn, FunctionalComponent):
+        Specify a custom tag used on the root element.
       color (string):
         Applies specified color to the control - supports utility colors
         (for example `success` or `purple`) or css color (`#033` or `rgba(255,
@@ -11338,9 +11079,9 @@ class VListSubheader(HtmlElement):
     def __init__(self, children=None, **kwargs):
         super().__init__("VListSubheader", children, **kwargs)
         self._attr_names += [
-            "tag",
             "title",
             "sticky",
+            "tag",
             "color",
             "inset",
         ]
@@ -11353,23 +11094,23 @@ class VLocaleProvider(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-locale-provider>`_.
 
     Args:
-      messages (unknown):
-        Displays a list of messages or a single message if using a string.
       locale (string):
         Specify a locale to use.
-      fallback_locale (string):
-        Specify a fallback locale to use when a locale is not found.
       rtl (boolean):
         Specify a RTL mode.
+      messages (unknown):
+        Displays a list of messages or a single message if using a string.
+      fallback_locale (string):
+        Specify a fallback locale to use when a locale is not found.
     """
 
     def __init__(self, children=None, **kwargs):
         super().__init__("VLocaleProvider", children, **kwargs)
         self._attr_names += [
-            "messages",
             "locale",
-            ("fallback_locale", "fallbackLocale"),
             "rtl",
+            "messages",
+            ("fallback_locale", "fallbackLocale"),
         ]
         self._event_names += []
 
@@ -11380,12 +11121,8 @@ class VMain(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-main>`_.
 
     Args:
-      tag (string, js_fn, FunctionalComponent):
-        Specify a custom tag used on the root element.
       height (string, number):
         Sets the height for the component.
-      width (string, number):
-        Sets the width for the component.
       max_height (string, number):
         Sets the maximum height for the component.
       max_width (string, number):
@@ -11394,6 +11131,10 @@ class VMain(HtmlElement):
         Sets the minimum height for the component.
       min_width (string, number):
         Sets the minimum width for the component.
+      width (string, number):
+        Sets the width for the component.
+      tag (string, js_fn, FunctionalComponent):
+        Specify a custom tag used on the root element.
       scrollable (boolean):
         Specify a custom scrollable function.
     """
@@ -11401,13 +11142,13 @@ class VMain(HtmlElement):
     def __init__(self, children=None, **kwargs):
         super().__init__("VMain", children, **kwargs)
         self._attr_names += [
-            "tag",
             "height",
-            "width",
             ("max_height", "maxHeight"),
             ("max_width", "maxWidth"),
             ("min_height", "minHeight"),
             ("min_width", "minWidth"),
+            "width",
+            "tag",
             "scrollable",
         ]
         self._event_names += []
@@ -11423,41 +11164,17 @@ class VMaskInput(HtmlElement):
         Removes box shadow when using a variant with elevation.
       type (string):
         Sets input type.
-      model_value (any):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
-      error (boolean):
-        Puts the input in a manual error state.
       reverse (boolean):
         Reverses the orientation.
-      density ('default', 'comfortable', 'compact'):
-        Adjusts the vertical height used by the component.
-      max_width (string, number):
-        Sets the maximum width for the component.
-      min_width (string, number):
-        Sets the minimum width for the component.
-      width (string, number):
-        Sets the width for the component.
-      rounded (string, number, boolean):
-        Adds a border radius to the input.
-      tile (boolean):
-        Removes any applied **border-radius** from the component.
-      theme (string):
-        Specify a theme for this component and all of its children.
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
-      variant (enum):
-        Applies a distinct style to the component.
-
-        Enum values: [
-          'outlined', 'plain', 'underlined', 'filled', 'solo', 'solo-inverted',
-          'solo-filled'
-        ]
       name (string):
         Sets the component's name attribute.
+      error (boolean):
+        Puts the input in a manual error state.
+      details (boolean):
+        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VField.json))
+      label (string):
+        Sets the text of the [v-label](/api/v-label/) or [v-field-label](/api/v-field-label/)
+        component.
       autocomplete (string):
         Helps influence browser's suggestions. Special value **suppress**
         manipulates fields `name` attribute while **off** relies on browser's
@@ -11467,6 +11184,8 @@ class VMaskInput(HtmlElement):
         Removes the ability to click or target the input.
       placeholder (string):
         Sets the input’s placeholder text.
+      width (string, number):
+        Sets the width for the component.
       id (string):
         Sets the DOM id on the component.
       prefix (string):
@@ -11475,33 +11194,71 @@ class VMaskInput(HtmlElement):
         The role attribute applied to the input.
       autofocus (boolean):
         Enables autofocus.
-      label (string):
-        Sets the text of the [v-label](/api/v-label/) or [v-field-label](/api/v-field-label/)
-        component.
+      theme (string):
+        Specify a theme for this component and all of its children.
+      model_value (any):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
+      density ('default', 'comfortable', 'compact'):
+        Adjusts the vertical height used by the component.
+      rounded (string, number, boolean):
+        Adds a border radius to the input.
+      tile (boolean):
+        Removes any applied **border-radius** from the component.
+      active (boolean):
+        Controls the **active** state of the item. This is typically
+        used to highlight the component.
       base_color (string):
         Sets the color of the input when it is not focused.
+      prepend_icon (enum):
+        Prepends an icon to the outside the component's input, uses the
+        same syntax as `v-icon`.
+
+        Enum values: [
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
+        ]
+      append_icon (enum):
+        Creates a [v-icon](/api/v-icon/) component after default content
+        in the **append** slot.
+
+        Enum values: [
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
+        ]
+      readonly (boolean):
+        Puts input in readonly state.
+      max_width (string, number):
+        Sets the maximum width for the component.
+      min_width (string, number):
+        Sets the minimum width for the component.
+      loading (string, boolean):
+        Displays linear progress bar. Can either be a String which specifies
+        which color is applied to the progress bar (any material color
+        or theme color - **primary**, **secondary**, **success**, **info**,
+        **warning**, **error**) or a Boolean which uses the component
+        **color** (set by color prop - if it's supported by the component)
+        or the primary color.
+      variant (enum):
+        Applies a distinct style to the component.
+
+        Enum values: [
+          'outlined', 'plain', 'underlined', 'filled', 'solo', 'solo-inverted',
+          'solo-filled'
+        ]
       bg_color (string):
         Applies specified color to the control's background. Used on
         components that also support the **color** prop. - supports utility
         colors (for example `success` or `purple`) or css color (`#033`
         or `rgba(255, 0, 0, 0.5)`). Find a list of built-in classes on
         the [colors page](/styles/colors#material-colors).
-      counter (string, number, boolean):
-        Creates counter for input length; if no number is specified,
-        it defaults to 25. Does not apply any validation.
-      persistent_placeholder (boolean):
-        Forces placeholder to always be visible.
-      persistent_counter (boolean):
-        Forces counter to always be visible.
-      suffix (string):
-        Displays suffix text.
-      append_icon (enum):
-        Creates a [v-icon](/api/v-icon/) component after default content
-        in the **append** slot.
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
+      direction ('horizontal', 'vertical'):
+        Changes the direction of the input.
+      messages (string, string[]):
+        Displays a list of messages or a single message if using a string.
       center_affix (boolean):
         Vertically align **appendInner**, **prependInner**, **clearIcon**
         and **label** in the center.
@@ -11510,13 +11267,6 @@ class VMaskInput(HtmlElement):
         and apply color.
       icon_color (string, boolean):
         Sets the color of the prepend/append icons.
-      prepend_icon (enum):
-        Prepends an icon to the outside the component's input, uses the
-        same syntax as `v-icon`.
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
       hide_spin_buttons (boolean):
         Hides spin buttons on the input when type is set to `number`.
       hint (string):
@@ -11524,29 +11274,18 @@ class VMaskInput(HtmlElement):
         open with the [persistent-hint](#props-persistent-hint) property.
       persistent_hint (boolean):
         Forces [hint](#props-hint) to always be visible.
-      messages (string, string[]):
-        Displays a list of messages or a single message if using a string.
-      direction ('horizontal', 'vertical'):
-        Changes the direction of the input.
       error_messages (string, string[]):
         Puts the input in an error state and passes through custom error
         messages. Will be combined with any validations that occur from
         the **rules** prop. This field will not trigger validation.
       max_errors (string, number):
         Control the maximum number of shown errors from validation.
-      readonly (boolean):
-        Puts input in readonly state.
-      rules (enum):
+      rules (js_fn):
         Accepts a mixed array of types `function`, `boolean` and `string`.
         Functions pass an input value as an argument and must return
         either `true` / `false` or a `string` containing an error message.
         The input field will enter an error state if a function returns
         (or any value in the array contains) `false` or is a `string`.
-
-        Enum values: [
-          (, string, boolean, PromiseLike<ValidationResult>, js_fn, false,
-          true), js_fn, [string, any, string])[]
-        ]
       validate_on (enum):
         Change what type of event triggers validation to run.
 
@@ -11565,11 +11304,20 @@ class VMaskInput(HtmlElement):
         Hides hint and validation errors. When set to `auto` messages
         will be rendered only if there's a message (hint, error message,
         counter value etc) to display.
+      counter (string, number, boolean):
+        Creates counter for input length; if no number is specified,
+        it defaults to 25. Does not apply any validation.
+      persistent_placeholder (boolean):
+        Forces placeholder to always be visible.
+      persistent_counter (boolean):
+        Forces counter to always be visible.
+      suffix (string):
+        Displays suffix text.
       append_inner_icon (enum):
         Creates a [v-icon](/api/v-icon/) component in the **append-inner** slot.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       clearable (boolean):
         Allows for the component to be cleared.
@@ -11577,11 +11325,8 @@ class VMaskInput(HtmlElement):
         The icon used when the **clearable** prop is set to true.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
-      active (boolean):
-        Controls the **active** state of the item. This is typically
-        used to highlight the component.
       dirty (boolean):
         Manually apply the dirty state styling.
       persistent_clear (boolean):
@@ -11591,17 +11336,10 @@ class VMaskInput(HtmlElement):
         Creates a [v-icon](/api/v-icon/) component in the **prepend-inner** slot.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       single_line (boolean):
         Label does not move on focus/dirty.
-      loading (string, boolean):
-        Displays linear progress bar. Can either be a String which specifies
-        which color is applied to the progress bar (any material color
-        or theme color - **primary**, **secondary**, **success**, **info**,
-        **warning**, **error**) or a Boolean which uses the component
-        **color** (set by color prop - if it's supported by the component)
-        or the primary color.
       counter_value (number, js_fn):
         Function returns the counter display text.
       model_modifiers (unknown):
@@ -11638,60 +11376,61 @@ class VMaskInput(HtmlElement):
         self._attr_names += [
             "flat",
             "type",
-            ("model_value", "modelValue"),
-            "error",
             "reverse",
-            "density",
-            ("max_width", "maxWidth"),
-            ("min_width", "minWidth"),
-            "width",
-            "rounded",
-            "tile",
-            "theme",
-            "color",
-            "variant",
             "name",
+            "error",
+            "details",
+            "label",
             "autocomplete",
             "disabled",
             "placeholder",
+            "width",
             "id",
             "prefix",
             "role",
             "autofocus",
-            "label",
+            "theme",
+            ("model_value", "modelValue"),
+            "color",
+            "density",
+            "rounded",
+            "tile",
+            "active",
             ("base_color", "baseColor"),
-            ("bg_color", "bgColor"),
-            "counter",
-            ("persistent_placeholder", "persistentPlaceholder"),
-            ("persistent_counter", "persistentCounter"),
-            "suffix",
+            ("prepend_icon", "prependIcon"),
             ("append_icon", "appendIcon"),
+            "readonly",
+            ("max_width", "maxWidth"),
+            ("min_width", "minWidth"),
+            "loading",
+            "variant",
+            ("bg_color", "bgColor"),
+            "direction",
+            "messages",
             ("center_affix", "centerAffix"),
             "glow",
             ("icon_color", "iconColor"),
-            ("prepend_icon", "prependIcon"),
             ("hide_spin_buttons", "hideSpinButtons"),
             "hint",
             ("persistent_hint", "persistentHint"),
-            "messages",
-            "direction",
             ("error_messages", "errorMessages"),
             ("max_errors", "maxErrors"),
-            "readonly",
             "rules",
             ("validate_on", "validateOn"),
             ("validation_value", "validationValue"),
             "focused",
             ("hide_details", "hideDetails"),
+            "counter",
+            ("persistent_placeholder", "persistentPlaceholder"),
+            ("persistent_counter", "persistentCounter"),
+            "suffix",
             ("append_inner_icon", "appendInnerIcon"),
             "clearable",
             ("clear_icon", "clearIcon"),
-            "active",
             "dirty",
             ("persistent_clear", "persistentClear"),
             ("prepend_inner_icon", "prependInnerIcon"),
             ("single_line", "singleLine"),
-            "loading",
             ("counter_value", "counterValue"),
             ("model_modifiers", "modelModifiers"),
             "mask",
@@ -11714,16 +11453,11 @@ class VMenu(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-menu>`_.
 
     Args:
-      disabled (boolean):
-        Removes the ability to click or target the component.
+      model_value (boolean):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
       height (string, number):
         Sets the height for the component.
-      width (string, number):
-        Sets the width for the component.
-      id (string):
-        The unique identifier of the component.
-      theme (string):
-        Specify a theme for this component and all of its children.
       max_height (string, number):
         Sets the maximum height for the component.
       max_width (string, number):
@@ -11732,37 +11466,30 @@ class VMenu(HtmlElement):
         Sets the minimum height for the component.
       min_width (string, number):
         Sets the minimum width for the component. Use `auto` to use the activator width.
+      width (string, number):
+        Sets the width for the component.
       location (Anchor):
         Specifies the anchor point for positioning the component, using
         directional cues to align it either horizontally, vertically,
         or both..
-      model_value (boolean):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
-      transition (enum):
-        Sets the component transition. Can be one of the [built in](/styles/transitions/)
-        or custom transition.
-
-        Enum values: [
-          string, boolean, (TransitionProps & { component: Component }),
-          {      component: ComponentPublicInstanceConstructor<
-          CreateComponentPublicInstanceWithMixins<          {} & { target?:
-          HTMLElement, [x: number, y: number], undefined } & {
-             $children?:, VNodeChild, { $stable?: boolean, undefined },
-          js_fn, js_fn, undefined }            'v-slots'?:, { default?:
-          false, js_fn, undefined }, undefined          } & { 'v-slot:default'?:
-          false, js_fn, js_fn, [x: number, y: number], undefined } & {
-                     $children?:, VNodeChild, { $stable?: boolean, undefined
-          }, js_fn, js_fn, undefined }            'v-slots'?:, { default?:
-          false, js_fn, undefined }, undefined          } & { 'v-slot:default'?:
-          false, js_fn, js_fn, [x: number, y: number], undefined } & {
-                     $children?:, VNodeChild, { $stable?: boolean, undefined
-          }, js_fn, js_fn, undefined }            'v-slots'?:, { default?:
-          false, js_fn, undefined }, undefined          } & { 'v-slot:default'?:
-          false, js_fn, js_fn
-        ]
+      theme (string):
+        Specify a theme for this component and all of its children.
+      disabled (boolean):
+        Removes the ability to click or target the component.
+      id (string):
+        The unique identifier of the component.
+      eager (boolean):
+        Forces the component's content to render when it mounts. This
+        is useful if you have content that will not be rendered in the
+        DOM that you want crawled for SEO.
       activator (Element, (string & {}), 'parent', ComponentPublicInstance):
         Explicitly sets the overlay's activator.
+      submenu (boolean):
+        Opens with right arrow and closes on left instead of up/down.
+        Implies `location="end"`. Directions are reversed for RTL.
+      disable_initial_focus (boolean):
+        Prevents automatic redirect of first `focusin` event. Intended
+        to use on permanently open menus or VSpeedDial.
       close_on_back (boolean):
         Closes the overlay content when the browser's back button is
         pressed or `$router.back()` is called, cancelling the original
@@ -11815,10 +11542,6 @@ class VMenu(HtmlElement):
       open_delay (string, number):
         Milliseconds to wait before opening component. Only works with
         the **open-on-hover** prop.
-      eager (boolean):
-        Forces the component's content to render when it mounts. This
-        is useful if you have content that will not be rendered in the
-        DOM that you want crawled for SEO.
       location_strategy (LocationStrategyFunction):
         A function used to specifies how the component should position
         relative to its activator.
@@ -11831,20 +11554,30 @@ class VMenu(HtmlElement):
         from the target.
       stick_to_target (boolean):
         Enables the overlay content to go off-screen when scrolling.
-      viewport_margin (string, number):
-        Sets custom viewport margin for the overlay content
       scroll_strategy (ScrollStrategyFunction):
         Strategy used when the component is activate and user scrolls.
-      retain_focus (boolean):
-        Captures and keeps focus within the content element when using
-        **Tab** and **Shift**+**Tab**. Recommended to be `false` when
-        using external tools that require focus such as TinyMCE or vue-clipboard.
-      capture_focus (boolean):
-        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/focusTrap.json))
-      disable_initial_focus (boolean):
-        Deprecated, use `capture-focus` instead. Prevents automatic redirect
-        of first `focusin` event. Intended to use on permanently open
-        menus or VSpeedDial.
+      transition (enum):
+        Sets the component transition. Can be one of the [built in](/styles/transitions/)
+        or custom transition.
+
+        Enum values: [
+          string, boolean, (TransitionProps & { component: Component }),
+          {      component: ComponentPublicInstanceConstructor<
+          CreateComponentPublicInstanceWithMixins<          {} & { target?:
+          HTMLElement, [x: number, y: number], undefined } & {
+             $children?:, VNodeChild, { $stable?: boolean, undefined },
+          js_fn, js_fn, undefined }            'v-slots'?:, { default?:
+          false, js_fn, undefined }, undefined          } & { 'v-slot:default'?:
+          false, js_fn, js_fn, [x: number, y: number], undefined } & {
+                     $children?:, VNodeChild, { $stable?: boolean, undefined
+          }, js_fn, js_fn, undefined }            'v-slots'?:, { default?:
+          false, js_fn, undefined }, undefined          } & { 'v-slot:default'?:
+          false, js_fn, js_fn, [x: number, y: number], undefined } & {
+                     $children?:, VNodeChild, { $stable?: boolean, undefined
+          }, js_fn, js_fn, undefined }            'v-slots'?:, { default?:
+          false, js_fn, undefined }, undefined          } & { 'v-slot:default'?:
+          false, js_fn, js_fn
+        ]
       attach (string, boolean, Element):
         Specifies which DOM element the overlay content should teleport
         to. Can be a direct element reference, querySelector string,
@@ -11853,9 +11586,6 @@ class VMenu(HtmlElement):
         algorithm should handle most scenarios better than is possible
         without teleporting, and you may have unexpected behavior if
         the menu ends up as child of its activator.
-      submenu (boolean):
-        Opens with right arrow and closes on left instead of up/down.
-        Implies `location="end"`. Directions are reversed for RTL.
       update_modelValue (event):
         Event that is emitted when the component's model changes.
     """
@@ -11863,19 +11593,21 @@ class VMenu(HtmlElement):
     def __init__(self, children=None, **kwargs):
         super().__init__("VMenu", children, **kwargs)
         self._attr_names += [
-            "disabled",
+            ("model_value", "modelValue"),
             "height",
-            "width",
-            "id",
-            "theme",
             ("max_height", "maxHeight"),
             ("max_width", "maxWidth"),
             ("min_height", "minHeight"),
             ("min_width", "minWidth"),
+            "width",
             "location",
-            ("model_value", "modelValue"),
-            "transition",
+            "theme",
+            "disabled",
+            "id",
+            "eager",
             "activator",
+            "submenu",
+            ("disable_initial_focus", "disableInitialFocus"),
             ("close_on_back", "closeOnBack"),
             "contained",
             ("content_class", "contentClass"),
@@ -11893,18 +11625,13 @@ class VMenu(HtmlElement):
             ("close_on_content_click", "closeOnContentClick"),
             ("close_delay", "closeDelay"),
             ("open_delay", "openDelay"),
-            "eager",
             ("location_strategy", "locationStrategy"),
             "origin",
             "offset",
             ("stick_to_target", "stickToTarget"),
-            ("viewport_margin", "viewportMargin"),
             ("scroll_strategy", "scrollStrategy"),
-            ("retain_focus", "retainFocus"),
-            ("capture_focus", "captureFocus"),
-            ("disable_initial_focus", "disableInitialFocus"),
+            "transition",
             "attach",
-            "submenu",
         ]
         self._event_names += [
             ("update_modelValue", "update:modelValue"),
@@ -11917,8 +11644,6 @@ class VMessages(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-messages>`_.
 
     Args:
-      active (boolean):
-        Determines whether the messages are visible or not.
       color (string):
         Applies specified color to the control - supports utility colors
         (for example `success` or `purple`) or css color (`#033` or `rgba(255,
@@ -11935,15 +11660,17 @@ class VMessages(HtmlElement):
         ]
       messages (string, string[]):
         Displays a list of messages or a single message if using a string.
+      active (boolean):
+        Determines whether the messages are visible or not.
     """
 
     def __init__(self, children=None, **kwargs):
         super().__init__("VMessages", children, **kwargs)
         self._attr_names += [
-            "active",
             "color",
             "transition",
             "messages",
+            "active",
         ]
         self._event_names += []
 
@@ -11954,23 +11681,20 @@ class VNavigationDrawer(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-navigation-drawer>`_.
 
     Args:
-      tag (string, js_fn, FunctionalComponent):
-        Specify a custom tag used on the root element.
-      name (string):
-        Assign a specific name for layout registration.
-      width (string, number):
-        Sets the width for the component.
-      theme (string):
-        Specify a theme for this component and all of its children.
       border (string, number, boolean):
         Applies utility border classes to the component. To use it, you
         need to omit the `border-` prefix, (for example use `border-sm`
         as `border="sm"`).  Find a list of the built-in border classes
         on the [borders page](/styles/borders).
+      model_value (boolean):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
+      width (string, number):
+        Sets the width for the component.
       elevation (string, number):
         Designates an elevation applied to the component between 0 and
         24. You can find more information on the [elevation page](/styles/elevation).
-      location ('top', 'left', 'right', 'bottom', 'start', 'end'):
+      location ('top', 'end', 'bottom', 'start', 'left', 'right'):
         Controls the edge of the screen the drawer is attached to.
       absolute (boolean):
         Applies **position: absolute** to the component.
@@ -11984,30 +11708,17 @@ class VNavigationDrawer(HtmlElement):
         border radius classes on the [Border Radius page](/styles/border-radius).
       tile (boolean):
         Removes any applied **border-radius** from the component.
+      tag (string, js_fn, FunctionalComponent):
+        Specify a custom tag used on the root element.
+      theme (string):
+        Specify a theme for this component and all of its children.
       color (string):
         Applies specified color to the control - supports utility colors
         (for example `success` or `purple`) or css color (`#033` or `rgba(255,
         0, 0, 0.5)`). Find a list of built-in classes on the [colors
         page](/styles/colors#material-colors).
-      image (string):
-        Apply a specific background image to the component.
-      floating (boolean):
-        A floating drawer has no visible container (no border-right).
-      model_value (boolean):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
-      mobile (boolean):
-        Determines the display mode of the component. If true, the component
-        will be displayed in mobile mode. If false, the component will
-        be displayed in desktop mode. If null, will be based on the current
-        mobile-breakpoint
-      mobile_breakpoint (number, 'xs', 'sm', 'md', 'lg', 'xl', 'xxl'):
-        Sets the designated mobile breakpoint for the component. This
-        will apply alternate styles for mobile devices such as the `temporary`
-        prop, or activate the `bottom` prop when the breakpoint value
-        is met. Setting the value to `0` will disable this functionality.
-      order (string, number):
-        Adjust the order of the component in relation to its registration order.
+      name (string):
+        Assign a specific name for layout registration.
       persistent (boolean):
         Clicking outside or pressing **esc** key will not dismiss the dialog.
       scrim (string, boolean):
@@ -12020,12 +11731,17 @@ class VNavigationDrawer(HtmlElement):
       open_delay (string, number):
         Milliseconds to wait before opening component. Only applies to
         hover and focus events.
-      retain_focus (boolean):
-        Captures and keeps focus within the content element when using
-        **Tab** and **Shift**+**Tab**. Recommended to be `false` when
-        using external tools that require focus such as TinyMCE or vue-clipboard.
-      capture_focus (boolean):
-        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/focusTrap.json))
+      image (string):
+        Apply a specific background image to the component.
+      mobile (boolean):
+        Determines the display mode of the component. If true, the component
+        will be displayed in mobile mode. If false, the component will
+        be displayed in desktop mode. If null, will be based on the current
+        mobile-breakpoint
+      order (string, number):
+        Adjust the order of the component in relation to its registration order.
+      floating (boolean):
+        A floating drawer has no visible container (no border-right).
       disable_resize_watcher (boolean):
         Prevents the automatic opening or closing of the drawer when
         resized, based on whether the device is mobile or desktop.
@@ -12044,6 +11760,11 @@ class VNavigationDrawer(HtmlElement):
         (overlay) to darken the background.
       touchless (boolean):
         Disable mobile touch functionality.
+      mobile_breakpoint (number, 'xs', 'sm', 'md', 'lg', 'xl', 'xxl'):
+        Sets the designated mobile breakpoint for the component. This
+        will apply alternate styles for mobile devices such as the `temporary`
+        prop, or activate the `bottom` prop when the breakpoint value
+        is met. Setting the value to `0` will disable this functionality.
       update_modelValue (event):
         Event that is emitted when the component's model changes.
       update_rail (event):
@@ -12053,30 +11774,27 @@ class VNavigationDrawer(HtmlElement):
     def __init__(self, children=None, **kwargs):
         super().__init__("VNavigationDrawer", children, **kwargs)
         self._attr_names += [
-            "tag",
-            "name",
-            "width",
-            "theme",
             "border",
+            ("model_value", "modelValue"),
+            "width",
             "elevation",
             "location",
             "absolute",
             "sticky",
             "rounded",
             "tile",
+            "tag",
+            "theme",
             "color",
-            "image",
-            "floating",
-            ("model_value", "modelValue"),
-            "mobile",
-            ("mobile_breakpoint", "mobileBreakpoint"),
-            "order",
+            "name",
             "persistent",
             "scrim",
             ("close_delay", "closeDelay"),
             ("open_delay", "openDelay"),
-            ("retain_focus", "retainFocus"),
-            ("capture_focus", "captureFocus"),
+            "image",
+            "mobile",
+            "order",
+            "floating",
             ("disable_resize_watcher", "disableResizeWatcher"),
             ("disable_route_watcher", "disableRouteWatcher"),
             ("expand_on_hover", "expandOnHover"),
@@ -12085,6 +11803,7 @@ class VNavigationDrawer(HtmlElement):
             ("rail_width", "railWidth"),
             "temporary",
             "touchless",
+            ("mobile_breakpoint", "mobileBreakpoint"),
         ]
         self._event_names += [
             ("update_modelValue", "update:modelValue"),
@@ -12113,16 +11832,42 @@ class VNumberInput(HtmlElement):
       flat (boolean):
         Removes box shadow when using a variant with elevation.
       type (string):
-        **IGNORED** underlying input is always of type 'text'
-      reverse (boolean):
-        Reverses the orientation.
-      name (string):
-        Sets the component's name attribute.
+        Sets input type.
+      model_value (number):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
       error (boolean):
         Puts the input in a manual error state.
-      label (string):
-        Sets the text of the [v-label](/api/v-label/) or [v-field-label](/api/v-field-label/)
-        component.
+      reverse (boolean):
+        Reverses the orientation.
+      density ('default', 'comfortable', 'compact'):
+        Adjusts the vertical height used by the component.
+      max_width (string, number):
+        Sets the maximum width for the component.
+      min_width (string, number):
+        Sets the minimum width for the component.
+      width (string, number):
+        Sets the width for the component.
+      rounded (string, number, boolean):
+        Adds a border radius to the input.
+      tile (boolean):
+        Removes any applied **border-radius** from the component.
+      theme (string):
+        Specify a theme for this component and all of its children.
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
+      variant (enum):
+        Applies a distinct style to the component.
+
+        Enum values: [
+          'outlined', 'plain', 'underlined', 'filled', 'solo', 'solo-inverted',
+          'solo-filled'
+        ]
+      name (string):
+        Sets the component's name attribute.
       autocomplete (string):
         Helps influence browser's suggestions. Special value **suppress**
         manipulates fields `name` attribute while **off** relies on browser's
@@ -12139,8 +11884,6 @@ class VNumberInput(HtmlElement):
       step (number):
         Defines the interval between allowed values when the user increments
         or decrements the input
-      width (string, number):
-        Sets the width for the component.
       id (string):
         Sets the DOM id on the component.
       prefix (string):
@@ -12149,75 +11892,35 @@ class VNumberInput(HtmlElement):
         The role attribute applied to the input.
       autofocus (boolean):
         Enables autofocus.
-      theme (string):
-        Specify a theme for this component and all of its children.
-      active (boolean):
-        Controls the **active** state of the item. This is typically
-        used to highlight the component.
+      details (boolean):
+        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VField.json))
+      label (string):
+        Sets the text of the [v-label](/api/v-label/) or [v-field-label](/api/v-field-label/)
+        component.
       base_color (string):
         Sets the color of the input when it is not focused.
-      prepend_icon (enum):
-        Prepends an icon to the outside the component's input, uses the
-        same syntax as `v-icon`.
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
-      append_icon (enum):
-        Creates a [v-icon](/api/v-icon/) component after default content
-        in the **append** slot.
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
-      readonly (boolean):
-        Puts input in readonly state.
-      density ('default', 'comfortable', 'compact'):
-        Adjusts the vertical height used by the component.
-      max_width (string, number):
-        Sets the maximum width for the component.
-      min_width (string, number):
-        Sets the minimum width for the component.
-      loading (string, boolean):
-        Displays linear progress bar. Can either be a String which specifies
-        which color is applied to the progress bar (any material color
-        or theme color - **primary**, **secondary**, **success**, **info**,
-        **warning**, **error**) or a Boolean which uses the component
-        **color** (set by color prop - if it's supported by the component)
-        or the primary color.
-      rounded (string, number, boolean):
-        Adds a border radius to the input.
-      tile (boolean):
-        Removes any applied **border-radius** from the component.
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
-      variant (enum):
-        Applies a distinct style to the component.
-
-        Enum values: [
-          'outlined', 'plain', 'underlined', 'filled', 'solo', 'solo-inverted',
-          'solo-filled'
-        ]
-      model_value (number):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
       bg_color (string):
         Applies specified color to the control's background. Used on
         components that also support the **color** prop. - supports utility
         colors (for example `success` or `purple`) or css color (`#033`
         or `rgba(255, 0, 0, 0.5)`). Find a list of built-in classes on
         the [colors page](/styles/colors#material-colors).
-      inset (boolean):
-        Applies an indentation to the dividers used in the stepper buttons.
-      direction ('horizontal', 'vertical'):
-        Changes the direction of the input.
-      decimal_separator (string):
-        Expects single character to be used as decimal separator.
-      messages (string, string[]):
-        Displays a list of messages or a single message if using a string.
+      counter (string, number, boolean):
+        Creates counter for input length; if no number is specified,
+        it defaults to 25. Does not apply any validation.
+      persistent_placeholder (boolean):
+        Forces placeholder to always be visible.
+      persistent_counter (boolean):
+        Forces counter to always be visible.
+      suffix (string):
+        Displays suffix text.
+      append_icon (enum):
+        Creates a [v-icon](/api/v-icon/) component after default content
+        in the **append** slot.
+
+        Enum values: [
+          string, (string , [string, number])[], js_fn, FunctionalComponent
+        ]
       center_affix (boolean):
         Vertically align **appendInner**, **prependInner**, **clearIcon**
         and **label** in the center.
@@ -12226,6 +11929,13 @@ class VNumberInput(HtmlElement):
         and apply color.
       icon_color (string, boolean):
         Sets the color of the prepend/append icons.
+      prepend_icon (enum):
+        Prepends an icon to the outside the component's input, uses the
+        same syntax as `v-icon`.
+
+        Enum values: [
+          string, (string , [string, number])[], js_fn, FunctionalComponent
+        ]
       hide_spin_buttons (boolean):
         Hides spin buttons on the input when type is set to `number`.
       hint (string):
@@ -12233,23 +11943,24 @@ class VNumberInput(HtmlElement):
         open with the [persistent-hint](#props-persistent-hint) property.
       persistent_hint (boolean):
         Forces [hint](#props-hint) to always be visible.
+      messages (string, string[]):
+        Displays a list of messages or a single message if using a string.
+      direction ('horizontal', 'vertical'):
+        Changes the direction of the input.
       error_messages (string, string[]):
         Puts the input in an error state and passes through custom error
         messages. Will be combined with any validations that occur from
         the **rules** prop. This field will not trigger validation.
       max_errors (string, number):
         Control the maximum number of shown errors from validation.
-      rules (enum):
+      readonly (boolean):
+        Puts input in readonly state.
+      rules (js_fn):
         Accepts a mixed array of types `function`, `boolean` and `string`.
         Functions pass an input value as an argument and must return
         either `true` / `false` or a `string` containing an error message.
         The input field will enter an error state if a function returns
         (or any value in the array contains) `false` or is a `string`.
-
-        Enum values: [
-          (, string, boolean, PromiseLike<ValidationResult>, js_fn, false,
-          true), js_fn, [string, any, string])[]
-        ]
       validate_on (enum):
         Change what type of event triggers validation to run.
 
@@ -12266,20 +11977,11 @@ class VNumberInput(HtmlElement):
         Hides hint and validation errors. When set to `auto` messages
         will be rendered only if there's a message (hint, error message,
         counter value etc) to display.
-      counter (string, number, boolean):
-        Creates counter for input length; if no number is specified,
-        it defaults to 25. Does not apply any validation.
-      persistent_placeholder (boolean):
-        Forces placeholder to always be visible.
-      persistent_counter (boolean):
-        Forces counter to always be visible.
-      suffix (string):
-        Displays suffix text.
       append_inner_icon (enum):
         Creates a [v-icon](/api/v-icon/) component in the **append-inner** slot.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       clearable (boolean):
         Allows for the component to be cleared.
@@ -12287,8 +11989,11 @@ class VNumberInput(HtmlElement):
         The icon used when the **clearable** prop is set to true.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
+      active (boolean):
+        Controls the **active** state of the item. This is typically
+        used to highlight the component.
       dirty (boolean):
         Manually apply the dirty state styling.
       persistent_clear (boolean):
@@ -12298,18 +12003,27 @@ class VNumberInput(HtmlElement):
         Creates a [v-icon](/api/v-icon/) component in the **prepend-inner** slot.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       single_line (boolean):
         Label does not move on focus/dirty.
+      loading (string, boolean):
+        Displays linear progress bar. Can either be a String which specifies
+        which color is applied to the progress bar (any material color
+        or theme color - **primary**, **secondary**, **success**, **info**,
+        **warning**, **error**) or a Boolean which uses the component
+        **color** (set by color prop - if it's supported by the component)
+        or the primary color.
       counter_value (number, js_fn):
         Function returns the counter display text.
       model_modifiers (unknown):
         **FOR INTERNAL USE ONLY**
-      control_variant ('split', 'default', 'hidden', 'stacked'):
-        The color of the control. It defaults to the value of `variant` prop.
+      inset (boolean):
+        Applies an indentation to the dividers used in the stepper buttons.
       hide_input (boolean):
         Hide the input field.
+      control_variant ('default', 'split', 'hidden', 'stacked'):
+        The color of the control. It defaults to the value of `variant` prop.
       precision (number):
         Enforces strict precision. It is expected to be an integer value
         in range between `0` and `15`, or null for unrestricted.
@@ -12317,6 +12031,8 @@ class VNumberInput(HtmlElement):
         Specifies the minimum fraction digits to be displayed (capped
         to `precision`). Defaults to `precision` when not explicitly
         set.
+      decimal_separator (string):
+        Expects single character to be used as decimal separator.
       update_modelValue (event):
         Event that is emitted when the component's model changes.
       click_prepend (event):
@@ -12338,70 +12054,71 @@ class VNumberInput(HtmlElement):
         self._attr_names += [
             "flat",
             "type",
-            "reverse",
-            "name",
+            ("model_value", "modelValue"),
             "error",
-            "label",
+            "reverse",
+            "density",
+            ("max_width", "maxWidth"),
+            ("min_width", "minWidth"),
+            "width",
+            "rounded",
+            "tile",
+            "theme",
+            "color",
+            "variant",
+            "name",
             "autocomplete",
             "disabled",
             "max",
             "min",
             "placeholder",
             "step",
-            "width",
             "id",
             "prefix",
             "role",
             "autofocus",
-            "theme",
-            "active",
+            "details",
+            "label",
             ("base_color", "baseColor"),
-            ("prepend_icon", "prependIcon"),
-            ("append_icon", "appendIcon"),
-            "readonly",
-            "density",
-            ("max_width", "maxWidth"),
-            ("min_width", "minWidth"),
-            "loading",
-            "rounded",
-            "tile",
-            "color",
-            "variant",
-            ("model_value", "modelValue"),
             ("bg_color", "bgColor"),
-            "inset",
-            "direction",
-            ("decimal_separator", "decimalSeparator"),
-            "messages",
-            ("center_affix", "centerAffix"),
-            "glow",
-            ("icon_color", "iconColor"),
-            ("hide_spin_buttons", "hideSpinButtons"),
-            "hint",
-            ("persistent_hint", "persistentHint"),
-            ("error_messages", "errorMessages"),
-            ("max_errors", "maxErrors"),
-            "rules",
-            ("validate_on", "validateOn"),
-            "focused",
-            ("hide_details", "hideDetails"),
             "counter",
             ("persistent_placeholder", "persistentPlaceholder"),
             ("persistent_counter", "persistentCounter"),
             "suffix",
+            ("append_icon", "appendIcon"),
+            ("center_affix", "centerAffix"),
+            "glow",
+            ("icon_color", "iconColor"),
+            ("prepend_icon", "prependIcon"),
+            ("hide_spin_buttons", "hideSpinButtons"),
+            "hint",
+            ("persistent_hint", "persistentHint"),
+            "messages",
+            "direction",
+            ("error_messages", "errorMessages"),
+            ("max_errors", "maxErrors"),
+            "readonly",
+            "rules",
+            ("validate_on", "validateOn"),
+            "focused",
+            ("hide_details", "hideDetails"),
             ("append_inner_icon", "appendInnerIcon"),
             "clearable",
             ("clear_icon", "clearIcon"),
+            "active",
             "dirty",
             ("persistent_clear", "persistentClear"),
             ("prepend_inner_icon", "prependInnerIcon"),
             ("single_line", "singleLine"),
+            "loading",
             ("counter_value", "counterValue"),
             ("model_modifiers", "modelModifiers"),
-            ("control_variant", "controlVariant"),
+            "inset",
             ("hide_input", "hideInput"),
+            ("control_variant", "controlVariant"),
             "precision",
             ("min_fraction_digits", "minFractionDigits"),
+            ("decimal_separator", "decimalSeparator"),
         ]
         self._event_names += [
             ("update_modelValue", "update:modelValue"),
@@ -12424,13 +12141,38 @@ class VOtpInput(HtmlElement):
         The OTP field's length.
       type ('number', 'text', 'password'):
         Supported types: `text`, `password`, `number`.
+      error (boolean):
+        Puts the input in a manual error state.
+      label (string):
+        Sets the text of the [v-label](/api/v-label/) or [v-field-label](/api/v-field-label/)
+        component.
+      disabled (boolean):
+        Removes the ability to click or target the input.
+      height (string, number):
+        Sets the height for the component.
+      placeholder (string):
+        Sets the input’s placeholder text.
+      width (string, number):
+        Sets the width for the component.
+      autofocus (boolean):
+        Automatically focuses the first input on page load
+      theme (string):
+        Specify a theme for this component and all of its children.
       model_value (string, number):
         The v-model value of the component. If component supports the
         **multiple** prop, this defaults to an empty array.
-      error (boolean):
-        Puts the input in a manual error state.
-      height (string, number):
-        Sets the height for the component.
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
+      rounded (string, number, boolean):
+        Designates the **border-radius** applied to the component. This
+        can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
+        **circle**, and **shaped**. Find more information on available
+        border radius classes on the [Border Radius page](/styles/border-radius).
+      base_color (string):
+        Sets the color of the input when it is not focused.
       max_height (string, number):
         Sets the maximum height for the component.
       max_width (string, number):
@@ -12439,48 +12181,6 @@ class VOtpInput(HtmlElement):
         Sets the minimum height for the component.
       min_width (string, number):
         Sets the minimum width for the component.
-      width (string, number):
-        Sets the width for the component.
-      rounded (string, number, boolean):
-        Designates the **border-radius** applied to the component. This
-        can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
-        **circle**, and **shaped**. Find more information on available
-        border radius classes on the [Border Radius page](/styles/border-radius).
-      theme (string):
-        Specify a theme for this component and all of its children.
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
-      variant (enum):
-        Applies a distinct style to the component.
-
-        Enum values: [
-          'outlined', 'plain', 'underlined', 'filled', 'solo', 'solo-inverted',
-          'solo-filled'
-        ]
-      disabled (boolean):
-        Removes the ability to click or target the input.
-      placeholder (string):
-        Sets the input’s placeholder text.
-      autofocus (boolean):
-        Automatically focuses the first input on page load
-      label (string):
-        Sets the text of the [v-label](/api/v-label/) or [v-field-label](/api/v-field-label/)
-        component.
-      divider (string):
-        Specifies the dividing character between items.
-      base_color (string):
-        Sets the color of the input when it is not focused.
-      bg_color (string):
-        Applies specified color to the control's background. Used on
-        components that also support the **color** prop. - supports utility
-        colors (for example `success` or `purple`) or css color (`#033`
-        or `rgba(255, 0, 0, 0.5)`). Find a list of built-in classes on
-        the [colors page](/styles/colors#material-colors).
-      focused (boolean):
-        Forces a focused state styling on the component.
       loading (string, boolean):
         Displays linear progress bar. Can either be a String which specifies
         which color is applied to the progress bar (any material color
@@ -12488,6 +12188,23 @@ class VOtpInput(HtmlElement):
         **warning**, **error**) or a Boolean which uses the component
         **color** (set by color prop - if it's supported by the component)
         or the primary color.
+      variant (enum):
+        Applies a distinct style to the component.
+
+        Enum values: [
+          'outlined', 'plain', 'underlined', 'filled', 'solo', 'solo-inverted',
+          'solo-filled'
+        ]
+      bg_color (string):
+        Applies specified color to the control's background. Used on
+        components that also support the **color** prop. - supports utility
+        colors (for example `success` or `purple`) or css color (`#033`
+        or `rgba(255, 0, 0, 0.5)`). Find a list of built-in classes on
+        the [colors page](/styles/colors#material-colors).
+      divider (string):
+        Specifies the dividing character between items.
+      focused (boolean):
+        Forces a focused state styling on the component.
       focus_all (boolean):
         Puts all inputs into a focus state when any are focused
       update_modelValue (event):
@@ -12503,27 +12220,27 @@ class VOtpInput(HtmlElement):
         self._attr_names += [
             "length",
             "type",
-            ("model_value", "modelValue"),
             "error",
+            "label",
+            "disabled",
             "height",
+            "placeholder",
+            "width",
+            "autofocus",
+            "theme",
+            ("model_value", "modelValue"),
+            "color",
+            "rounded",
+            ("base_color", "baseColor"),
             ("max_height", "maxHeight"),
             ("max_width", "maxWidth"),
             ("min_height", "minHeight"),
             ("min_width", "minWidth"),
-            "width",
-            "rounded",
-            "theme",
-            "color",
-            "variant",
-            "disabled",
-            "placeholder",
-            "autofocus",
-            "label",
-            "divider",
-            ("base_color", "baseColor"),
-            ("bg_color", "bgColor"),
-            "focused",
             "loading",
+            "variant",
+            ("bg_color", "bgColor"),
+            "divider",
+            "focused",
             ("focus_all", "focusAll"),
         ]
         self._event_names += [
@@ -12539,11 +12256,23 @@ class VOverlay(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-overlay>`_.
 
     Args:
+      disabled (boolean):
+        Removes the ability to click or target the component.
+      height (string, number):
+        Sets the height for the component.
+      width (string, number):
+        Sets the width for the component.
+      theme (string):
+        Specify a theme for this component and all of its children.
       model_value (boolean):
         The v-model value of the component. If component supports the
         **multiple** prop, this defaults to an empty array.
-      height (string, number):
-        Sets the height for the component.
+      location (Anchor):
+        Specifies the anchor point for positioning the component, using
+        directional cues to align it either horizontally, vertically,
+        or both..
+      absolute (boolean):
+        Applies **position: absolute** to the content element.
       max_height (string, number):
         Sets the maximum height for the component.
       max_width (string, number):
@@ -12552,22 +12281,13 @@ class VOverlay(HtmlElement):
         Sets the minimum height for the component.
       min_width (string, number):
         Sets the minimum width for the component.
-      width (string, number):
-        Sets the width for the component.
-      location (Anchor):
-        Specifies the anchor point for positioning the component, using
-        directional cues to align it either horizontally, vertically,
-        or both..
-      absolute (boolean):
-        Applies **position: absolute** to the content element.
-      theme (string):
-        Specify a theme for this component and all of its children.
-      disabled (boolean):
-        Removes the ability to click or target the component.
-      eager (boolean):
-        Forces the component's content to render when it mounts. This
-        is useful if you have content that will not be rendered in the
-        DOM that you want crawled for SEO.
+      transition (enum):
+        Sets the component transition. Can be one of the [built in](/styles/transitions/)
+        or custom transition.
+
+        Enum values: [
+          string, boolean, (TransitionProps & { component: Component })
+        ]
       activator (Element, (string & {}), 'parent', ComponentPublicInstance):
         Explicitly sets the overlay's activator.
       close_on_back (boolean):
@@ -12622,6 +12342,10 @@ class VOverlay(HtmlElement):
       open_delay (string, number):
         Milliseconds to wait before opening component. Only applies to
         hover and focus events.
+      eager (boolean):
+        Forces the component's content to render when it mounts. This
+        is useful if you have content that will not be rendered in the
+        DOM that you want crawled for SEO.
       location_strategy (LocationStrategyFunction):
         A function used to specifies how the component should position
         relative to its activator.
@@ -12634,33 +12358,18 @@ class VOverlay(HtmlElement):
         from the target.
       stick_to_target (boolean):
         Enables the overlay content to go off-screen when scrolling.
-      viewport_margin (string, number):
-        Sets custom viewport margin for the overlay content
       scroll_strategy (ScrollStrategyFunction):
         Strategy used when the component is activate and user scrolls.
-      retain_focus (boolean):
-        Captures and keeps focus within the content element when using
-        **Tab** and **Shift**+**Tab**. Recommended to be `false` when
-        using external tools that require focus such as TinyMCE or vue-clipboard.
-      capture_focus (boolean):
-        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/focusTrap.json))
-      transition (enum):
-        Sets the component transition. Can be one of the [built in](/styles/transitions/)
-        or custom transition.
-
-        Enum values: [
-          string, boolean, (TransitionProps & { component: Component })
-        ]
       attach (string, boolean, Element):
         Specifies which DOM element the overlay content should teleport
         to. Can be a direct element reference, querySelector string,
         or `true` to disable teleporting. Uses `body` by default.
+      keydown (event):
+        Emitted when **any** key is pressed.
       update_modelValue (event):
         Event that is emitted when the component's model changes.
       click_outside (event):
         Event that fires when clicking outside an active overlay.
-      keydown (event):
-        Emitted when **any** key is pressed.
       afterEnter (event):
         Event that fires after the overlay has finished transitioning in.
       afterLeave (event):
@@ -12670,18 +12379,18 @@ class VOverlay(HtmlElement):
     def __init__(self, children=None, **kwargs):
         super().__init__("VOverlay", children, **kwargs)
         self._attr_names += [
-            ("model_value", "modelValue"),
+            "disabled",
             "height",
+            "width",
+            "theme",
+            ("model_value", "modelValue"),
+            "location",
+            "absolute",
             ("max_height", "maxHeight"),
             ("max_width", "maxWidth"),
             ("min_height", "minHeight"),
             ("min_width", "minWidth"),
-            "width",
-            "location",
-            "absolute",
-            "theme",
-            "disabled",
-            "eager",
+            "transition",
             "activator",
             ("close_on_back", "closeOnBack"),
             "contained",
@@ -12700,21 +12409,18 @@ class VOverlay(HtmlElement):
             ("close_on_content_click", "closeOnContentClick"),
             ("close_delay", "closeDelay"),
             ("open_delay", "openDelay"),
+            "eager",
             ("location_strategy", "locationStrategy"),
             "origin",
             "offset",
             ("stick_to_target", "stickToTarget"),
-            ("viewport_margin", "viewportMargin"),
             ("scroll_strategy", "scrollStrategy"),
-            ("retain_focus", "retainFocus"),
-            ("capture_focus", "captureFocus"),
-            "transition",
             "attach",
         ]
         self._event_names += [
+            "keydown",
             ("update_modelValue", "update:modelValue"),
             ("click_outside", "click:outside"),
-            "keydown",
             "afterEnter",
             "afterLeave",
         ]
@@ -12728,18 +12434,33 @@ class VPagination(HtmlElement):
     Args:
       length (string, number):
         The number of pages.
+      tag (string, js_fn, FunctionalComponent):
+        Specify a custom tag used on the root element.
+      disabled (boolean):
+        Removes the ability to click or target the component.
+      size (string, number):
+        Sets the height and width of the component. Default unit is px.
+        Can also use the following predefined sizes: **x-small**, **small**,
+        **default**, **large**, and **x-large**.
+      aria_label (string):
+        Label for the root element.
+      theme (string):
+        Specify a theme for this component and all of its children.
+      model_value (number):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
+      color (string):
+        Applies specified color to the selected page button - supports
+        utility colors (for example `success` or `purple`) or css color
+        (`#033` or `rgba(255, 0, 0, 0.5)`). Find a list of built-in classes
+        on the [colors page](/styles/colors#material-colors).
+      density ('default', 'comfortable', 'compact'):
+        Adjusts the vertical height used by the component.
       border (string, number, boolean):
         Applies utility border classes to the component. To use it, you
         need to omit the `border-` prefix, (for example use `border-sm`
         as `border="sm"`).  Find a list of the built-in border classes
         on the [borders page](/styles/borders).
-      start (string, number):
-        Specify the starting page.
-      model_value (number):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
-      density ('default', 'comfortable', 'compact'):
-        Adjusts the vertical height used by the component.
       elevation (string, number):
         Designates an elevation applied to the component between 0 and
         24. You can find more information on the [elevation page](/styles/elevation).
@@ -12750,50 +12471,35 @@ class VPagination(HtmlElement):
         border radius classes on the [Border Radius page](/styles/border-radius).
       tile (boolean):
         Removes any applied **border-radius** from the component.
-      tag (string, js_fn, FunctionalComponent):
-        Specify a custom tag used on the root element.
-      theme (string):
-        Specify a theme for this component and all of its children.
-      color (string):
-        Applies specified color to the selected page button - supports
-        utility colors (for example `success` or `purple`) or css color
-        (`#033` or `rgba(255, 0, 0, 0.5)`). Find a list of built-in classes
-        on the [colors page](/styles/colors#material-colors).
-      variant ('text', 'flat', 'elevated', 'tonal', 'outlined', 'plain'):
-        Applies a distinct style to the component.
-      disabled (boolean):
-        Removes the ability to click or target the component.
-      size (string, number):
-        Sets the height and width of the component. Default unit is px.
-        Can also use the following predefined sizes: **x-small**, **small**,
-        **default**, **large**, and **x-large**.
-      aria_label (string):
-        Label for the root element.
       active_color (string):
         The applied color when the component is in an active state.
-      prev_icon (enum):
-        The icon to use for the prev button.
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
+      start (string, number):
+        Specify the starting page.
+      variant ('flat', 'text', 'elevated', 'tonal', 'outlined', 'plain'):
+        Applies a distinct style to the component.
       next_icon (enum):
         The icon to use for the next button.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
+        ]
+      prev_icon (enum):
+        The icon to use for the prev button.
+
+        Enum values: [
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       first_icon (enum):
         The icon to use for the first button.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       last_icon (enum):
         The icon to use for the last button.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       total_visible (string, number):
         Specify the total visible pagination numbers.
@@ -12815,10 +12521,10 @@ class VPagination(HtmlElement):
         Show buttons for going to first and last page.
       update_modelValue (event):
         Event that is emitted when the component's model changes.
-      next (event):
-        Emitted when clicking on go to next button.
       prev (event):
         Emitted when clicking on go to previous button.
+      next (event):
+        Emitted when clicking on go to next button.
       first (event):
         Emitted when clicking on go to first button.
       last (event):
@@ -12829,23 +12535,23 @@ class VPagination(HtmlElement):
         super().__init__("VPagination", children, **kwargs)
         self._attr_names += [
             "length",
-            "border",
-            "start",
-            ("model_value", "modelValue"),
-            "density",
-            "elevation",
-            "rounded",
-            "tile",
             "tag",
-            "theme",
-            "color",
-            "variant",
             "disabled",
             "size",
             ("aria_label", "ariaLabel"),
+            "theme",
+            ("model_value", "modelValue"),
+            "color",
+            "density",
+            "border",
+            "elevation",
+            "rounded",
+            "tile",
             ("active_color", "activeColor"),
-            ("prev_icon", "prevIcon"),
+            "start",
+            "variant",
             ("next_icon", "nextIcon"),
+            ("prev_icon", "prevIcon"),
             ("first_icon", "firstIcon"),
             ("last_icon", "lastIcon"),
             ("total_visible", "totalVisible"),
@@ -12860,8 +12566,8 @@ class VPagination(HtmlElement):
         ]
         self._event_names += [
             ("update_modelValue", "update:modelValue"),
-            "next",
             "prev",
+            "next",
             "first",
             "last",
         ]
@@ -12891,15 +12597,39 @@ class VPicker(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-picker>`_.
 
     Args:
+      tag (string, js_fn, FunctionalComponent):
+        Specify a custom tag used on the root element.
       title (string):
         Specify a title text for the component.
+      height (string, number):
+        Sets the height for the component.
+      width (string, number):
+        Sets the width for the component.
+      theme (string):
+        Specify a theme for this component and all of its children.
+      location (Anchor):
+        Specifies the component's location. Can combine by using a space
+        separated string.
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
       border (string, number, boolean):
         Applies utility border classes to the component. To use it, you
         need to omit the `border-` prefix, (for example use `border-sm`
         as `border="sm"`).  Find a list of the built-in border classes
         on the [borders page](/styles/borders).
-      height (string, number):
-        Sets the height for the component.
+      elevation (string, number):
+        Designates an elevation applied to the component between 0 and
+        24. You can find more information on the [elevation page](/styles/elevation).
+      rounded (string, number, boolean):
+        Designates the **border-radius** applied to the component. This
+        can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
+        **circle**, and **shaped**. Find more information on available
+        border radius classes on the [Border Radius page](/styles/border-radius).
+      tile (boolean):
+        Removes any applied **border-radius** from the component.
       max_height (string, number):
         Sets the maximum height for the component.
       max_width (string, number):
@@ -12908,32 +12638,8 @@ class VPicker(HtmlElement):
         Sets the minimum height for the component.
       min_width (string, number):
         Sets the minimum width for the component.
-      width (string, number):
-        Sets the width for the component.
-      elevation (string, number):
-        Designates an elevation applied to the component between 0 and
-        24. You can find more information on the [elevation page](/styles/elevation).
-      location (Anchor):
-        Specifies the component's location. Can combine by using a space
-        separated string.
-      position ('fixed', 'static', 'relative', 'absolute', 'sticky'):
+      position ('fixed', 'relative', 'absolute', 'static', 'sticky'):
         Sets the position for the component.
-      rounded (string, number, boolean):
-        Designates the **border-radius** applied to the component. This
-        can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
-        **circle**, and **shaped**. Find more information on available
-        border radius classes on the [Border Radius page](/styles/border-radius).
-      tile (boolean):
-        Removes any applied **border-radius** from the component.
-      tag (string, js_fn, FunctionalComponent):
-        Specify a custom tag used on the root element.
-      theme (string):
-        Specify a theme for this component and all of its children.
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
       bg_color (string):
         Applies specified color to the control's background. Used on
         components that also support the **color** prop. - supports utility
@@ -12942,10 +12648,10 @@ class VPicker(HtmlElement):
         the [colors page](/styles/colors#material-colors).
       divided (boolean):
         Adds a divider between the header and controls.
-      landscape (boolean):
-        Puts the picker into landscape mode.
       hide_header (boolean):
         Hide the picker header.
+      landscape (boolean):
+        Puts the picker into landscape mode.
       hide_title (boolean):
         Hide the picker title.
     """
@@ -12953,26 +12659,26 @@ class VPicker(HtmlElement):
     def __init__(self, children=None, **kwargs):
         super().__init__("VPicker", children, **kwargs)
         self._attr_names += [
+            "tag",
             "title",
-            "border",
             "height",
+            "width",
+            "theme",
+            "location",
+            "color",
+            "border",
+            "elevation",
+            "rounded",
+            "tile",
             ("max_height", "maxHeight"),
             ("max_width", "maxWidth"),
             ("min_height", "minHeight"),
             ("min_width", "minWidth"),
-            "width",
-            "elevation",
-            "location",
             "position",
-            "rounded",
-            "tile",
-            "tag",
-            "theme",
-            "color",
             ("bg_color", "bgColor"),
             "divided",
-            "landscape",
             ("hide_header", "hideHeader"),
+            "landscape",
             ("hide_title", "hideTitle"),
         ]
         self._event_names += []
@@ -13002,51 +12708,48 @@ class VPie(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-pie>`_.
 
     Args:
+      legend (enum):
+        Controls legend visibility, position and text format.
+
+        Enum values: [
+          boolean, {      position: 'top', 'left', 'right', 'bottom'
+             textFormat:, string, js_fn
+        ]
       title (string):
         Specify a title text for the component.
+      size (string, number):
+        Sets the height and width of the chart (excluding title and legend).
+      items (Record<string, any>, { color: string; pattern: string }[]):
+        Data items expected to contain `key`, `title` and `value`.
       density ('default', 'comfortable', 'compact'):
         Adjusts the vertical height used by the component.
       rounded (string, number):
         Number passed as corner radius relative to 100x100 SVG viewport
-      size (string, number):
-        Sets the height and width of the chart (excluding title and legend).
       bg_color (string):
         Applies specified color to the control's background. Used on
         components that also support the **color** prop. - supports utility
         colors (for example `success` or `purple`) or css color (`#033`
         or `rgba(255, 0, 0, 0.5)`). Find a list of built-in classes on
         the [colors page](/styles/colors#material-colors).
-      items (Record<string, any>, { color: string; pattern: string }[]):
-        Data items expected to contain `key`, `title` and `value`.
-      item_title (string):
-        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VPie.json))
       item_value (string):
         MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VPie.json))
-      legend (enum):
-        Controls legend visibility, position and text format.
-
-        Enum values: [
-          boolean, {      position: 'top', 'bottom', 'left', 'right'
-             textFormat:, string, ((v: {            key: string, number,
-          js_fn
-        ]
       item_key (string):
+        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VPie.json))
+      rotate (string, number):
+        Rotates the chart segments clockwise.
+      item_title (string):
         MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VPie.json))
       tooltip (enum):
         Controls tooltip visibility, transition, offset from the cursor
         and formats of title and subtitle.
 
         Enum values: [
-          boolean, {      titleFormat:, string, ((v: {            key:
-          string, number, js_fn, string, ((v: {            key: string,
-          number, js_fn, false, true, TransitionProps      offset: number
-             }
+          boolean, {      titleFormat:, string, js_fn, string, js_fn, false,
+          true, TransitionProps      offset: number    }
         ]
-      palette ((string, { color: string; pattern: string })[]):
+      palette ((string , { color: string; pattern: string })[]):
         Defines colors and patterns to be applied based on the data items
         order. Data items can also define their colors.
-      rotate (string, number):
-        Rotates the chart segments clockwise.
       gauge_cut (string, number):
         Allows removing bottom part of the chart to make it into a gauge.
         Expects angle (0-180).
@@ -13080,19 +12783,19 @@ class VPie(HtmlElement):
     def __init__(self, children=None, **kwargs):
         super().__init__("VPie", children, **kwargs)
         self._attr_names += [
+            "legend",
             "title",
+            "size",
+            "items",
             "density",
             "rounded",
-            "size",
             ("bg_color", "bgColor"),
-            "items",
-            ("item_title", "itemTitle"),
             ("item_value", "itemValue"),
-            "legend",
             ("item_key", "itemKey"),
+            "rotate",
+            ("item_title", "itemTitle"),
             "tooltip",
             "palette",
-            "rotate",
             ("gauge_cut", "gaugeCut"),
             ("inner_cut", "innerCut"),
             ("hover_scale", "hoverScale"),
@@ -13114,13 +12817,13 @@ class VPieSegment(HtmlElement):
         Decal pattern to put on top of the outer slice.
       value (number):
         The value used for calculate segment/arc angle size.
+      color (string):
+        Sets segment color to be passed straight to CSS style attribute.
+      rounded (string, number):
+        Number passed as corner radius relative to 100x100 SVG viewport
       active (boolean):
         Controls the **active** state of the item. This is typically
         used to highlight the component.
-      rounded (string, number):
-        Number passed as corner radius relative to 100x100 SVG viewport
-      color (string):
-        Sets segment color to be passed straight to CSS style attribute.
       rotate (string, number):
         Sets segment offset angle.
       inner_cut (string, number):
@@ -13154,9 +12857,9 @@ class VPieSegment(HtmlElement):
         self._attr_names += [
             "pattern",
             "value",
-            "active",
-            "rounded",
             "color",
+            "rounded",
+            "active",
             "rotate",
             ("inner_cut", "innerCut"),
             ("hover_scale", "hoverScale"),
@@ -13199,10 +12902,10 @@ class VPieTooltip(HtmlElement):
         Enum values: [
           string, boolean, (TransitionProps & { component: Component })
         ]
-      title_format (string, ((v: {      key: string, number, js_fn):
+      title_format (string, js_fn):
         Formatter definition or function. When passed as String macros
         for `[title]` and `[value]` get replaced dynamically.
-      subtitle_format (string, ((v: {      key: string, number, js_fn):
+      subtitle_format (string, js_fn):
         Formatter definition or function. When passed as String macros
         for `[title]` and `[value]` get replaced dynamically.
     """
@@ -13239,17 +12942,13 @@ class VProgressCircular(HtmlElement):
         Sets the stroke of the circle in pixels.
       theme (string):
         Specify a theme for this component and all of its children.
-      rounded (boolean):
-        Rounds the ends of the progress arc for a softer appearance.
-        When enabled, the progress stroke will have rounded caps instead
-        of square ends.
+      model_value (string, number):
+        The percentage value for current progress.
       color (string):
         Applies specified color to the control - supports utility colors
         (for example `success` or `purple`) or css color (`#033` or `rgba(255,
         0, 0, 0.5)`). Find a list of built-in classes on the [colors
         page](/styles/colors#material-colors).
-      model_value (string, number):
-        The percentage value for current progress.
       bg_color (string):
         Applies specified color to the control's background. Used on
         components that also support the **color** prop. - supports utility
@@ -13268,9 +12967,8 @@ class VProgressCircular(HtmlElement):
             "size",
             "width",
             "theme",
-            "rounded",
-            "color",
             ("model_value", "modelValue"),
+            "color",
             ("bg_color", "bgColor"),
             "rotate",
         ]
@@ -13325,8 +13023,6 @@ class VProgressLinear(HtmlElement):
         Set the opacity of the progress bar.
       active (boolean):
         Reduce the height to 0, hiding component.
-      striped (boolean):
-        Adds a stripe background to the filled portion of the progress component.
       stream (boolean):
         An alternative style for portraying loading that works in tandem
         with **buffer-value**.
@@ -13341,6 +13037,8 @@ class VProgressLinear(HtmlElement):
         Set the opacity of the buffer bar.
       clickable (boolean):
         Clicking on the progress track will automatically set the value.
+      striped (boolean):
+        Adds a stripe background to the filled portion of the progress component.
       rounded_bar (boolean):
         Applies a border radius to the progress bar.
       chunk_count (string, number):
@@ -13371,13 +13069,13 @@ class VProgressLinear(HtmlElement):
             ("bg_color", "bgColor"),
             "opacity",
             "active",
-            "striped",
             "stream",
             ("bg_opacity", "bgOpacity"),
             ("buffer_value", "bufferValue"),
             ("buffer_color", "bufferColor"),
             ("buffer_opacity", "bufferOpacity"),
             "clickable",
+            "striped",
             ("rounded_bar", "roundedBar"),
             ("chunk_count", "chunkCount"),
             ("chunk_width", "chunkWidth"),
@@ -13421,22 +13119,13 @@ class VRadio(HtmlElement):
     Args:
       type (string):
         Provides the default type for children selection controls.
-      model_value (any):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
-      error (boolean):
-        Puts the input in a manual error state.
-      density ('default', 'comfortable', 'compact'):
-        Adjusts the vertical height used by the component.
-      theme (string):
-        Specify a theme for this component and all of its children.
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
       name (string):
         Sets the component's name attribute.
+      error (boolean):
+        Puts the input in a manual error state.
+      label (string):
+        Sets the text of the [v-label](/api/v-label/) or [v-field-label](/api/v-field-label/)
+        component.
       disabled (boolean):
         Removes the ability to click or target the component.
       multiple (boolean):
@@ -13446,14 +13135,20 @@ class VRadio(HtmlElement):
         not provided, a unique ID will be used.
       id (string):
         Sets the DOM id on the component.
-      label (string):
-        Sets the text of the [v-label](/api/v-label/) or [v-field-label](/api/v-field-label/)
-        component.
+      theme (string):
+        Specify a theme for this component and all of its children.
+      model_value (any):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
+      density ('default', 'comfortable', 'compact'):
+        Adjusts the vertical height used by the component.
       base_color (string):
         Sets the color of the input when it is not focused.
-      value_comparator (((a: any, b: any, recursionCache: { delete: (key: WeakKey) => boolean; get: (key: WeakKey) => any; has: (key: WeakKey) => boolean; set: (key: WeakKey, value: any) => WeakMap<WeakKey, any>; __@toStringTag@3888: string }) => boolean)):
-        Apply a custom comparison algorithm to compare **model-value**
-        and values contains in the **items** prop.
       readonly (boolean):
         Puts input in readonly state.
       ripple (boolean, { class: string; keys: string[] }):
@@ -13470,33 +13165,35 @@ class VRadio(HtmlElement):
         The icon used when inactive.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       true_icon (enum):
         The icon used when active.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
+      value_comparator ((a: any, b: any) => boolean):
+        Apply a custom comparison algorithm to compare **model-value**
+        and values contains in the **items** prop.
     """
 
     def __init__(self, children=None, **kwargs):
         super().__init__("VRadio", children, **kwargs)
         self._attr_names += [
             "type",
-            ("model_value", "modelValue"),
-            "error",
-            "density",
-            "theme",
-            "color",
             "name",
+            "error",
+            "label",
             "disabled",
             "multiple",
             "value",
             "id",
-            "label",
+            "theme",
+            ("model_value", "modelValue"),
+            "color",
+            "density",
             ("base_color", "baseColor"),
-            ("value_comparator", "valueComparator"),
             "readonly",
             "ripple",
             "inline",
@@ -13505,6 +13202,7 @@ class VRadio(HtmlElement):
             ("defaults_target", "defaultsTarget"),
             ("false_icon", "falseIcon"),
             ("true_icon", "trueIcon"),
+            ("value_comparator", "valueComparator"),
         ]
         self._event_names += []
 
@@ -13517,62 +13215,49 @@ class VRadioGroup(HtmlElement):
     Args:
       type (string):
         Provides the default type for children selection controls.
-      name (string):
-        Sets the component's name attribute.
+      model_value (unknown):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
       error (boolean):
         Puts the input in a manual error state.
-      label (string):
-        Sets the text of the [v-label](/api/v-label/) or [v-field-label](/api/v-field-label/)
-        component.
-      disabled (boolean):
-        Removes the ability to click or target the component.
-      height (string, number):
-        Sets the height for the component.
-      width (string, number):
-        Sets the width for the component.
-      id (string):
-        Sets the DOM id on the component.
-      theme (string):
-        Specify a theme for this component and all of its children.
-      base_color (string):
-        Sets the color of the input when it is not focused.
-      prepend_icon (enum):
-        Prepends an icon to the component, uses the same syntax as `v-icon`.
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
-      append_icon (enum):
-        Creates a [v-icon](/api/v-icon/) component after default content
-        in the **append** slot.
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
-      readonly (boolean):
-        Puts input in readonly state.
-      ripple (boolean, { class: string; keys: string[] }):
-        Applies the [v-ripple](/directives/ripple) directive.
       density ('default', 'comfortable', 'compact'):
         Adjusts the vertical height used by the component.
+      height (string, number):
+        Sets the height for the component.
       max_width (string, number):
         Sets the maximum width for the component.
       min_width (string, number):
         Sets the minimum width for the component.
+      width (string, number):
+        Sets the width for the component.
+      theme (string):
+        Specify a theme for this component and all of its children.
       color (string):
         Applies specified color to the control - supports utility colors
         (for example `success` or `purple`) or css color (`#033` or `rgba(255,
         0, 0, 0.5)`). Find a list of built-in classes on the [colors
         page](/styles/colors#material-colors).
-      inline (boolean):
-        Displays radio buttons in row.
-      model_value (unknown):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
-      direction ('horizontal', 'vertical'):
-        Changes the direction of the input.
-      messages (string, string[]):
-        Displays a list of messages or a single message if using a string.
+      name (string):
+        Sets the component's name attribute.
+      disabled (boolean):
+        Removes the ability to click or target the component.
+      id (string):
+        Sets the DOM id on the component.
+      label (string):
+        Sets the text of the [v-label](/api/v-label/) or [v-field-label](/api/v-field-label/)
+        component.
+      base_color (string):
+        Sets the color of the input when it is not focused.
+      value_comparator ((a: any, b: any) => boolean):
+        Apply a custom comparison algorithm to compare **model-value**
+        and values contains in the **items** prop.
+      append_icon (enum):
+        Creates a [v-icon](/api/v-icon/) component after default content
+        in the **append** slot.
+
+        Enum values: [
+          string, (string , [string, number])[], js_fn, FunctionalComponent
+        ]
       center_affix (boolean):
         Vertically align **appendInner**, **prependInner**, **clearIcon**
         and **label** in the center.
@@ -13581,6 +13266,12 @@ class VRadioGroup(HtmlElement):
         and apply color.
       icon_color (string, boolean):
         Sets the color of the prepend/append icons.
+      prepend_icon (enum):
+        Prepends an icon to the component, uses the same syntax as `v-icon`.
+
+        Enum values: [
+          string, (string , [string, number])[], js_fn, FunctionalComponent
+        ]
       hide_spin_buttons (boolean):
         Hides spin buttons on the input when type is set to `number`.
       hint (string):
@@ -13588,23 +13279,24 @@ class VRadioGroup(HtmlElement):
         open with the [persistent-hint](#props-persistent-hint) property.
       persistent_hint (boolean):
         Forces [hint](#props-hint) to always be visible.
+      messages (string, string[]):
+        Displays a list of messages or a single message if using a string.
+      direction ('horizontal', 'vertical'):
+        Changes the direction of the input.
       error_messages (string, string[]):
         Puts the input in an error state and passes through custom error
         messages. Will be combined with any validations that occur from
         the **rules** prop. This field will not trigger validation.
       max_errors (string, number):
         Control the maximum number of shown errors from validation.
-      rules (enum):
+      readonly (boolean):
+        Puts input in readonly state.
+      rules (js_fn):
         Accepts a mixed array of types `function`, `boolean` and `string`.
         Functions pass an input value as an argument and must return
         either `true` / `false` or a `string` containing an error message.
         The input field will enter an error state if a function returns
         (or any value in the array contains) `false` or is a `string`.
-
-        Enum values: [
-          (, string, boolean, PromiseLike<ValidationResult>, js_fn, false,
-          true), js_fn, [string, any, string])[]
-        ]
       validate_on (enum):
         Change what type of event triggers validation to run.
 
@@ -13623,23 +13315,24 @@ class VRadioGroup(HtmlElement):
         Hides hint and validation errors. When set to `auto` messages
         will be rendered only if there's a message (hint, error message,
         counter value etc) to display.
+      ripple (boolean, { class: string; keys: string[] }):
+        Applies the [v-ripple](/directives/ripple) directive.
+      inline (boolean):
+        Displays radio buttons in row.
       defaults_target (string):
         The target component to provide defaults values for.
       false_icon (enum):
         The icon used when inactive.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       true_icon (enum):
         The icon used when active.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
-      value_comparator (((a: any, b: any, recursionCache: { delete: (key: WeakKey) => boolean; get: (key: WeakKey) => any; has: (key: WeakKey) => boolean; set: (key: WeakKey, value: any) => WeakMap<WeakKey, any>; __@toStringTag@3729: string }) => boolean)):
-        Apply a custom comparison algorithm to compare **model-value**
-        and values contains in the **items** prop.
       update_modelValue (event):
         Event that is emitted when the component's model changes.
       click_prepend (event):
@@ -13654,44 +13347,44 @@ class VRadioGroup(HtmlElement):
         super().__init__("VRadioGroup", children, **kwargs)
         self._attr_names += [
             "type",
-            "name",
+            ("model_value", "modelValue"),
             "error",
-            "label",
-            "disabled",
-            "height",
-            "width",
-            "id",
-            "theme",
-            ("base_color", "baseColor"),
-            ("prepend_icon", "prependIcon"),
-            ("append_icon", "appendIcon"),
-            "readonly",
-            "ripple",
             "density",
+            "height",
             ("max_width", "maxWidth"),
             ("min_width", "minWidth"),
+            "width",
+            "theme",
             "color",
-            "inline",
-            ("model_value", "modelValue"),
-            "direction",
-            "messages",
+            "name",
+            "disabled",
+            "id",
+            "label",
+            ("base_color", "baseColor"),
+            ("value_comparator", "valueComparator"),
+            ("append_icon", "appendIcon"),
             ("center_affix", "centerAffix"),
             "glow",
             ("icon_color", "iconColor"),
+            ("prepend_icon", "prependIcon"),
             ("hide_spin_buttons", "hideSpinButtons"),
             "hint",
             ("persistent_hint", "persistentHint"),
+            "messages",
+            "direction",
             ("error_messages", "errorMessages"),
             ("max_errors", "maxErrors"),
+            "readonly",
             "rules",
             ("validate_on", "validateOn"),
             ("validation_value", "validationValue"),
             "focused",
             ("hide_details", "hideDetails"),
+            "ripple",
+            "inline",
             ("defaults_target", "defaultsTarget"),
             ("false_icon", "falseIcon"),
             ("true_icon", "trueIcon"),
-            ("value_comparator", "valueComparator"),
         ]
         self._event_names += [
             ("update_modelValue", "update:modelValue"),
@@ -13730,31 +13423,16 @@ class VRangeSlider(HtmlElement):
         Sets the DOM id on the component.
       theme (string):
         Specify a theme for this component and all of its children.
-      base_color (string):
-        Sets the color of the input when it is not focused.
-      prepend_icon (enum):
-        Prepends an icon to the component, uses the same syntax as `v-icon`.
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
-      append_icon (enum):
-        Creates a [v-icon](/api/v-icon/) component after default content
-        in the **append** slot.
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
-      readonly (boolean):
-        Puts input in readonly state.
-      ripple (boolean):
-        Applies the [v-ripple](/directives/ripple) directive.
+      model_value ((string , number)[]):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
       density ('default', 'comfortable', 'compact'):
         Adjusts the vertical height used by the component.
-      max_width (string, number):
-        Sets the maximum width for the component.
-      min_width (string, number):
-        Sets the minimum width for the component.
       elevation (string, number):
         Designates an elevation applied to the component between 0 and
         24. You can find more information on the [elevation page](/styles/elevation).
@@ -13765,14 +13443,29 @@ class VRangeSlider(HtmlElement):
         border radius classes on the [Border Radius page](/styles/border-radius).
       tile (boolean):
         Removes any applied **border-radius** from the component.
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
-      model_value ((string, number)[]):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
+      base_color (string):
+        Sets the color of the input when it is not focused.
+      prepend_icon (enum):
+        Prepends an icon to the component, uses the same syntax as `v-icon`.
+
+        Enum values: [
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
+        ]
+      append_icon (enum):
+        Creates a [v-icon](/api/v-icon/) component after default content
+        in the **append** slot.
+
+        Enum values: [
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
+        ]
+      readonly (boolean):
+        Puts input in readonly state.
+      ripple (boolean):
+        Applies the [v-ripple](/directives/ripple) directive.
+      max_width (string, number):
+        Sets the maximum width for the component.
+      min_width (string, number):
+        Sets the minimum width for the component.
       direction ('horizontal', 'vertical'):
         Changes the direction of the input.
       messages (string, string[]):
@@ -13798,17 +13491,12 @@ class VRangeSlider(HtmlElement):
         the **rules** prop. This field will not trigger validation.
       max_errors (string, number):
         Control the maximum number of shown errors from validation.
-      rules (enum):
+      rules (js_fn):
         Accepts a mixed array of types `function`, `boolean` and `string`.
         Functions pass an input value as an argument and must return
         either `true` / `false` or a `string` containing an error message.
         The input field will enter an error state if a function returns
         (or any value in the array contains) `false` or is a `string`.
-
-        Enum values: [
-          (, string, boolean, PromiseLike<ValidationResult>, js_fn, false,
-          true), js_fn, [string, any, string])[]
-        ]
       validate_on (enum):
         Change what type of event triggers validation to run.
 
@@ -13880,19 +13568,19 @@ class VRangeSlider(HtmlElement):
             "width",
             "id",
             "theme",
+            ("model_value", "modelValue"),
+            "color",
+            "density",
+            "elevation",
+            "rounded",
+            "tile",
             ("base_color", "baseColor"),
             ("prepend_icon", "prependIcon"),
             ("append_icon", "appendIcon"),
             "readonly",
             "ripple",
-            "density",
             ("max_width", "maxWidth"),
             ("min_width", "minWidth"),
-            "elevation",
-            "rounded",
-            "tile",
-            "color",
-            ("model_value", "modelValue"),
             "direction",
             "messages",
             ("center_affix", "centerAffix"),
@@ -13966,8 +13654,6 @@ class VRating(HtmlElement):
         Removes all hover effects and pointer events.
       clearable (boolean):
         Allows for the component to be cleared by clicking on the current value.
-      hover (boolean):
-        Provides visual feedback when hovering over icons.
       ripple (boolean):
         Applies the [v-ripple](/directives/ripple) directive.
       item_aria_label (string):
@@ -13976,16 +13662,18 @@ class VRating(HtmlElement):
         The icon displayed when empty.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       full_icon (enum):
         The icon displayed when full.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       half_increments (boolean):
         Allows the selection of half increments.
+      hover (boolean):
+        Provides visual feedback when hovering over icons.
       item_label_position (string):
         Position of item labels. Accepts 'top' and 'bottom'.
       item_labels (string[]):
@@ -14009,12 +13697,12 @@ class VRating(HtmlElement):
             ("active_color", "activeColor"),
             "readonly",
             "clearable",
-            "hover",
             "ripple",
             ("item_aria_label", "itemAriaLabel"),
             ("empty_icon", "emptyIcon"),
             ("full_icon", "fullIcon"),
             ("half_increments", "halfIncrements"),
+            "hover",
             ("item_label_position", "itemLabelPosition"),
             ("item_labels", "itemLabels"),
         ]
@@ -14075,7 +13763,7 @@ class VRow(HtmlElement):
     Args:
       tag (string, js_fn, FunctionalComponent):
         Specify a custom tag used on the root element.
-      align ('end', 'start', 'center', 'baseline', 'stretch'):
+      align ('start', 'end', 'center', 'baseline', 'stretch'):
         Applies the [align-items](https://developer.mozilla.org/en-US/docs/Web/CSS/align-items)
         css property. Available options are: **start**, **center**, **end**,
         **baseline** and **stretch**.
@@ -14083,74 +13771,74 @@ class VRow(HtmlElement):
         Reduces the gutter between `v-col`s.
       no_gutters (boolean):
         Removes the gutter between `v-col`s.
-      align_sm ('end', 'start', 'center', 'baseline', 'stretch'):
+      align_sm ('start', 'end', 'center', 'baseline', 'stretch'):
         Changes the **align-items** property on small and greater breakpoints.
-      align_md ('end', 'start', 'center', 'baseline', 'stretch'):
+      align_md ('start', 'end', 'center', 'baseline', 'stretch'):
         Changes the **align-items** property on medium and greater breakpoints.
-      align_lg ('end', 'start', 'center', 'baseline', 'stretch'):
+      align_lg ('start', 'end', 'center', 'baseline', 'stretch'):
         Changes the **align-items** property on large and greater breakpoints.
-      align_xl ('end', 'start', 'center', 'baseline', 'stretch'):
+      align_xl ('start', 'end', 'center', 'baseline', 'stretch'):
         Changes the **align-items** property on extra large and greater breakpoints.
-      align_xxl ('end', 'start', 'center', 'baseline', 'stretch'):
+      align_xxl ('start', 'end', 'center', 'baseline', 'stretch'):
         Changes the **align-items** property on extra extra large and
         greater breakpoints.
       justify_sm (enum):
         Changes the **justify-content** property on small and greater breakpoints.
 
         Enum values: [
-          'end', 'start', 'center', 'space-between', 'space-around', 'space-evenly'
+          'start', 'end', 'center', 'space-between', 'space-around', 'space-evenly'
         ]
       justify_md (enum):
         Changes the **justify-content** property on medium and greater breakpoints.
 
         Enum values: [
-          'end', 'start', 'center', 'space-between', 'space-around', 'space-evenly'
+          'start', 'end', 'center', 'space-between', 'space-around', 'space-evenly'
         ]
       justify_lg (enum):
         Changes the **justify-content** property on large and greater breakpoints.
 
         Enum values: [
-          'end', 'start', 'center', 'space-between', 'space-around', 'space-evenly'
+          'start', 'end', 'center', 'space-between', 'space-around', 'space-evenly'
         ]
       justify_xl (enum):
         Changes the **justify-content** property on extra large and greater breakpoints.
 
         Enum values: [
-          'end', 'start', 'center', 'space-between', 'space-around', 'space-evenly'
+          'start', 'end', 'center', 'space-between', 'space-around', 'space-evenly'
         ]
       justify_xxl (enum):
         Changes the **justify-content** property on extra extra large
         and greater breakpoints.
 
         Enum values: [
-          'end', 'start', 'center', 'space-between', 'space-around', 'space-evenly'
+          'start', 'end', 'center', 'space-between', 'space-around', 'space-evenly'
         ]
       align_content_sm (enum):
         Changes the **align-content** property on small and greater breakpoints.
 
         Enum values: [
-          'end', 'start', 'center', 'stretch', 'space-between', 'space-around',
+          'start', 'end', 'center', 'stretch', 'space-between', 'space-around',
           'space-evenly'
         ]
       align_content_md (enum):
         Changes the **align-content** property on medium and greater breakpoints.
 
         Enum values: [
-          'end', 'start', 'center', 'stretch', 'space-between', 'space-around',
+          'start', 'end', 'center', 'stretch', 'space-between', 'space-around',
           'space-evenly'
         ]
       align_content_lg (enum):
         Changes the **align-content** property on large and greater breakpoints.
 
         Enum values: [
-          'end', 'start', 'center', 'stretch', 'space-between', 'space-around',
+          'start', 'end', 'center', 'stretch', 'space-between', 'space-around',
           'space-evenly'
         ]
       align_content_xl (enum):
         Changes the **align-content** property on extra large and greater breakpoints.
 
         Enum values: [
-          'end', 'start', 'center', 'stretch', 'space-between', 'space-around',
+          'start', 'end', 'center', 'stretch', 'space-between', 'space-around',
           'space-evenly'
         ]
       align_content_xxl (enum):
@@ -14158,7 +13846,7 @@ class VRow(HtmlElement):
         greater breakpoints.
 
         Enum values: [
-          'end', 'start', 'center', 'stretch', 'space-between', 'space-around',
+          'start', 'end', 'center', 'stretch', 'space-between', 'space-around',
           'space-evenly'
         ]
       justify (enum):
@@ -14167,7 +13855,7 @@ class VRow(HtmlElement):
         **space-between** and **space-around**.
 
         Enum values: [
-          'end', 'start', 'center', 'stretch', 'space-between', 'space-around',
+          'start', 'end', 'center', 'stretch', 'space-between', 'space-around',
           'space-evenly'
         ]
       align_content (enum):
@@ -14176,7 +13864,7 @@ class VRow(HtmlElement):
         **space-between**, **space-around** and **stretch**.
 
         Enum values: [
-          'end', 'start', 'center', 'stretch', 'space-between', 'space-around',
+          'start', 'end', 'center', 'stretch', 'space-between', 'space-around',
           'space-evenly'
         ]
     """
@@ -14215,18 +13903,18 @@ class VScaleTransition(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-scale-transition>`_.
 
     Args:
+      disabled (boolean):
+        Removes the ability to click or target the component.
       mode (string):
         Sets the transition mode (does not apply to transition-group).
         You can find more information on the Vue documentation [for transition
         modes](https://vuejs.org/api/built-in-components.html#transition).
-      disabled (boolean):
-        Removes the ability to click or target the component.
-      group (boolean):
-        Creates a `transition-group` component. You can find more information
-        in the [vue docs](https://vuejs.org/api/built-in-components.html#transitiongroup).
       origin (string):
         Sets the transition origin on the element. You can find more
         information on the MDN documentation [for transition origin](https://developer.mozilla.org/en-US/docs/Web/CSS/transform-origin).
+      group (boolean):
+        Creates a `transition-group` component. You can find more information
+        in the [vue docs](https://vuejs.org/api/built-in-components.html#transitiongroup).
       hide_on_leave (boolean):
         Hides the leaving element (no exit animation).
       leave_absolute (boolean):
@@ -14236,10 +13924,10 @@ class VScaleTransition(HtmlElement):
     def __init__(self, children=None, **kwargs):
         super().__init__("VScaleTransition", children, **kwargs)
         self._attr_names += [
-            "mode",
             "disabled",
-            "group",
+            "mode",
             "origin",
+            "group",
             ("hide_on_leave", "hideOnLeave"),
             ("leave_absolute", "leaveAbsolute"),
         ]
@@ -14458,6 +14146,8 @@ class VSelect(HtmlElement):
         The role attribute applied to the input.
       autofocus (boolean):
         Enables autofocus.
+      details (boolean):
+        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VField.json))
       label (string):
         Sets the text of the [v-label](/api/v-label/) or [v-field-label](/api/v-field-label/)
         component.
@@ -14466,6 +14156,10 @@ class VSelect(HtmlElement):
       closable_chips (boolean):
         Enables the [closable](/api/v-chip/#props-closable) prop on all
         [v-chip](/components/chips/) components.
+      close_text (string):
+        Text set to the inputs `aria-label` and `title` when input menu is closed.
+      open_text (string):
+        Text set to the inputs **aria-label** and **title** when input menu is open.
       eager (boolean):
         Forces the component's content to render when it mounts. This
         is useful if you have content that will not be rendered in the
@@ -14495,15 +14189,15 @@ class VSelect(HtmlElement):
         a **props** property containing any [VListItem props](/api/v-list-item/#props).
         Keys to use for these can be changed with the **item-title**,
         **item-value**, and **item-props** props.
-      item_title (SelectItemKey):
+      item_title (SelectItemKey<any>):
         Property on supplied `items` that contains its title.
-      item_value (SelectItemKey):
+      item_value (SelectItemKey<any>):
         Set property of **items**'s value - **must be primitive**. Dot
         notation is supported. **Note:** This is currently not supported
         with `v-combobox` [GitHub Issue](https://github.com/vuetifyjs/vuetify/issues/5479).
       item_children (SelectItemKey):
         This property currently has **no effect**.
-      item_props (SelectItemKey):
+      item_props (SelectItemKey<any>):
         Props object that will be applied to each item component. `true`
         will treat the original object as raw props and pass it directly
         to the component.
@@ -14512,7 +14206,7 @@ class VSelect(HtmlElement):
       return_object (boolean):
         Changes the selection behavior to return the object directly
         rather than the value specified with **item-value**.
-      value_comparator (((a: any, b: any, recursionCache: { delete: (key: WeakKey) => boolean; get: (key: WeakKey) => any; has: (key: WeakKey) => boolean; set: (key: WeakKey, value: any) => WeakMap<WeakKey, any>; __@toStringTag@3888: string }) => boolean)):
+      value_comparator ((a: any, b: any) => boolean):
         Apply a custom comparison algorithm to compare **model-value**
         and values contains in the **items** prop.
       menu (boolean):
@@ -14521,7 +14215,7 @@ class VSelect(HtmlElement):
         Sets the the spin icon.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       menu_props (unknown):
         Pass props through to the `v-menu` component. Accepts an object
@@ -14544,10 +14238,6 @@ class VSelect(HtmlElement):
         Sets color of selected items.
       no_auto_scroll (boolean):
         Prevents the select menu to scroll to the selected item automatically.
-      close_text (string):
-        Text set to the inputs `aria-label` and `title` when input menu is closed.
-      open_text (string):
-        Text set to the inputs **aria-label** and **title** when input menu is open.
       counter (string, number, boolean):
         Creates counter for input length; if no number is specified,
         it defaults to 25. Does not apply any validation.
@@ -14562,7 +14252,7 @@ class VSelect(HtmlElement):
         in the **append** slot.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       center_affix (boolean):
         Vertically align **appendInner**, **prependInner**, **clearIcon**
@@ -14577,7 +14267,7 @@ class VSelect(HtmlElement):
         same syntax as `v-icon`.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       hide_spin_buttons (boolean):
         Hides spin buttons on the input when type is set to `number`.
@@ -14598,17 +14288,12 @@ class VSelect(HtmlElement):
         Control the maximum number of shown errors from validation.
       readonly (boolean):
         Puts input in readonly state.
-      rules (enum):
+      rules (js_fn):
         Accepts a mixed array of types `function`, `boolean` and `string`.
         Functions pass an input value as an argument and must return
         either `true` / `false` or a `string` containing an error message.
         The input field will enter an error state if a function returns
         (or any value in the array contains) `false` or is a `string`.
-
-        Enum values: [
-          (, string, boolean, PromiseLike<ValidationResult>, js_fn, false,
-          true), js_fn, [string, any, string])[]
-        ]
       validate_on (enum):
         Change what type of event triggers validation to run.
 
@@ -14631,7 +14316,7 @@ class VSelect(HtmlElement):
         The icon used when the **clearable** prop is set to true.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       active (boolean):
         Controls the **active** state of the item. This is typically
@@ -14643,7 +14328,7 @@ class VSelect(HtmlElement):
         Creates a [v-icon](/api/v-icon/) component in the **prepend-inner** slot.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       single_line (boolean):
         Label does not move on focus/dirty.
@@ -14703,9 +14388,12 @@ class VSelect(HtmlElement):
             "prefix",
             "role",
             "autofocus",
+            "details",
             "label",
             "chips",
             ("closable_chips", "closableChips"),
+            ("close_text", "closeText"),
+            ("open_text", "openText"),
             "eager",
             ("hide_no_data", "hideNoData"),
             ("hide_selected", "hideSelected"),
@@ -14728,8 +14416,6 @@ class VSelect(HtmlElement):
             ("open_on_clear", "openOnClear"),
             ("item_color", "itemColor"),
             ("no_auto_scroll", "noAutoScroll"),
-            ("close_text", "closeText"),
-            ("open_text", "openText"),
             "counter",
             ("persistent_placeholder", "persistentPlaceholder"),
             ("persistent_counter", "persistentCounter"),
@@ -14799,24 +14485,24 @@ class VSelectionControl(HtmlElement):
         Sets the DOM id on the component.
       theme (string):
         Specify a theme for this component and all of its children.
+      model_value (unknown):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
+      density ('default', 'comfortable', 'compact'):
+        Adjusts the vertical height used by the component.
       base_color (string):
         Sets the color of the input when it is not focused.
       readonly (boolean):
         Puts input in readonly state.
       ripple (boolean, { class: string; keys: string[] }):
         Applies the [v-ripple](/directives/ripple) directive.
-      density ('default', 'comfortable', 'compact'):
-        Adjusts the vertical height used by the component.
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
       inline (boolean):
         Puts children inputs into a row.
-      model_value (unknown):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
       true_value (any):
         Sets value for truthy state.
       false_value (any):
@@ -14827,15 +14513,15 @@ class VSelectionControl(HtmlElement):
         The icon used when inactive.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       true_icon (enum):
         The icon used when active.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
-      value_comparator (((a: any, b: any, recursionCache: { delete: (key: WeakKey) => boolean; get: (key: WeakKey) => any; has: (key: WeakKey) => boolean; set: (key: WeakKey, value: any) => WeakMap<WeakKey, any>; __@toStringTag@3729: string }) => boolean)):
+      value_comparator ((a: any, b: any) => boolean):
         Apply a custom comparison algorithm to compare **model-value**
         and values contains in the **items** prop.
       update_modelValue (event):
@@ -14854,13 +14540,13 @@ class VSelectionControl(HtmlElement):
             "value",
             "id",
             "theme",
+            ("model_value", "modelValue"),
+            "color",
+            "density",
             ("base_color", "baseColor"),
             "readonly",
             "ripple",
-            "density",
-            "color",
             "inline",
-            ("model_value", "modelValue"),
             ("true_value", "trueValue"),
             ("false_value", "falseValue"),
             ("defaults_target", "defaultsTarget"),
@@ -14893,37 +14579,37 @@ class VSelectionControlGroup(HtmlElement):
         Sets the DOM id on the component.
       theme (string):
         Specify a theme for this component and all of its children.
-      readonly (boolean):
-        Puts input in readonly state.
-      ripple (boolean, { class: string; keys: string[] }):
-        Applies the [v-ripple](/directives/ripple) directive.
-      density ('default', 'comfortable', 'compact'):
-        Adjusts the vertical height used by the component.
+      model_value (unknown):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
       color (string):
         Applies specified color to the control - supports utility colors
         (for example `success` or `purple`) or css color (`#033` or `rgba(255,
         0, 0, 0.5)`). Find a list of built-in classes on the [colors
         page](/styles/colors#material-colors).
+      density ('default', 'comfortable', 'compact'):
+        Adjusts the vertical height used by the component.
+      readonly (boolean):
+        Puts input in readonly state.
+      ripple (boolean, { class: string; keys: string[] }):
+        Applies the [v-ripple](/directives/ripple) directive.
       inline (boolean):
         Puts children inputs into a row.
-      model_value (unknown):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
       defaults_target (string):
         The target component to provide defaults values for.
       false_icon (enum):
         The icon used when inactive.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       true_icon (enum):
         The icon used when active.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
-      value_comparator (((a: any, b: any, recursionCache: { delete: (key: WeakKey) => boolean; get: (key: WeakKey) => any; has: (key: WeakKey) => boolean; set: (key: WeakKey, value: any) => WeakMap<WeakKey, any>; __@toStringTag@3729: string }) => boolean)):
+      value_comparator ((a: any, b: any) => boolean):
         Apply a custom comparison algorithm to compare **model-value**
         and values contains in the **items** prop.
       update_modelValue (event):
@@ -14940,12 +14626,12 @@ class VSelectionControlGroup(HtmlElement):
             "multiple",
             "id",
             "theme",
+            ("model_value", "modelValue"),
+            "color",
+            "density",
             "readonly",
             "ripple",
-            "density",
-            "color",
             "inline",
-            ("model_value", "modelValue"),
             ("defaults_target", "defaultsTarget"),
             ("false_icon", "falseIcon"),
             ("true_icon", "trueIcon"),
@@ -14970,11 +14656,29 @@ class VSheet(HtmlElement):
         Sets the width for the component.
       theme (string):
         Specify a theme for this component and all of its children.
+      location (Anchor):
+        Specifies the component's location. Can combine by using a space
+        separated string.
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
       border (string, number, boolean):
         Applies utility border classes to the component. To use it, you
         need to omit the `border-` prefix, (for example use `border-sm`
         as `border="sm"`).  Find a list of the built-in border classes
         on the [borders page](/styles/borders).
+      elevation (string, number):
+        Designates an elevation applied to the component between 0 and
+        24. You can find more information on the [elevation page](/styles/elevation).
+      rounded (string, number, boolean):
+        Designates the **border-radius** applied to the component. This
+        can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
+        **circle**, and **shaped**. Find more information on available
+        border radius classes on the [Border Radius page](/styles/border-radius).
+      tile (boolean):
+        Removes any applied **border-radius** from the component.
       max_height (string, number):
         Sets the maximum height for the component.
       max_width (string, number):
@@ -14983,26 +14687,8 @@ class VSheet(HtmlElement):
         Sets the minimum height for the component.
       min_width (string, number):
         Sets the minimum width for the component.
-      elevation (string, number):
-        Designates an elevation applied to the component between 0 and
-        24. You can find more information on the [elevation page](/styles/elevation).
-      location (Anchor):
-        Specifies the component's location. Can combine by using a space
-        separated string.
-      position ('fixed', 'relative', 'static', 'absolute', 'sticky'):
+      position ('fixed', 'relative', 'absolute', 'static', 'sticky'):
         Sets the position for the component.
-      rounded (string, number, boolean):
-        Designates the **border-radius** applied to the component. This
-        can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
-        **circle**, and **shaped**. Find more information on available
-        border radius classes on the [Border Radius page](/styles/border-radius).
-      tile (boolean):
-        Removes any applied **border-radius** from the component.
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
     """
 
     def __init__(self, children=None, **kwargs):
@@ -15012,17 +14698,17 @@ class VSheet(HtmlElement):
             "height",
             "width",
             "theme",
+            "location",
+            "color",
             "border",
+            "elevation",
+            "rounded",
+            "tile",
             ("max_height", "maxHeight"),
             ("max_width", "maxWidth"),
             ("min_height", "minHeight"),
             ("min_width", "minWidth"),
-            "elevation",
-            "location",
             "position",
-            "rounded",
-            "tile",
-            "color",
         ]
         self._event_names += []
 
@@ -15043,21 +14729,24 @@ class VSkeletonLoader(HtmlElement):
         pre-defined options.
 
         Enum values: [
-          (string & {}), 'article', 'button', 'table', 'text', 'image',
+          (string & {}), 'article', 'button', 'table', 'image', 'text',
           'actions', 'avatar', 'divider', 'subtitle', 'chip', 'heading',
           'sentences', 'paragraph', 'ossein', 'card', 'card-avatar', 'date-picker',
           'date-picker-options', 'date-picker-days', 'list-item', 'list-item-avatar',
           'list-item-two-line', 'list-item-avatar-two-line', 'list-item-three-line',
           'list-item-avatar-three-line', 'table-heading', 'table-thead',
           'table-tbody', 'table-row-divider', 'table-row', 'table-tfoot',
-          (, (string & {}), 'article', 'button', 'table', 'text', 'image',
-          'actions', 'avatar', 'divider', 'subtitle', 'chip', 'heading',
-          'sentences', 'paragraph', 'ossein', 'card', 'card-avatar', 'date-picker',
-          'date-picker-options', 'date-picker-days', 'list-item', 'list-item-avatar',
-          'list-item-two-line', 'list-item-avatar-two-line', 'list-item-three-line',
-          'list-item-avatar-three-line', 'table-heading', 'table-thead',
-          'table-tbody', 'table-row-divider', 'table-row', 'table-tfoot'
-             )[]
+          (      , (string & {})      , 'article'      , 'button'
+          , 'table'      , 'image'      , 'text'      , 'actions'
+          , 'avatar'      , 'divider'      , 'subtitle'      , 'chip'
+              , 'heading'      , 'sentences'      , 'paragraph'      ,
+          'ossein'      , 'card'      , 'card-avatar'      , 'date-picker'
+               , 'date-picker-options'      , 'date-picker-days'      ,
+          'list-item'      , 'list-item-avatar'      , 'list-item-two-line'
+               , 'list-item-avatar-two-line'      , 'list-item-three-line'
+               , 'list-item-avatar-three-line'      , 'table-heading'
+              , 'table-thead'      , 'table-tbody'      , 'table-row-divider'
+               , 'table-row'      , 'table-tfoot'    )[]
         ]
       height (string, number):
         Sets the height for the component.
@@ -15065,6 +14754,14 @@ class VSkeletonLoader(HtmlElement):
         Sets the width for the component.
       theme (string):
         Specify a theme for this component and all of its children.
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
+      elevation (string, number):
+        Designates an elevation applied to the component between 0 and
+        24. You can find more information on the [elevation page](/styles/elevation).
       max_height (string, number):
         Sets the maximum height for the component.
       max_width (string, number):
@@ -15073,22 +14770,14 @@ class VSkeletonLoader(HtmlElement):
         Sets the minimum height for the component.
       min_width (string, number):
         Sets the minimum width for the component.
-      elevation (string, number):
-        Designates an elevation applied to the component between 0 and
-        24. You can find more information on the [elevation page](/styles/elevation).
       loading (boolean):
         Applies a loading animation with a on-hover loading cursor. A
         value of **false** will only work when there is content in the
         `default` slot.
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
-      boilerplate (boolean):
-        Remove the loading animation from the skeleton.
       loading_text (string):
         aria-label for the element in a loading state.
+      boilerplate (boolean):
+        Remove the loading animation from the skeleton.
     """
 
     def __init__(self, children=None, **kwargs):
@@ -15098,15 +14787,15 @@ class VSkeletonLoader(HtmlElement):
             "height",
             "width",
             "theme",
+            "color",
+            "elevation",
             ("max_height", "maxHeight"),
             ("max_width", "maxWidth"),
             ("min_height", "minHeight"),
             ("min_width", "minWidth"),
-            "elevation",
             "loading",
-            "color",
-            "boilerplate",
             ("loading_text", "loadingText"),
+            "boilerplate",
         ]
         self._event_names += []
 
@@ -15129,11 +14818,11 @@ class VSlideGroup(HtmlElement):
         Sets a maximum number of selections that can be made.
       multiple (boolean):
         Allows one to select multiple items.
-      selected_class (string):
-        Configure the active CSS class applied when an item is selected.
       model_value (unknown):
         The v-model value of the component. If component supports the
         **multiple** prop, this defaults to an empty array.
+      selected_class (string):
+        Configure the active CSS class applied when an item is selected.
       mobile (boolean):
         Determines the display mode of the component. If true, the component
         will be displayed in mobile mode. If false, the component will
@@ -15151,13 +14840,13 @@ class VSlideGroup(HtmlElement):
         The appended slot when arrows are shown.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       prev_icon (enum):
         The prepended slot when arrows are shown.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       show_arrows (string, boolean):
         Change when the overflow arrow indicators are shown. By **default**,
@@ -15167,13 +14856,11 @@ class VSlideGroup(HtmlElement):
         to show on Mobile if the container overflowing. A value of `desktop`
         *always* displays arrows on Desktop while a value of `mobile`
         always displays arrows on Mobile. A value of `always` always
-        displays arrows on Desktop *and* Mobile. Use **never** to turn
-        arrows off. Find more information on how to customize breakpoint
-        thresholds on the [breakpoints page](/customizing/breakpoints).
+        displays arrows on Desktop *and* Mobile. Find more information
+        on how to customize breakpoint thresholds on the [breakpoints
+        page](/customizing/breakpoints).
       center_active (boolean):
         Forces the selected component to be centered.
-      scroll_to_active (boolean):
-        Keeps the last active element visible when resizing the scrollable container.
       update_modelValue (event):
         Event that is emitted when the component's model changes.
     """
@@ -15186,8 +14873,8 @@ class VSlideGroup(HtmlElement):
             "disabled",
             "max",
             "multiple",
-            ("selected_class", "selectedClass"),
             ("model_value", "modelValue"),
+            ("selected_class", "selectedClass"),
             "mobile",
             ("mobile_breakpoint", "mobileBreakpoint"),
             "mandatory",
@@ -15197,7 +14884,6 @@ class VSlideGroup(HtmlElement):
             ("prev_icon", "prevIcon"),
             ("show_arrows", "showArrows"),
             ("center_active", "centerActive"),
-            ("scroll_to_active", "scrollToActive"),
         ]
         self._event_names += [
             ("update_modelValue", "update:modelValue"),
@@ -15410,31 +15096,16 @@ class VSlider(HtmlElement):
         Sets the DOM id on the component.
       theme (string):
         Specify a theme for this component and all of its children.
-      base_color (string):
-        Sets the color of the input when it is not focused.
-      prepend_icon (enum):
-        Prepends an icon to the component, uses the same syntax as `v-icon`.
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
-      append_icon (enum):
-        Creates a [v-icon](/api/v-icon/) component after default content
-        in the **append** slot.
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
-      readonly (boolean):
-        Puts input in readonly state.
-      ripple (boolean):
-        Applies the [v-ripple](/directives/ripple) directive.
+      model_value (string, number):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
       density ('default', 'comfortable', 'compact'):
         Adjusts the vertical height used by the component.
-      max_width (string, number):
-        Sets the maximum width for the component.
-      min_width (string, number):
-        Sets the minimum width for the component.
       elevation (string, number):
         Designates an elevation applied to the component between 0 and
         24. You can find more information on the [elevation page](/styles/elevation).
@@ -15445,14 +15116,29 @@ class VSlider(HtmlElement):
         border radius classes on the [Border Radius page](/styles/border-radius).
       tile (boolean):
         Removes any applied **border-radius** from the component.
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
-      model_value (string, number):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
+      base_color (string):
+        Sets the color of the input when it is not focused.
+      prepend_icon (enum):
+        Prepends an icon to the component, uses the same syntax as `v-icon`.
+
+        Enum values: [
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
+        ]
+      append_icon (enum):
+        Creates a [v-icon](/api/v-icon/) component after default content
+        in the **append** slot.
+
+        Enum values: [
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
+        ]
+      readonly (boolean):
+        Puts input in readonly state.
+      ripple (boolean):
+        Applies the [v-ripple](/directives/ripple) directive.
+      max_width (string, number):
+        Sets the maximum width for the component.
+      min_width (string, number):
+        Sets the minimum width for the component.
       direction ('horizontal', 'vertical'):
         Changes the direction of the input.
       messages (string, string[]):
@@ -15478,17 +15164,12 @@ class VSlider(HtmlElement):
         the **rules** prop. This field will not trigger validation.
       max_errors (string, number):
         Control the maximum number of shown errors from validation.
-      rules (enum):
+      rules (js_fn):
         Accepts a mixed array of types `function`, `boolean` and `string`.
         Functions pass an input value as an argument and must return
         either `true` / `false` or a `string` containing an error message.
         The input field will enter an error state if a function returns
         (or any value in the array contains) `false` or is a `string`.
-
-        Enum values: [
-          (, string, boolean, PromiseLike<ValidationResult>, js_fn, false,
-          true), js_fn, [string, any, string])[]
-        ]
       validate_on (enum):
         Change what type of event triggers validation to run.
 
@@ -15558,19 +15239,19 @@ class VSlider(HtmlElement):
             "width",
             "id",
             "theme",
+            ("model_value", "modelValue"),
+            "color",
+            "density",
+            "elevation",
+            "rounded",
+            "tile",
             ("base_color", "baseColor"),
             ("prepend_icon", "prependIcon"),
             ("append_icon", "appendIcon"),
             "readonly",
             "ripple",
-            "density",
             ("max_width", "maxWidth"),
             ("min_width", "minWidth"),
-            "elevation",
-            "rounded",
-            "tile",
-            "color",
-            ("model_value", "modelValue"),
             "direction",
             "messages",
             ("center_affix", "centerAffix"),
@@ -15621,6 +15302,27 @@ class VSnackbar(HtmlElement):
         Sets the width for the component.
       theme (string):
         Specify a theme for this component and all of its children.
+      model_value (boolean):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
+      location (Anchor):
+        Specifies the anchor point for positioning the component, using
+        directional cues to align it either horizontally, vertically,
+        or both..
+      absolute (boolean):
+        Applies **position: absolute** to the content element.
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
+      rounded (string, number, boolean):
+        Designates the **border-radius** applied to the component. This
+        can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
+        **circle**, and **shaped**. Find more information on available
+        border radius classes on the [Border Radius page](/styles/border-radius).
+      tile (boolean):
+        Removes any applied **border-radius** from the component.
       text (string):
         Specify content text for the component.
       max_height (string, number):
@@ -15631,31 +15333,10 @@ class VSnackbar(HtmlElement):
         Sets the minimum height for the component.
       min_width (string, number):
         Sets the minimum width for the component.
-      location (Anchor):
-        Specifies the anchor point for positioning the component, using
-        directional cues to align it either horizontally, vertically,
-        or both..
-      position ('fixed', 'relative', 'static', 'absolute', 'sticky'):
+      position ('fixed', 'relative', 'absolute', 'static', 'sticky'):
         Sets the position for the component.
-      absolute (boolean):
-        Applies **position: absolute** to the content element.
-      rounded (string, number, boolean):
-        Designates the **border-radius** applied to the component. This
-        can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
-        **circle**, and **shaped**. Find more information on available
-        border radius classes on the [Border Radius page](/styles/border-radius).
-      tile (boolean):
-        Removes any applied **border-radius** from the component.
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
       variant ('flat', 'text', 'elevated', 'tonal', 'outlined', 'plain'):
         Applies a distinct style to the component.
-      model_value (boolean):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
       transition (enum):
         Sets the component transition. Can be one of the [built in](/styles/transitions/)
         or custom transition.
@@ -15731,7 +15412,7 @@ class VSnackbar(HtmlElement):
       vertical (boolean):
         Stacks snackbar content on top of the actions (button).
       multi_line (boolean):
-        Deprecated, use `min-height` instead. Increases minimum height.
+        Gives the snackbar a larger minimum height.
       timer (string, boolean):
         Display a progress bar that counts down until the snackbar closes.
         Pass a string to set a custom color, otherwise uses `info`.
@@ -15751,19 +15432,19 @@ class VSnackbar(HtmlElement):
             "height",
             "width",
             "theme",
+            ("model_value", "modelValue"),
+            "location",
+            "absolute",
+            "color",
+            "rounded",
+            "tile",
             "text",
             ("max_height", "maxHeight"),
             ("max_width", "maxWidth"),
             ("min_height", "minHeight"),
             ("min_width", "minWidth"),
-            "location",
             "position",
-            "absolute",
-            "rounded",
-            "tile",
-            "color",
             "variant",
-            ("model_value", "modelValue"),
             "transition",
             "activator",
             ("close_on_back", "closeOnBack"),
@@ -15809,6 +15490,27 @@ class VSnackbarQueue(HtmlElement):
         Sets the width for the component.
       theme (string):
         Specify a theme for this component and all of its children.
+      model_value (Anchor):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
+      location (Anchor):
+        Specifies the anchor point for positioning the component, using
+        directional cues to align it either horizontally, vertically,
+        or both..
+      absolute (boolean):
+        Applies **position: absolute** to the content element.
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
+      rounded (string, number, boolean):
+        Designates the **border-radius** applied to the component. This
+        can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
+        **circle**, and **shaped**. Find more information on available
+        border radius classes on the [Border Radius page](/styles/border-radius).
+      tile (boolean):
+        Removes any applied **border-radius** from the component.
       text (string):
         Specify content text for the component.
       max_height (string, number):
@@ -15819,31 +15521,10 @@ class VSnackbarQueue(HtmlElement):
         Sets the minimum height for the component.
       min_width (string, number):
         Sets the minimum width for the component.
-      location (Anchor):
-        Specifies the anchor point for positioning the component, using
-        directional cues to align it either horizontally, vertically,
-        or both..
-      position ('fixed', 'relative', 'static', 'absolute', 'sticky'):
+      position ('fixed', 'relative', 'absolute', 'static', 'sticky'):
         Sets the position for the component.
-      absolute (boolean):
-        Applies **position: absolute** to the content element.
-      rounded (string, number, boolean):
-        Designates the **border-radius** applied to the component. This
-        can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
-        **circle**, and **shaped**. Find more information on available
-        border radius classes on the [Border Radius page](/styles/border-radius).
-      tile (boolean):
-        Removes any applied **border-radius** from the component.
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
       variant ('flat', 'text', 'elevated', 'tonal', 'outlined', 'plain'):
         Applies a distinct style to the component.
-      model_value (Anchor):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
       transition (enum):
         Sets the component transition. Can be one of the [built in](/styles/transitions/)
         or custom transition.
@@ -15920,10 +15601,8 @@ class VSnackbarQueue(HtmlElement):
         Stacks snackbar content on top of the actions (button).
       closable (string, boolean):
         Adds a dismiss button that closes the active snackbar.
-      close_text (string):
-        The text used in the close button when using the **closable** prop.
       multi_line (boolean):
-        Deprecated, use `min-height` instead. Increases minimum height.
+        Gives the snackbar a larger minimum height.
       timer (string, boolean):
         Display a progress bar that counts down until the snackbar closes.
         Pass a string to set a custom color, otherwise uses `info`.
@@ -15932,6 +15611,8 @@ class VSnackbarQueue(HtmlElement):
         hidden.  Use `-1` to keep open indefinitely (`0` in version <
         2.3 ). It is recommended for this number to be between `4000`
         and `10000`. Changes to this property will reset the timeout.
+      close_text (string):
+        The text used in the close button when using the **closable** prop.
       update_modelValue (event):
         Event that is emitted when the component's model changes.
     """
@@ -15943,19 +15624,19 @@ class VSnackbarQueue(HtmlElement):
             "height",
             "width",
             "theme",
+            ("model_value", "modelValue"),
+            "location",
+            "absolute",
+            "color",
+            "rounded",
+            "tile",
             "text",
             ("max_height", "maxHeight"),
             ("max_width", "maxWidth"),
             ("min_height", "minHeight"),
             ("min_width", "minWidth"),
-            "location",
             "position",
-            "absolute",
-            "rounded",
-            "tile",
-            "color",
             "variant",
-            ("model_value", "modelValue"),
             "transition",
             "activator",
             ("close_on_back", "closeOnBack"),
@@ -15979,10 +15660,10 @@ class VSnackbarQueue(HtmlElement):
             "attach",
             "vertical",
             "closable",
-            ("close_text", "closeText"),
             ("multi_line", "multiLine"),
             "timer",
             "timeout",
+            ("close_text", "closeText"),
         ]
         self._event_names += [
             ("update_modelValue", "update:modelValue"),
@@ -16020,7 +15701,7 @@ class VSparkline(HtmlElement):
         look and feel of your sparkline.
       height (string, number):
         Height of the SVG trendline or bars.
-      labels ((string, number, { value: number })[]):
+      labels ((string , number , { value: number })[]):
         An array of string labels that correspond to the same index as
         its data counterpart.
       max (string, number):
@@ -16031,14 +15712,14 @@ class VSparkline(HtmlElement):
         Width of the SVG trendline or bars.
       id (string):
         The id of the component.
+      model_value ((string , number , { value: number })[]):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
       color (string):
         Applies specified color to the control - supports utility colors
         (for example `success` or `purple`) or css color (`#033` or `rgba(255,
         0, 0, 0.5)`). Find a list of built-in classes on the [colors
         page](/styles/colors#material-colors).
-      model_value ((string, number, { value: number })[]):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
       gradient (string[]):
         An array of colors to use as a linear-gradient.
       item_value (string):
@@ -16077,8 +15758,8 @@ class VSparkline(HtmlElement):
             "min",
             "width",
             "id",
-            "color",
             ("model_value", "modelValue"),
+            "color",
             "gradient",
             ("item_value", "itemValue"),
             ("auto_line_width", "autoLineWidth"),
@@ -16111,6 +15792,13 @@ class VSpeedDial(HtmlElement):
         The unique identifier of the component.
       theme (string):
         Specify a theme for this component and all of its children.
+      model_value (boolean):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
+      location (Anchor):
+        Specifies the anchor point for positioning the component, using
+        directional cues to align it either horizontally, vertically,
+        or both..
       max_height (string, number):
         Sets the maximum height for the component.
       max_width (string, number):
@@ -16119,13 +15807,6 @@ class VSpeedDial(HtmlElement):
         Sets the minimum height for the component.
       min_width (string, number):
         Sets the minimum width for the component.
-      location (Anchor):
-        Specifies the anchor point for positioning the component, using
-        directional cues to align it either horizontally, vertically,
-        or both..
-      model_value (boolean):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
       transition (enum):
         Sets the component transition. Can be one of the [built in](/styles/transitions/)
         or custom transition.
@@ -16218,20 +15899,8 @@ class VSpeedDial(HtmlElement):
         from the target.
       stick_to_target (boolean):
         Enables the overlay content to go off-screen when scrolling.
-      viewport_margin (string, number):
-        Sets custom viewport margin for the overlay content
       scroll_strategy (ScrollStrategyFunction):
         Strategy used when the component is activate and user scrolls.
-      retain_focus (boolean):
-        Captures and keeps focus within the content element when using
-        **Tab** and **Shift**+**Tab**. Recommended to be `false` when
-        using external tools that require focus such as TinyMCE or vue-clipboard.
-      capture_focus (boolean):
-        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/focusTrap.json))
-      disable_initial_focus (boolean):
-        Deprecated, use `capture-focus` instead. Prevents automatic redirect
-        of first `focusin` event. Intended to use on permanently open
-        menus or VSpeedDial.
       attach (string, boolean, Element):
         Specifies which DOM element the overlay content should teleport
         to. Can be a direct element reference, querySelector string,
@@ -16239,6 +15908,9 @@ class VSpeedDial(HtmlElement):
       submenu (boolean):
         Opens with right arrow and closes on left instead of up/down.
         Implies `location="end"`. Directions are reversed for RTL.
+      disable_initial_focus (boolean):
+        Prevents automatic redirect of first `focusin` event. Intended
+        to use on permanently open menus or VSpeedDial.
       update_modelValue (event):
         Event that is emitted when the component's model changes.
     """
@@ -16251,12 +15923,12 @@ class VSpeedDial(HtmlElement):
             "width",
             "id",
             "theme",
+            ("model_value", "modelValue"),
+            "location",
             ("max_height", "maxHeight"),
             ("max_width", "maxWidth"),
             ("min_height", "minHeight"),
             ("min_width", "minWidth"),
-            "location",
-            ("model_value", "modelValue"),
             "transition",
             "activator",
             ("close_on_back", "closeOnBack"),
@@ -16281,13 +15953,10 @@ class VSpeedDial(HtmlElement):
             "origin",
             "offset",
             ("stick_to_target", "stickToTarget"),
-            ("viewport_margin", "viewportMargin"),
             ("scroll_strategy", "scrollStrategy"),
-            ("retain_focus", "retainFocus"),
-            ("capture_focus", "captureFocus"),
-            ("disable_initial_focus", "disableInitialFocus"),
             "attach",
             "submenu",
+            ("disable_initial_focus", "disableInitialFocus"),
         ]
         self._event_names += [
             ("update_modelValue", "update:modelValue"),
@@ -16316,14 +15985,35 @@ class VStepper(HtmlElement):
         Sets the width for the component.
       theme (string):
         Specify a theme for this component and all of its children.
-      items ((string, Record<string, any>)[]):
+      items ((string , Record<string, any>)[]):
         An array of strings or objects used for automatically generating
         children components.
+      model_value (any):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
+      location (Anchor):
+        Specifies the component's location. Can combine by using a space
+        separated string.
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
       border (string, number, boolean):
         Applies utility border classes to the component. To use it, you
         need to omit the `border-` prefix, (for example use `border-sm`
         as `border="sm"`).  Find a list of the built-in border classes
         on the [borders page](/styles/borders).
+      elevation (string, number):
+        Designates an elevation applied to the component between 0 and
+        24. You can find more information on the [elevation page](/styles/elevation).
+      rounded (string, number, boolean):
+        Designates the **border-radius** applied to the component. This
+        can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
+        **circle**, and **shaped**. Find more information on available
+        border radius classes on the [Border Radius page](/styles/border-radius).
+      tile (boolean):
+        Removes any applied **border-radius** from the component.
       max_height (string, number):
         Sets the maximum height for the component.
       max_width (string, number):
@@ -16332,31 +16022,10 @@ class VStepper(HtmlElement):
         Sets the minimum height for the component.
       min_width (string, number):
         Sets the minimum width for the component.
-      elevation (string, number):
-        Designates an elevation applied to the component between 0 and
-        24. You can find more information on the [elevation page](/styles/elevation).
       selected_class (string):
         Configure the active CSS class applied when an item is selected.
-      location (Anchor):
-        Specifies the component's location. Can combine by using a space
-        separated string.
-      position ('fixed', 'relative', 'static', 'absolute', 'sticky'):
+      position ('fixed', 'relative', 'absolute', 'static', 'sticky'):
         Sets the position for the component.
-      rounded (string, number, boolean):
-        Designates the **border-radius** applied to the component. This
-        can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
-        **circle**, and **shaped**. Find more information on available
-        border radius classes on the [Border Radius page](/styles/border-radius).
-      tile (boolean):
-        Removes any applied **border-radius** from the component.
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
-      model_value (any):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
       bg_color (string):
         Applies specified color to the control's background. Used on
         components that also support the **color** prop. - supports utility
@@ -16370,29 +16039,25 @@ class VStepper(HtmlElement):
         the component should be considered in mobile.
       mandatory (boolean, 'force'):
         Forces at least one item to always be selected (if available).
-      item_props (SelectItemKey):
-        Props object that will be applied to each item component. `true`
-        will treat the original object as raw props and pass it directly
-        to the component.
-      item_title (SelectItemKey):
-        Property on supplied `items` that contains its title.
-      item_value (SelectItemKey):
-        Property on supplied `items` that contains its value.
       hide_actions (boolean):
         Hide actions bar (prev and next buttons).
+      item_value (string):
+        Property on supplied `items` that contains its value.
+      item_title (string):
+        Property on supplied `items` that contains its title.
       alt_labels (boolean):
         Places the labels beneath the step.
       complete_icon (enum):
         Icon to display when step is marked as completed.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       edit_icon (enum):
         Icon to display when step is editable.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       editable (boolean):
         Marks step as editable.
@@ -16400,7 +16065,7 @@ class VStepper(HtmlElement):
         Icon to display when step has an error.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       non_linear (boolean):
         Allow user to jump to any step.
@@ -16424,27 +16089,26 @@ class VStepper(HtmlElement):
             "width",
             "theme",
             "items",
+            ("model_value", "modelValue"),
+            "location",
+            "color",
             "border",
+            "elevation",
+            "rounded",
+            "tile",
             ("max_height", "maxHeight"),
             ("max_width", "maxWidth"),
             ("min_height", "minHeight"),
             ("min_width", "minWidth"),
-            "elevation",
             ("selected_class", "selectedClass"),
-            "location",
             "position",
-            "rounded",
-            "tile",
-            "color",
-            ("model_value", "modelValue"),
             ("bg_color", "bgColor"),
             "mobile",
             ("mobile_breakpoint", "mobileBreakpoint"),
             "mandatory",
-            ("item_props", "itemProps"),
-            ("item_title", "itemTitle"),
-            ("item_value", "itemValue"),
             ("hide_actions", "hideActions"),
+            ("item_value", "itemValue"),
+            ("item_title", "itemTitle"),
             ("alt_labels", "altLabels"),
             ("complete_icon", "completeIcon"),
             ("edit_icon", "editIcon"),
@@ -16529,20 +16193,20 @@ class VStepperItem(HtmlElement):
       value (any):
         The value used when the component is selected in a group. If
         not provided, a unique ID will be used.
-      ripple (boolean, { class: string; keys: string[] }):
-        Applies the [v-ripple](/directives/ripple) directive.
-      selected_class (string):
-        Configure the active CSS class applied when an item is selected.
       color (string):
         Applies specified color to the control - supports utility colors
         (for example `success` or `purple`) or css color (`#033` or `rgba(255,
         0, 0, 0.5)`). Find a list of built-in classes on the [colors
         page](/styles/colors#material-colors).
+      ripple (boolean, { class: string; keys: string[] }):
+        Applies the [v-ripple](/directives/ripple) directive.
+      selected_class (string):
+        Configure the active CSS class applied when an item is selected.
       icon (enum):
         Apply a specific icon using the [v-icon](/components/icons/) component.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       subtitle (string):
         Specify a subtitle text for the component.
@@ -16556,13 +16220,13 @@ class VStepperItem(HtmlElement):
         Icon to display when step is marked as completed.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       edit_icon (enum):
         Icon to display when step is editable.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       editable (boolean):
         Marks step as editable.
@@ -16570,7 +16234,7 @@ class VStepperItem(HtmlElement):
         Icon to display when step has an error.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       complete (boolean):
         Marks step as complete.
@@ -16585,9 +16249,9 @@ class VStepperItem(HtmlElement):
             "title",
             "disabled",
             "value",
+            "color",
             "ripple",
             ("selected_class", "selectedClass"),
-            "color",
             "icon",
             "subtitle",
             "rules",
@@ -16620,18 +16284,20 @@ class VStepperVertical(HtmlElement):
         Allows one to select multiple items.
       theme (string):
         Specify a theme for this component and all of its children.
-      items ((string, Record<string, any>)[]):
+      items ((string , Record<string, any>)[]):
         An array of strings or objects used for automatically generating
         children components.
-      readonly (boolean):
-        Makes the entire expansion panel read only.
-      ripple (boolean, { class: string; keys: string[] }):
-        Applies the [v-ripple](/directives/ripple) directive.
+      model_value (unknown):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
       elevation (string, number):
         Designates an elevation applied to the component between 0 and
         24. You can find more information on the [elevation page](/styles/elevation).
-      selected_class (string):
-        Configure the active CSS class applied when an item is selected.
       rounded (string, number, boolean):
         Designates the **border-radius** applied to the component. This
         can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
@@ -16639,17 +16305,14 @@ class VStepperVertical(HtmlElement):
         border radius classes on the [Border Radius page](/styles/border-radius).
       tile (boolean):
         Removes the border-radius.
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
+      readonly (boolean):
+        Makes the entire expansion panel read only.
+      ripple (boolean, { class: string; keys: string[] }):
+        Applies the [v-ripple](/directives/ripple) directive.
+      selected_class (string):
+        Configure the active CSS class applied when an item is selected.
       variant ('default', 'inset', 'accordion', 'popout'):
         Applies a distinct style to the component.
-      model_value (unknown):
-        Controls expanded panel(s). Defaults to an empty array when using
-        **multiple** prop. It is recommended to set unique `value` prop
-        for the panels inside, otherwise index is used instead.
       bg_color (string):
         Applies specified color to the control's background. Used on
         components that also support the **color** prop. - supports utility
@@ -16667,43 +16330,37 @@ class VStepperVertical(HtmlElement):
         Forces the component's content to render when it mounts. This
         is useful if you have content that will not be rendered in the
         DOM that you want crawled for SEO.
-      item_props (SelectItemKey):
-        Props object that will be applied to each item component. `true`
-        will treat the original object as raw props and pass it directly
-        to the component.
-      expand_icon (enum):
-        Icon used when the expansion panel is in a expandable state.
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
+      hide_actions (boolean):
+        Hide actions bar (prev and next buttons).
+      item_value (string):
+        Property on supplied `items` that contains its value.
       collapse_icon (enum):
         Icon used when the expansion panel is in a collapsable state.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
-      item_title (SelectItemKey):
+      expand_icon (enum):
+        Icon used when the expansion panel is in a expandable state.
+
+        Enum values: [
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
+        ]
+      item_title (string):
         Property on supplied `items` that contains its title.
-      item_value (SelectItemKey):
-        Property on supplied `items` that contains its value.
-      hide_actions (boolean):
-        Hide actions bar (prev and next buttons).
-      focusable (boolean):
-        Makes the expansion-panel headers focusable.
       alt_labels (boolean):
         Places the labels beneath the step.
       complete_icon (enum):
         Icon to display when step is marked as completed.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       edit_icon (enum):
         Icon to display when step is editable.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       editable (boolean):
         Marks step as editable.
@@ -16711,7 +16368,7 @@ class VStepperVertical(HtmlElement):
         Icon to display when step has an error.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       non_linear (boolean):
         Allow user to jump to any step.
@@ -16719,6 +16376,8 @@ class VStepperVertical(HtmlElement):
         The text used for the Prev button.
       next_text (string):
         The text used for the Next button.
+      focusable (boolean):
+        Makes the expansion-panel headers focusable.
       update_modelValue (event):
         Event that is emitted when the component's model changes.
     """
@@ -16733,27 +16392,25 @@ class VStepperVertical(HtmlElement):
             "multiple",
             "theme",
             "items",
-            "readonly",
-            "ripple",
+            ("model_value", "modelValue"),
+            "color",
             "elevation",
-            ("selected_class", "selectedClass"),
             "rounded",
             "tile",
-            "color",
+            "readonly",
+            "ripple",
+            ("selected_class", "selectedClass"),
             "variant",
-            ("model_value", "modelValue"),
             ("bg_color", "bgColor"),
             "mobile",
             ("mobile_breakpoint", "mobileBreakpoint"),
             "mandatory",
             "eager",
-            ("item_props", "itemProps"),
-            ("expand_icon", "expandIcon"),
-            ("collapse_icon", "collapseIcon"),
-            ("item_title", "itemTitle"),
-            ("item_value", "itemValue"),
             ("hide_actions", "hideActions"),
-            "focusable",
+            ("item_value", "itemValue"),
+            ("collapse_icon", "collapseIcon"),
+            ("expand_icon", "expandIcon"),
+            ("item_title", "itemTitle"),
             ("alt_labels", "altLabels"),
             ("complete_icon", "completeIcon"),
             ("edit_icon", "editIcon"),
@@ -16762,6 +16419,7 @@ class VStepperVertical(HtmlElement):
             ("non_linear", "nonLinear"),
             ("prev_text", "prevText"),
             ("next_text", "nextText"),
+            "focusable",
         ]
         self._event_names += [
             ("update_modelValue", "update:modelValue"),
@@ -16825,6 +16483,21 @@ class VStepperVerticalItem(HtmlElement):
         Controls the opened/closed state of content.
       width (string, number):
         Sets the width for the component.
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
+      elevation (string, number):
+        Designates an elevation applied to the component between 0 and
+        24. You can find more information on the [elevation page](/styles/elevation).
+      rounded (string, number, boolean):
+        Designates the **border-radius** applied to the component. This
+        can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
+        **circle**, and **shaped**. Find more information on available
+        border radius classes on the [Border Radius page](/styles/border-radius).
+      tile (boolean):
+        Removes any applied **border-radius** from the component.
       readonly (boolean):
         Makes the expansion panel content read only.
       ripple (boolean, { class: string; keys: string[] }):
@@ -16839,30 +16512,15 @@ class VStepperVerticalItem(HtmlElement):
         Sets the minimum height for the component.
       min_width (string, number):
         Sets the minimum width for the component.
-      elevation (string, number):
-        Designates an elevation applied to the component between 0 and
-        24. You can find more information on the [elevation page](/styles/elevation).
       selected_class (string):
         Configure the active CSS class applied when an item is selected.
       static (boolean):
         Remove title size expansion when selected.
-      rounded (string, number, boolean):
-        Designates the **border-radius** applied to the component. This
-        can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
-        **circle**, and **shaped**. Find more information on available
-        border radius classes on the [Border Radius page](/styles/border-radius).
-      tile (boolean):
-        Removes any applied **border-radius** from the component.
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
       icon (enum):
         Apply a specific icon using the [v-icon](/components/icons/) component.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       bg_color (string):
         Applies specified color to the control's background. Used on
@@ -16882,33 +16540,31 @@ class VStepperVerticalItem(HtmlElement):
         either `true` / `false` or a `string` containing an error message.
         The input field will enter an error state if a function returns
         (or any value in the array contains) `false` or is a `string`.
-      expand_icon (enum):
-        Icon used when the expansion panel is in a expandable state.
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
+      hide_actions (boolean):
+        Hide the expand icon in the content title.
       collapse_icon (enum):
         Icon used when the expansion panel is in a collapsable state.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
-      hide_actions (boolean):
-        Hide the expand icon in the content title.
-      focusable (boolean):
-        Makes the expansion panel content focusable.
+      expand_icon (enum):
+        Icon used when the expansion panel is in a expandable state.
+
+        Enum values: [
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
+        ]
       complete_icon (enum):
         Icon to display when step is marked as completed.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       edit_icon (enum):
         Icon to display when step is editable.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       editable (boolean):
         Marks step as editable.
@@ -16916,10 +16572,12 @@ class VStepperVerticalItem(HtmlElement):
         Icon to display when step has an error.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       complete (boolean):
         Marks step as complete.
+      focusable (boolean):
+        Makes the expansion panel content focusable.
       click_prev (event):
         Event emitted when clicking the previous button
       click_next (event):
@@ -16938,6 +16596,10 @@ class VStepperVerticalItem(HtmlElement):
             "height",
             "value",
             "width",
+            "color",
+            "elevation",
+            "rounded",
+            "tile",
             "readonly",
             "ripple",
             "text",
@@ -16945,26 +16607,22 @@ class VStepperVerticalItem(HtmlElement):
             ("max_width", "maxWidth"),
             ("min_height", "minHeight"),
             ("min_width", "minWidth"),
-            "elevation",
             ("selected_class", "selectedClass"),
             "static",
-            "rounded",
-            "tile",
-            "color",
             "icon",
             ("bg_color", "bgColor"),
             "eager",
             "subtitle",
             "rules",
-            ("expand_icon", "expandIcon"),
-            ("collapse_icon", "collapseIcon"),
             ("hide_actions", "hideActions"),
-            "focusable",
+            ("collapse_icon", "collapseIcon"),
+            ("expand_icon", "expandIcon"),
             ("complete_icon", "completeIcon"),
             ("edit_icon", "editIcon"),
             "editable",
             ("error_icon", "errorIcon"),
             "complete",
+            "focusable",
         ]
         self._event_names += [
             ("click_prev", "click:prev"),
@@ -16987,11 +16645,11 @@ class VStepperWindow(HtmlElement):
         Removes the ability to click or target the component.
       theme (string):
         Specify a theme for this component and all of its children.
-      selected_class (string):
-        Configure the active CSS class applied when an item is selected.
       model_value (any):
         The v-model value of the component. If component supports the
         **multiple** prop, this defaults to an empty array.
+      selected_class (string):
+        Configure the active CSS class applied when an item is selected.
       direction ('horizontal', 'vertical'):
         The transition direction when changing windows.
       crossfade (boolean):
@@ -17011,8 +16669,8 @@ class VStepperWindow(HtmlElement):
             "reverse",
             "disabled",
             "theme",
-            ("selected_class", "selectedClass"),
             ("model_value", "modelValue"),
+            ("selected_class", "selectedClass"),
             "direction",
             "crossfade",
             ("transition_duration", "transitionDuration"),
@@ -17074,7 +16732,7 @@ class VSvgIcon(HtmlElement):
         Apply a specific icon using the [v-icon](/components/icons/) component.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
     """
 
@@ -17120,27 +16778,35 @@ class VSwitch(HtmlElement):
         Sets the DOM id on the component.
       theme (string):
         Specify a theme for this component and all of its children.
+      model_value (unknown):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
+      density ('default', 'comfortable', 'compact'):
+        Adjusts the vertical height used by the component.
       base_color (string):
         Sets the color of the input when it is not focused.
       prepend_icon (enum):
         Prepends an icon to the component, uses the same syntax as `v-icon`.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       append_icon (enum):
         Creates a [v-icon](/api/v-icon/) component after default content
         in the **append** slot.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       readonly (boolean):
         Puts input in readonly state.
       ripple (boolean, { class: string; keys: string[] }):
         Applies the [v-ripple](/directives/ripple) directive.
-      density ('default', 'comfortable', 'compact'):
-        Adjusts the vertical height used by the component.
       max_width (string, number):
         Sets the maximum width for the component.
       min_width (string, number):
@@ -17151,16 +16817,8 @@ class VSwitch(HtmlElement):
         color or theme color - primary, secondary, success, info, warning,
         error) or a Boolean which uses the component color (set by color
         prop - if it's supported by the component) or the primary color.
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
       inline (boolean):
         Puts children inputs into a row.
-      model_value (unknown):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
       inset (boolean):
         Enlarge the `v-switch` track to encompass the thumb.
       direction ('horizontal', 'vertical'):
@@ -17188,17 +16846,12 @@ class VSwitch(HtmlElement):
         the **rules** prop. This field will not trigger validation.
       max_errors (string, number):
         Control the maximum number of shown errors from validation.
-      rules (enum):
+      rules (js_fn):
         Accepts a mixed array of types `function`, `boolean` and `string`.
         Functions pass an input value as an argument and must return
         either `true` / `false` or a `string` containing an error message.
         The input field will enter an error state if a function returns
         (or any value in the array contains) `false` or is a `string`.
-
-        Enum values: [
-          (, string, boolean, PromiseLike<ValidationResult>, js_fn, false,
-          true), js_fn, [string, any, string])[]
-        ]
       validate_on (enum):
         Change what type of event triggers validation to run.
 
@@ -17227,15 +16880,15 @@ class VSwitch(HtmlElement):
         The icon used when inactive.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       true_icon (enum):
         The icon used when active.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
-      value_comparator (((a: any, b: any, recursionCache: { delete: (key: WeakKey) => boolean; get: (key: WeakKey) => any; has: (key: WeakKey) => boolean; set: (key: WeakKey, value: any) => WeakMap<WeakKey, any>; __@toStringTag@3729: string }) => boolean)):
+      value_comparator ((a: any, b: any) => boolean):
         Apply a custom comparison algorithm to compare **model-value**
         and values contains in the **items** prop.
       update_modelValue (event):
@@ -17265,18 +16918,18 @@ class VSwitch(HtmlElement):
             "width",
             "id",
             "theme",
+            ("model_value", "modelValue"),
+            "color",
+            "density",
             ("base_color", "baseColor"),
             ("prepend_icon", "prependIcon"),
             ("append_icon", "appendIcon"),
             "readonly",
             "ripple",
-            "density",
             ("max_width", "maxWidth"),
             ("min_width", "minWidth"),
             "loading",
-            "color",
             "inline",
-            ("model_value", "modelValue"),
             "inset",
             "direction",
             "messages",
@@ -17323,11 +16976,16 @@ class VSystemBar(HtmlElement):
         Sets the height for the component.
       theme (string):
         Specify a theme for this component and all of its children.
+      absolute (boolean):
+        Applies **position: absolute** to the component.
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
       elevation (string, number):
         Designates an elevation applied to the component between 0 and
         24. You can find more information on the [elevation page](/styles/elevation).
-      absolute (boolean):
-        Applies **position: absolute** to the component.
       rounded (string, number, boolean):
         Designates the **border-radius** applied to the component. This
         can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
@@ -17335,11 +16993,6 @@ class VSystemBar(HtmlElement):
         border radius classes on the [Border Radius page](/styles/border-radius).
       tile (boolean):
         Removes any applied **border-radius** from the component.
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
       order (string, number):
         Adjust the order of the component in relation to its registration order.
       window (boolean):
@@ -17353,11 +17006,11 @@ class VSystemBar(HtmlElement):
             "name",
             "height",
             "theme",
-            "elevation",
             "absolute",
+            "color",
+            "elevation",
             "rounded",
             "tile",
-            "color",
             "order",
             "window",
         ]
@@ -17395,6 +17048,28 @@ class VTab(HtmlElement):
         Sets the width for the component.
       theme (string):
         Specify a theme for this component and all of its children.
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
+      density ('default', 'comfortable', 'compact'):
+        Adjusts the vertical height used by the component.
+      border (string, number, boolean):
+        Applies utility border classes to the component. To use it, you
+        need to omit the `border-` prefix, (for example use `border-sm`
+        as `border="sm"`).  Find a list of the built-in border classes
+        on the [borders page](/styles/borders).
+      elevation (string, number):
+        Designates an elevation applied to the component between 0 and
+        24. You can find more information on the [elevation page](/styles/elevation).
+      rounded (string, number, boolean):
+        Designates the **border-radius** applied to the component. This
+        can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
+        **circle**, and **shaped**. Find more information on available
+        border radius classes on the [Border Radius page](/styles/border-radius).
+      tile (boolean):
+        Removes any applied **border-radius** from the component.
       active_color (string):
         The applied color when the component is in an active state.
       base_color (string):
@@ -17404,14 +17079,14 @@ class VTab(HtmlElement):
         slot before default content.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       append_icon (enum):
         Creates a [v-icon](/api/v-icon/) component after default content
         in the **append** slot.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       readonly (boolean):
         Puts the button in a readonly state. Cannot be clicked or navigated
@@ -17424,13 +17099,6 @@ class VTab(HtmlElement):
         Applies the [v-ripple](/directives/ripple) directive.
       text (string, number, boolean):
         Specify content text for the component.
-      border (string, number, boolean):
-        Applies utility border classes to the component. To use it, you
-        need to omit the `border-` prefix, (for example use `border-sm`
-        as `border="sm"`).  Find a list of the built-in border classes
-        on the [borders page](/styles/borders).
-      density ('default', 'comfortable', 'compact'):
-        Adjusts the vertical height used by the component.
       max_height (string, number):
         Sets the maximum height for the component.
       max_width (string, number):
@@ -17439,9 +17107,6 @@ class VTab(HtmlElement):
         Sets the minimum height for the component.
       min_width (string, number):
         Sets the minimum width for the component.
-      elevation (string, number):
-        Designates an elevation applied to the component between 0 and
-        24. You can find more information on the [elevation page](/styles/elevation).
       selected_class (string):
         Configure the active CSS class applied when an item is selected.
       loading (string, boolean):
@@ -17451,13 +17116,6 @@ class VTab(HtmlElement):
         **warning**, **error**) or a Boolean which uses the component
         **color** (set by color prop - if it's supported by the component)
         or the primary color.
-      rounded (string, number, boolean):
-        Designates the **border-radius** applied to the component. This
-        can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
-        **circle**, and **shaped**. Find more information on available
-        border radius classes on the [Border Radius page](/styles/border-radius).
-      tile (boolean):
-        Removes any applied **border-radius** from the component.
       href (string):
         Designates the component as anchor and applies the **href** attribute.
       exact (boolean):
@@ -17472,11 +17130,6 @@ class VTab(HtmlElement):
         Enum values: [
           string, RouteLocationAsRelativeGeneric, RouteLocationAsPathGeneric
         ]
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
       variant ('flat', 'text', 'elevated', 'tonal', 'outlined', 'plain'):
         Applies a distinct style to the component.
       icon (enum):
@@ -17484,12 +17137,10 @@ class VTab(HtmlElement):
         component. The button will become _round_.
 
         Enum values: [
-          boolean, string, (string, [string, number])[], js_fn, FunctionalComponent
+          boolean, string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       spaced ('start', 'end', 'both'):
         Extends content to the edges to move main content from prepend and append slots.
-      inset (boolean):
-        Changes the slider to take full height. Automatically propagated from VTabs.
       direction ('horizontal', 'vertical'):
         Changes the direction of the tabs. Can be either `horizontal` or `vertical`.
       slider_color (string):
@@ -17497,13 +17148,8 @@ class VTab(HtmlElement):
         - supports utility colors (for example `success` or `purple`)
         or css color (`#033` or `rgba(255, 0, 0, 0.5)`). Find a list
         of built-in classes on the [colors page](/styles/colors#material-colors).
-      slider_transition_duration (string, number):
-        Applies custom slider transition duration. Default duration depends
-        on transition type (fade: 400, grow: 350, shift: 225).
       hide_slider (boolean):
         Hides the active tab slider component (no exit or enter animation).
-      slider_transition ('shift', 'grow', 'fade'):
-        Changes slider transition to one of the predefined animation presets.
     """
 
     def __init__(self, children=None, **kwargs):
@@ -17518,6 +17164,12 @@ class VTab(HtmlElement):
             "value",
             "width",
             "theme",
+            "color",
+            "density",
+            "border",
+            "elevation",
+            "rounded",
+            "tile",
             ("active_color", "activeColor"),
             ("base_color", "baseColor"),
             ("prepend_icon", "prependIcon"),
@@ -17527,30 +17179,21 @@ class VTab(HtmlElement):
             "stacked",
             "ripple",
             "text",
-            "border",
-            "density",
             ("max_height", "maxHeight"),
             ("max_width", "maxWidth"),
             ("min_height", "minHeight"),
             ("min_width", "minWidth"),
-            "elevation",
             ("selected_class", "selectedClass"),
             "loading",
-            "rounded",
-            "tile",
             "href",
             "exact",
             "to",
-            "color",
             "variant",
             "icon",
             "spaced",
-            "inset",
             "direction",
             ("slider_color", "sliderColor"),
-            ("slider_transition_duration", "sliderTransitionDuration"),
             ("hide_slider", "hideSlider"),
-            ("slider_transition", "sliderTransition"),
         ]
         self._event_names += []
 
@@ -17569,16 +17212,16 @@ class VTable(HtmlElement):
         Specify a custom tag used on the root element.
       theme (string):
         Specify a theme for this component and all of its children.
+      striped ('odd', 'even'):
+        Applies a background to either **even** or **odd** rows.
+      hover (boolean):
+        Will add a hover effect to a table's row when the mouse is over it.
       fixed_header (boolean):
         Use the fixed-header prop together with the height prop to fix
         the header to the top of the table.
       fixed_footer (boolean):
         Use the fixed-footer prop together with the height prop to fix
         the footer to the bottom of the table.
-      hover (boolean):
-        Will add a hover effect to a table's row when the mouse is over it.
-      striped ('odd', 'even'):
-        Applies a background to either **even** or **odd** rows.
     """
 
     def __init__(self, children=None, **kwargs):
@@ -17588,10 +17231,10 @@ class VTable(HtmlElement):
             "height",
             "tag",
             "theme",
+            "striped",
+            "hover",
             ("fixed_header", "fixedHeader"),
             ("fixed_footer", "fixedFooter"),
-            "hover",
-            "striped",
         ]
         self._event_names += []
 
@@ -17646,55 +17289,39 @@ class VTabs(HtmlElement):
         will be displayed in mobile mode. If false, the component will
         be displayed in desktop mode. If null, will be based on the current
         mobile-breakpoint
-      mobile_breakpoint (number, 'xs', 'sm', 'md', 'lg', 'xl', 'xxl'):
-        Sets the designated mobile breakpoint for the component.
-      prev_icon (enum):
-        Left pagination icon.
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
       next_icon (enum):
         Right pagination icon.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
+        ]
+      prev_icon (enum):
+        Left pagination icon.
+
+        Enum values: [
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       selected_class (string):
         Configure the active CSS class applied when an item is selected.
+      stacked (boolean):
+        Apply the stacked prop to all children v-tab components.
+      spaced ('end', 'start', 'both'):
+        Extends content to the edges to move main content from prepend and append slots.
+      mobile_breakpoint (number, 'xs', 'sm', 'md', 'lg', 'xl', 'xxl'):
+        Sets the designated mobile breakpoint for the component.
       align_tabs ('title', 'end', 'start', 'center'):
         Aligns the tabs to the `start`, `center`, or `end` of container.
         Also accepts `title` to align with the `v-toolbar-title` component.
       fixed_tabs (boolean):
-        Tabs will be centered and each tab item will grow up to 300px width.
-      stacked (boolean):
-        Apply the stacked prop to all children v-tab components.
+        `v-tabs-item` min-width 160px, max-width 360px.
       grow (boolean):
-        Forces tabs to take up all available space.
+        Force `v-tab`'s to take up all available space.
       hide_slider (boolean):
         Hide's the generated `v-tabs-slider`.
-      inset (boolean):
-        Changes the slider to take full height. Tabs will also get some
-        spacing and customizable rounding.
-      inset_padding (string, number):
-        Sets custom spacing between tabs for `inset` mode.
-      inset_radius (string, number):
-        Sets custom border radius for the tabs container `inset` mode.
-        Rounding for individual tabs is calculated by subtracting the
-        padding.
       slider_color (string):
         Changes the background color of an auto-generated `v-tabs-slider`.
-      slider_transition_duration (string, number):
-        Applies custom slider transition duration. Default duration depends
-        on transition type (fade: 400, grow: 350, shift: 225).
-      spaced ('end', 'start', 'both'):
-        Extends content to the edges to move main content from prepend and append slots.
-      slider_transition ('shift', 'grow', 'fade'):
-        Changes slider transition to one of the predefined animation presets.
       center_active (boolean):
         Forces the selected tab to be centered.
-      scroll_to_active (boolean):
-        Keeps the last active element visible when resizing the scrollable container.
       show_arrows (string, boolean):
         Show pagination arrows if the tab items overflow their container.
         For mobile devices, arrows will only display when using this
@@ -17721,24 +17348,18 @@ class VTabs(HtmlElement):
             ("content_class", "contentClass"),
             "direction",
             "mobile",
-            ("mobile_breakpoint", "mobileBreakpoint"),
-            ("prev_icon", "prevIcon"),
             ("next_icon", "nextIcon"),
+            ("prev_icon", "prevIcon"),
             ("selected_class", "selectedClass"),
+            "stacked",
+            "spaced",
+            ("mobile_breakpoint", "mobileBreakpoint"),
             ("align_tabs", "alignTabs"),
             ("fixed_tabs", "fixedTabs"),
-            "stacked",
             "grow",
             ("hide_slider", "hideSlider"),
-            "inset",
-            ("inset_padding", "insetPadding"),
-            ("inset_radius", "insetRadius"),
             ("slider_color", "sliderColor"),
-            ("slider_transition_duration", "sliderTransitionDuration"),
-            "spaced",
-            ("slider_transition", "sliderTransition"),
             ("center_active", "centerActive"),
-            ("scroll_to_active", "scrollToActive"),
             ("show_arrows", "showArrows"),
         ]
         self._event_names += [
@@ -17760,11 +17381,11 @@ class VTabsWindow(HtmlElement):
         Removes the ability to click or target the component.
       theme (string):
         Specify a theme for this component and all of its children.
-      selected_class (string):
-        Configure the active CSS class applied when an item is selected.
       model_value (any):
         The v-model value of the component. If component supports the
         **multiple** prop, this defaults to an empty array.
+      selected_class (string):
+        Configure the active CSS class applied when an item is selected.
       direction ('horizontal', 'vertical'):
         The transition direction when changing windows.
       crossfade (boolean):
@@ -17784,8 +17405,8 @@ class VTabsWindow(HtmlElement):
             "reverse",
             "disabled",
             "theme",
-            ("selected_class", "selectedClass"),
             ("model_value", "modelValue"),
+            ("selected_class", "selectedClass"),
             "direction",
             "crossfade",
             ("transition_duration", "transitionDuration"),
@@ -17898,6 +17519,8 @@ class VTextField(HtmlElement):
         The role attribute applied to the input.
       autofocus (boolean):
         Enables autofocus.
+      details (boolean):
+        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VField.json))
       label (string):
         Sets the text of the [v-label](/api/v-label/) or [v-field-label](/api/v-field-label/)
         component.
@@ -17923,7 +17546,7 @@ class VTextField(HtmlElement):
         in the **append** slot.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       center_affix (boolean):
         Vertically align **appendInner**, **prependInner**, **clearIcon**
@@ -17938,7 +17561,7 @@ class VTextField(HtmlElement):
         same syntax as `v-icon`.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       hide_spin_buttons (boolean):
         Hides spin buttons on the input when type is set to `number`.
@@ -17959,17 +17582,12 @@ class VTextField(HtmlElement):
         Control the maximum number of shown errors from validation.
       readonly (boolean):
         Puts input in readonly state.
-      rules (enum):
+      rules (js_fn):
         Accepts a mixed array of types `function`, `boolean` and `string`.
         Functions pass an input value as an argument and must return
         either `true` / `false` or a `string` containing an error message.
         The input field will enter an error state if a function returns
         (or any value in the array contains) `false` or is a `string`.
-
-        Enum values: [
-          (, string, boolean, PromiseLike<ValidationResult>, js_fn, false,
-          true), js_fn, [string, any, string])[]
-        ]
       validate_on (enum):
         Change what type of event triggers validation to run.
 
@@ -17992,7 +17610,7 @@ class VTextField(HtmlElement):
         Creates a [v-icon](/api/v-icon/) component in the **append-inner** slot.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       clearable (boolean):
         Allows for the component to be cleared.
@@ -18000,7 +17618,7 @@ class VTextField(HtmlElement):
         Applied when using **clearable** and the input is dirty.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       active (boolean):
         Controls the **active** state of the item. This is typically
@@ -18014,7 +17632,7 @@ class VTextField(HtmlElement):
         Prepends an icon inside the component's input, uses the same syntax as `v-icon`.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       single_line (boolean):
         Label does not move on focus/dirty.
@@ -18074,6 +17692,7 @@ class VTextField(HtmlElement):
             "prefix",
             "role",
             "autofocus",
+            "details",
             "label",
             ("base_color", "baseColor"),
             ("bg_color", "bgColor"),
@@ -18138,6 +17757,8 @@ class VTextarea(HtmlElement):
         Sets the component's name attribute.
       error (boolean):
         Puts the input in a manual error state.
+      details (boolean):
+        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VField.json))
       label (string):
         Sets the text of the [v-label](/api/v-label/) or [v-field-label](/api/v-field-label/)
         component.
@@ -18160,6 +17781,23 @@ class VTextarea(HtmlElement):
         The element should be focused as soon as the page loads.
       theme (string):
         Specify a theme for this component and all of its children.
+      model_value (any):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
+      density ('default', 'comfortable', 'compact'):
+        Adjusts the vertical height used by the component.
+      rounded (string, number, boolean):
+        Designates the **border-radius** applied to the component. This
+        can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
+        **circle**, and **shaped**. Find more information on available
+        border radius classes on the [Border Radius page](/styles/border-radius).
+      tile (boolean):
+        Removes any applied **border-radius** from the component.
       active (boolean):
         Controls the **active** state of the item. This is typically
         used to highlight the component.
@@ -18169,22 +17807,17 @@ class VTextarea(HtmlElement):
         Prepends an icon to the component, uses the same syntax as `v-icon`.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       append_icon (enum):
         Creates a [v-icon](/api/v-icon/) component after default content
         in the **append** slot.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       readonly (boolean):
         Puts input in readonly state.
-      density ('default', 'comfortable', 'compact'):
-        Adjusts the vertical height used by the component.
-      max_height (string, number):
-        Alternative for **max-rows**. Specifies the maximum height in
-        pixels (including the field padding) for **auto-grow**.
       max_width (string, number):
         Sets the maximum width for the component.
       min_width (string, number):
@@ -18196,18 +17829,6 @@ class VTextarea(HtmlElement):
         **warning**, **error**) or a Boolean which uses the component
         **color** (set by color prop - if it's supported by the component)
         or the primary color.
-      rounded (string, number, boolean):
-        Designates the **border-radius** applied to the component. This
-        can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
-        **circle**, and **shaped**. Find more information on available
-        border radius classes on the [Border Radius page](/styles/border-radius).
-      tile (boolean):
-        Removes any applied **border-radius** from the component.
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
       variant (enum):
         Applies a distinct style to the component.
 
@@ -18215,9 +17836,6 @@ class VTextarea(HtmlElement):
           'outlined', 'plain', 'underlined', 'filled', 'solo', 'solo-inverted',
           'solo-filled'
         ]
-      model_value (any):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
       bg_color (string):
         Applies specified color to the control's background. Used on
         components that also support the **color** prop. - supports utility
@@ -18249,17 +17867,12 @@ class VTextarea(HtmlElement):
         the **rules** prop. This field will not trigger validation.
       max_errors (string, number):
         Control the maximum number of shown errors from validation.
-      rules (enum):
+      rules (js_fn):
         Accepts a mixed array of types `function`, `boolean` and `string`.
         Functions pass an input value as an argument and must return
         either `true` / `false` or a `string` containing an error message.
         The input field will enter an error state if a function returns
         (or any value in the array contains) `false` or is a `string`.
-
-        Enum values: [
-          (, string, boolean, PromiseLike<ValidationResult>, js_fn, false,
-          true), js_fn, [string, any, string])[]
-        ]
       validate_on (enum):
         Change what type of event triggers validation to run.
 
@@ -18291,7 +17904,7 @@ class VTextarea(HtmlElement):
         Creates a [v-icon](/api/v-icon/) component in the **append-inner** slot.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       clearable (boolean):
         Allows for the component to be cleared.
@@ -18299,7 +17912,7 @@ class VTextarea(HtmlElement):
         The icon used when the **clearable** prop is set to true.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       dirty (boolean):
         Manually apply the dirty state styling.
@@ -18310,7 +17923,7 @@ class VTextarea(HtmlElement):
         Creates a [v-icon](/api/v-icon/) component in the **prepend-inner** slot.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       single_line (boolean):
         Label does not move on focus/dirty.
@@ -18355,6 +17968,7 @@ class VTextarea(HtmlElement):
             "reverse",
             "name",
             "error",
+            "details",
             "label",
             "autocomplete",
             "disabled",
@@ -18364,21 +17978,20 @@ class VTextarea(HtmlElement):
             "prefix",
             "autofocus",
             "theme",
+            ("model_value", "modelValue"),
+            "color",
+            "density",
+            "rounded",
+            "tile",
             "active",
             ("base_color", "baseColor"),
             ("prepend_icon", "prependIcon"),
             ("append_icon", "appendIcon"),
             "readonly",
-            "density",
-            ("max_height", "maxHeight"),
             ("max_width", "maxWidth"),
             ("min_width", "minWidth"),
             "loading",
-            "rounded",
-            "tile",
-            "color",
             "variant",
-            ("model_value", "modelValue"),
             ("bg_color", "bgColor"),
             "direction",
             "messages",
@@ -18438,8 +18051,7 @@ class VThemeProvider(HtmlElement):
       theme (string):
         Specify a theme for this component and all of its children.
       with_background (boolean):
-        Wraps its children in an element and applies the current theme's
-        background color to it.
+        Use the current value of `$vuetify.theme.dark` as opposed to the provided one.
     """
 
     def __init__(self, children=None, **kwargs):
@@ -18468,8 +18080,6 @@ class VTimePicker(HtmlElement):
       model_value (any):
         The v-model value of the component. If component supports the
         **multiple** prop, this defaults to an empty array.
-      density ('default', 'comfortable', 'compact'):
-        Adjusts the vertical height used by the component.
       height (string, number):
         Sets the height for the component.
       max_height (string, number):
@@ -18506,8 +18116,6 @@ class VTimePicker(HtmlElement):
         (for example `success` or `purple`) or css color (`#033` or `rgba(255,
         0, 0, 0.5)`). Find a list of built-in classes on the [colors
         page](/styles/colors#material-colors).
-      variant ('input', 'dial'):
-        Applies a distinct style to the component.
       disabled (boolean):
         Removes the ability to click or target the component.
       max (string):
@@ -18522,21 +18130,21 @@ class VTimePicker(HtmlElement):
         the [colors page](/styles/colors#material-colors).
       readonly (boolean):
         Puts picker in readonly state.
+      view_mode ('hour', 'minute', 'second'):
+        The current view mode of the picker.`
       divided (boolean):
         Adds a divider between the header and controls.
       hide_header (boolean):
         Hide the picker header.
       hide_title (boolean):
         Hide the picker title.
-      view_mode ('hour', 'minute', 'second'):
-        The current view mode of the picker.`
+      scrollable (boolean):
+        Allows changing hour/minute with mouse scroll.
       format ('ampm', '24hr'):
         Defines the format of a time displayed in picker. Available options
         are `ampm` and `24hr`.
       period ('am', 'pm'):
         Sets period for 12hr format.
-      scrollable (boolean):
-        Allows changing hour/minute with mouse scroll.
       use_seconds (boolean):
         Toggles the use of seconds in picker.
       allowed_hours (number[], js_fn):
@@ -18547,6 +18155,8 @@ class VTimePicker(HtmlElement):
         Restricts which seconds can be selected.
       update_modelValue (event):
         Event that is emitted when the component's model changes.
+      update_viewMode (event):
+        Emitted when the view mode changes.
       update_hour (event):
         Emitted when user selects the hour.
       update_minute (event):
@@ -18555,8 +18165,6 @@ class VTimePicker(HtmlElement):
         Emitted when user clicks the AM/PM button.
       update_second (event):
         Emitted when user selects the second.
-      update_viewMode (event):
-        Emitted when the view mode changes.
     """
 
     def __init__(self, children=None, **kwargs):
@@ -18565,7 +18173,6 @@ class VTimePicker(HtmlElement):
             "title",
             "border",
             ("model_value", "modelValue"),
-            "density",
             "height",
             ("max_height", "maxHeight"),
             ("max_width", "maxWidth"),
@@ -18580,19 +18187,18 @@ class VTimePicker(HtmlElement):
             "tag",
             "theme",
             "color",
-            "variant",
             "disabled",
             "max",
             "min",
             ("bg_color", "bgColor"),
             "readonly",
+            ("view_mode", "viewMode"),
             "divided",
             ("hide_header", "hideHeader"),
             ("hide_title", "hideTitle"),
-            ("view_mode", "viewMode"),
+            "scrollable",
             "format",
             "period",
-            "scrollable",
             ("use_seconds", "useSeconds"),
             ("allowed_hours", "allowedHours"),
             ("allowed_minutes", "allowedMinutes"),
@@ -18600,11 +18206,11 @@ class VTimePicker(HtmlElement):
         ]
         self._event_names += [
             ("update_modelValue", "update:modelValue"),
+            ("update_viewMode", "update:viewMode"),
             ("update_hour", "update:hour"),
             ("update_minute", "update:minute"),
             ("update_period", "update:period"),
             ("update_second", "update:second"),
-            ("update_viewMode", "update:viewMode"),
         ]
 
 
@@ -18623,30 +18229,30 @@ class VTimePickerClock(HtmlElement):
       step (number):
         Defines the increments between selectable times, such as a step
         of 1 for every minute or a larger step for every 5 or 15 minutes.
-      readonly (boolean):
-        When true, the picker is in a read-only state, and users cannot
-        modify the selected time.
+      model_value (number):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
       color (string):
         Applies specified color to the control - supports utility colors
         (for example `success` or `purple`) or css color (`#033` or `rgba(255,
         0, 0, 0.5)`). Find a list of built-in classes on the [colors
         page](/styles/colors#material-colors).
-      model_value (number):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
+      readonly (boolean):
+        When true, the picker is in a read-only state, and users cannot
+        modify the selected time.
       scrollable (boolean):
         Allows the time selection to be scrollable, enhancing user experience
         for devices with scroll inputs.
-      double (boolean):
-        If set, this probably indicates a double rotation or a mode where
-        more than one set of values (like hours and minutes) is displayed
-        on the clock at the same time.
       rotate (number):
         Controls rotation, specifying the degree of rotation for the clock hands.
       ampm (boolean):
         Displays time in a 12-hour format.
       displayed_value (any):
         Used to display a custom value on the clock.
+      double (boolean):
+        If set, this probably indicates a double rotation or a mode where
+        more than one set of values (like hours and minutes) is displayed
+        on the clock at the same time.
       format (Function):
         Specifies the format of the displayed time, either 12-hour or
         24-hour, depending on the component's setup.
@@ -18665,14 +18271,14 @@ class VTimePickerClock(HtmlElement):
             "max",
             "min",
             "step",
-            "readonly",
-            "color",
             ("model_value", "modelValue"),
+            "color",
+            "readonly",
             "scrollable",
-            "double",
             "rotate",
             "ampm",
             ("displayed_value", "displayedValue"),
+            "double",
             "format",
             ("allowed_values", "allowedValues"),
         ]
@@ -18688,66 +18294,57 @@ class VTimePickerControls(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-time-picker-controls>`_.
 
     Args:
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
       disabled (boolean):
         Removes the ability to click or target the component.
       value (number):
         The current value of the timepicker.
       readonly (boolean):
         Makes the timepicker readonly.
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
-      hour (string, number):
-        The current hour value.
-      minute (string, number):
-        The current minute value.
       view_mode ('hour', 'minute', 'second'):
         The current view mode of the timepicker. Can be either `hour`,
         `minute`, or `second`.
       ampm (boolean):
         Enables AM/PM mode.
-      use_seconds (boolean):
-        Enables the display and selection of seconds in the timepicker.
-      second (string, number):
+      hour (number):
+        The current hour value.
+      minute (number):
+        The current minute value.
+      second (number):
         The current second value.
       period ('am', 'pm'):
         The current period value. either `am` or `pm`.
+      use_seconds (boolean):
+        Enables the display and selection of seconds in the timepicker.
       update_viewMode (event):
         Emitted when the view mode is changed. The event payload is either
         `hour`, `minute`, or `second`.
       update_period (event):
         Emitted when the period is changed. The event payload is either `am` or `pm`.
-      update_hour (event):
-        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VTimePickerControls.json))
-      update_minute (event):
-        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VTimePickerControls.json))
-      update_second (event):
-        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VTimePickerControls.json))
     """
 
     def __init__(self, children=None, **kwargs):
         super().__init__("VTimePickerControls", children, **kwargs)
         self._attr_names += [
+            "color",
             "disabled",
             "value",
             "readonly",
-            "color",
-            "hour",
-            "minute",
             ("view_mode", "viewMode"),
             "ampm",
-            ("use_seconds", "useSeconds"),
+            "hour",
+            "minute",
             "second",
             "period",
+            ("use_seconds", "useSeconds"),
         ]
         self._event_names += [
             ("update_viewMode", "update:viewMode"),
             ("update_period", "update:period"),
-            ("update_hour", "update:hour"),
-            ("update_minute", "update:minute"),
-            ("update_second", "update:second"),
         ]
 
 
@@ -18757,22 +18354,25 @@ class VTimeline(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-timeline>`_.
 
     Args:
-      density ('default', 'comfortable', 'compact'):
-        Adjusts the vertical height used by the component.
       tag (string, js_fn, FunctionalComponent):
         Specify a custom tag used on the root element.
-      theme (string):
-        Specify a theme for this component and all of its children.
       align ('start', 'center'):
         Places the timeline dot at the top or center of the timeline item.
       size (string, number):
         Sets the height and width of the component. Default unit is px.
         Can also use the following predefined sizes: **x-small**, **small**,
         **default**, **large**, and **x-large**.
-      icon_color (string):
-        Color of the icon.
+      theme (string):
+        Specify a theme for this component and all of its children.
+      density ('default', 'comfortable', 'compact'):
+        Adjusts the vertical height used by the component.
       direction ('horizontal', 'vertical'):
         Display timeline in a **vertical** or **horizontal** direction.
+      icon_color (string):
+        Color of the icon.
+      side ('start', 'end'):
+        Display all timeline items on one side of the timeline, either
+        **start** or **end**.
       justify (string):
         Places timeline line at the center or automatically on the left or right side.
       line_thickness (string, number):
@@ -18787,10 +18387,7 @@ class VTimeline(HtmlElement):
         Hide opposite content if it exists.
       line_inset (string, number):
         Specifies the distance between the line and the dot of timeline items.
-      side ('end', 'start'):
-        Display all timeline items on one side of the timeline, either
-        **start** or **end**.
-      truncate_line ('end', 'start', 'both'):
+      truncate_line ('start', 'end', 'both'):
         Truncate timeline directly at the **start** or **end** of the
         line, or on **both** ends.
     """
@@ -18798,13 +18395,14 @@ class VTimeline(HtmlElement):
     def __init__(self, children=None, **kwargs):
         super().__init__("VTimeline", children, **kwargs)
         self._attr_names += [
-            "density",
             "tag",
-            "theme",
             "align",
             "size",
-            ("icon_color", "iconColor"),
+            "theme",
+            "density",
             "direction",
+            ("icon_color", "iconColor"),
+            "side",
             "justify",
             ("line_thickness", "lineThickness"),
             ("line_color", "lineColor"),
@@ -18812,7 +18410,6 @@ class VTimeline(HtmlElement):
             ("fill_dot", "fillDot"),
             ("hide_opposite", "hideOpposite"),
             ("line_inset", "lineInset"),
-            "side",
             ("truncate_line", "truncateLine"),
         ]
         self._event_names += []
@@ -18834,14 +18431,6 @@ class VTimelineItem(HtmlElement):
         Sets the width for the component.
       density ('default', 'compact'):
         Adjusts the vertical height used by the component.
-      max_height (string, number):
-        Sets the maximum height for the component.
-      max_width (string, number):
-        Sets the maximum width for the component.
-      min_height (string, number):
-        Sets the minimum height for the component.
-      min_width (string, number):
-        Sets the minimum width for the component.
       elevation (string, number):
         Designates an elevation applied to the component between 0 and
         24. You can find more information on the [elevation page](/styles/elevation).
@@ -18852,12 +18441,20 @@ class VTimelineItem(HtmlElement):
         border radius classes on the [Border Radius page](/styles/border-radius).
       tile (boolean):
         Removes any applied **border-radius** from the component.
+      max_height (string, number):
+        Sets the maximum height for the component.
+      max_width (string, number):
+        Sets the maximum width for the component.
+      min_height (string, number):
+        Sets the minimum height for the component.
+      min_width (string, number):
+        Sets the minimum width for the component.
       icon (enum):
         Apply a specific icon to the inside dot using the [v-icon](/components/icons/)
         component.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       icon_color (string):
         Color of the icon.
@@ -18885,13 +18482,13 @@ class VTimelineItem(HtmlElement):
             "size",
             "width",
             "density",
+            "elevation",
+            "rounded",
+            "tile",
             ("max_height", "maxHeight"),
             ("max_width", "maxWidth"),
             ("min_height", "minHeight"),
             ("min_width", "minWidth"),
-            "elevation",
-            "rounded",
-            "tile",
             "icon",
             ("icon_color", "iconColor"),
             "side",
@@ -18948,19 +18545,17 @@ class VToolbar(HtmlElement):
         page](/styles/colors#material-colors).
       image (string):
         Specifies a [v-img](/components/images) as the component's background.
-      collapse (boolean):
-        Puts the toolbar into a collapsed state reducing its maximum width.
-      collapse_position ('end', 'start'):
-        Specifies side to attach the collapsed toolbar.
       extended (boolean):
         Use this prop to increase the height of the toolbar _without_
         using the `extension` slot for adding content. May be used in
         conjunction with the **extension-height** prop. When false, will
         not show extension slot even if content is present.
-      extension_height (string, number):
-        Specify an explicit height for the `extension` slot.
       floating (boolean):
         Applies **display: inline-flex** to the component.
+      collapse (boolean):
+        Puts the toolbar into a collapsed state reducing its maximum width.
+      extension_height (string, number):
+        Specify an explicit height for the `extension` slot.
     """
 
     def __init__(self, children=None, **kwargs):
@@ -18979,11 +18574,10 @@ class VToolbar(HtmlElement):
             "theme",
             "color",
             "image",
-            "collapse",
-            ("collapse_position", "collapsePosition"),
             "extended",
-            ("extension_height", "extensionHeight"),
             "floating",
+            "collapse",
+            ("extension_height", "extensionHeight"),
         ]
         self._event_names += []
 
@@ -19050,6 +18644,13 @@ class VTooltip(HtmlElement):
         unique id will be used.
       theme (string):
         Specify a theme for this component and all of its children.
+      model_value (boolean):
+        The v-model value of the component. If component supports the
+        **multiple** prop, this defaults to an empty array.
+      location (Anchor):
+        Specifies the anchor point for positioning the component, using
+        directional cues to align it either horizontally, vertically,
+        or both..
       text (string):
         Specify content text for the component.
       max_height (string, number):
@@ -19060,13 +18661,6 @@ class VTooltip(HtmlElement):
         Sets the minimum height for the component.
       min_width (string, number):
         Sets the minimum width for the component.
-      location (Anchor):
-        Specifies the anchor point for positioning the component, using
-        directional cues to align it either horizontally, vertically,
-        or both..
-      model_value (boolean):
-        The v-model value of the component. If component supports the
-        **multiple** prop, this defaults to an empty array.
       transition (enum):
         Sets the component transition. Can be one of the [built in](/styles/transitions/)
         or custom transition.
@@ -19141,8 +18735,6 @@ class VTooltip(HtmlElement):
         from the target.
       stick_to_target (boolean):
         Enables the overlay content to go off-screen when scrolling.
-      viewport_margin (string, number):
-        Sets custom viewport margin for the overlay content
       scroll_strategy (ScrollStrategyFunction):
         Strategy used when the component is activate and user scrolls.
       attach (string, boolean, Element):
@@ -19164,13 +18756,13 @@ class VTooltip(HtmlElement):
             "width",
             "id",
             "theme",
+            ("model_value", "modelValue"),
+            "location",
             "text",
             ("max_height", "maxHeight"),
             ("max_width", "maxWidth"),
             ("min_height", "minHeight"),
             ("min_width", "minWidth"),
-            "location",
-            ("model_value", "modelValue"),
             "transition",
             "activator",
             ("close_on_back", "closeOnBack"),
@@ -19194,7 +18786,6 @@ class VTooltip(HtmlElement):
             "origin",
             "offset",
             ("stick_to_target", "stickToTarget"),
-            ("viewport_margin", "viewportMargin"),
             ("scroll_strategy", "scrollStrategy"),
             "attach",
             "interactive",
@@ -19285,11 +18876,6 @@ class VTreeview(HtmlElement):
         is skipped for columns with `customKeyFilter` specified.
       filter_keys (string, string[]):
         Array of specific keys to filter on the item.
-      hide_no_data (boolean):
-        Hides the menu when there are no options to show.  Useful for
-        preventing the menu from opening before results are fetched asynchronously.
-         Also has the effect of opening the menu when the `items` array
-        changes if not already open.
       base_color (string):
         Sets the color of component when not focused.
       active_color (string):
@@ -19310,13 +18896,13 @@ class VTreeview(HtmlElement):
         Icon used to indicate that a node can be expanded.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       collapse_icon (enum):
         Icon to display when the list item is expanded.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       lines (false, 'one', 'two', 'three'):
         Designates a **minimum-height** for all children `v-list-item`
@@ -19325,12 +18911,6 @@ class VTreeview(HtmlElement):
       slim (boolean):
         Reduces horizontal spacing for badges, icons, tooltips, and avatars
         within slim list items to create a more compact visual representation.
-      prepend_gap (string, number):
-        Sets the horizontal spacing between prepend slot and the main
-        content within list item. Also affects indent to ensure expected
-        alignment of group children.
-      indent (string, number):
-        Overrides the indent size for nested groups.
       activatable (boolean):
         Allows user to mark a node as active by clicking on it.
       selectable (boolean):
@@ -19345,9 +18925,6 @@ class VTreeview(HtmlElement):
         be two-way bound with `v-model:selected`.
       mandatory (boolean):
         Forces at least one item to always be selected (if available).
-      items_registration ('props', 'render'):
-        When set to 'props', skips rendering collapsed items/nodes (for
-        significant performance gains).
       active_strategy (ActiveStrategy):
         Affects how items with children behave when activated. If not
         specified, the **single-independent** strategy will be used.
@@ -19383,10 +18960,9 @@ class VTreeview(HtmlElement):
         Designates the key on the supplied items that is used for determining
         the nodes type.
       return_object (boolean):
-        When `true` will make `v-model`, `v-model:selected, `v-model:activated`
-        and `v-model:opened` return the complete object instead of just
-        the key.
-      value_comparator (((a: any, b: any, recursionCache: { delete: (key: WeakKey) => boolean; get: (key: WeakKey) => any; has: (key: WeakKey) => boolean; set: (key: WeakKey, value: any) => WeakMap<WeakKey, any>; __@toStringTag@3888: string }) => boolean)):
+        When `true` will make `v-model`, `active.sync` and `open.sync`
+        return the complete object instead of just the key.
+      value_comparator ((a: any, b: any) => boolean):
         Apply a custom comparison algorithm to compare **model-value**
         and values contains in the **items** prop.
       open_on_click (boolean):
@@ -19394,8 +18970,6 @@ class VTreeview(HtmlElement):
         on it, instead of only opening by clicking on expand icon. When
         using this prop with `activatable` you will be unable to mark
         nodes with children as active.
-      no_data_text (string):
-        Text shown when no items are provided to the component.
       hide_actions (boolean):
         Hide the expand icon and loading indicator next to each item title.
       fluid (boolean):
@@ -19404,13 +18978,13 @@ class VTreeview(HtmlElement):
         The icon used when inactive.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       true_icon (enum):
         The icon used when active.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       open_all (boolean):
         When `true` will cause all branch nodes to be opened when component is mounted.
@@ -19421,7 +18995,7 @@ class VTreeview(HtmlElement):
         when `selectable` is `true`.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, (string , [string, number])[], js_fn, FunctionalComponent
         ]
       selected_color (string):
         The color of the selection checkbox.
@@ -19476,7 +19050,6 @@ class VTreeview(HtmlElement):
             ("custom_filter", "customFilter"),
             ("custom_key_filter", "customKeyFilter"),
             ("filter_keys", "filterKeys"),
-            ("hide_no_data", "hideNoData"),
             ("base_color", "baseColor"),
             ("active_color", "activeColor"),
             ("active_class", "activeClass"),
@@ -19486,14 +19059,11 @@ class VTreeview(HtmlElement):
             ("collapse_icon", "collapseIcon"),
             "lines",
             "slim",
-            ("prepend_gap", "prependGap"),
-            "indent",
             "activatable",
             "selectable",
             "opened",
             "selected",
             "mandatory",
-            ("items_registration", "itemsRegistration"),
             ("active_strategy", "activeStrategy"),
             ("select_strategy", "selectStrategy"),
             "items",
@@ -19505,7 +19075,6 @@ class VTreeview(HtmlElement):
             ("return_object", "returnObject"),
             ("value_comparator", "valueComparator"),
             ("open_on_click", "openOnClick"),
-            ("no_data_text", "noDataText"),
             ("hide_actions", "hideActions"),
             "fluid",
             ("false_icon", "falseIcon"),
@@ -19542,6 +19111,11 @@ class VTreeviewGroup(HtmlElement):
         Puts all children inputs into a disabled state.
       value (any):
         Expands / Collapse the list-group.
+      color (string):
+        Applies specified color to the control - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors).
       active_color (string):
         Deprecated, use `color` instead.
       base_color (string):
@@ -19550,38 +19124,33 @@ class VTreeviewGroup(HtmlElement):
         Prepends an icon to the component, uses the same syntax as `v-icon`.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       append_icon (enum):
         Creates a [v-icon](/api/v-icon/) component after default content
         in the **append** slot.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
-      color (string):
-        Applies specified color to the control - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors).
-      expand_icon (enum):
-        Icon to display when the list item is collapsed.
-
-        Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
-        ]
+      fluid (boolean):
+        Removes indentation from nested items.
       collapse_icon (enum):
         Icon to display when the list item is expanded.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
+        ]
+      expand_icon (enum):
+        Icon to display when the list item is collapsed.
+
+        Enum values: [
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       raw_id (string, number):
         Defines the root element's id attribute in the component. If
         it is provided, the id attribute will be dynamically generated
         in the format: "v-list-group--id-[rawId]".
-      fluid (boolean):
-        Removes indentation from nested items.
     """
 
     def __init__(self, children=None, **kwargs):
@@ -19591,15 +19160,15 @@ class VTreeviewGroup(HtmlElement):
             "title",
             "disabled",
             "value",
+            "color",
             ("active_color", "activeColor"),
             ("base_color", "baseColor"),
             ("prepend_icon", "prependIcon"),
             ("append_icon", "appendIcon"),
-            "color",
-            ("expand_icon", "expandIcon"),
-            ("collapse_icon", "collapseIcon"),
-            ("raw_id", "rawId"),
             "fluid",
+            ("collapse_icon", "collapseIcon"),
+            ("expand_icon", "expandIcon"),
+            ("raw_id", "rawId"),
         ]
         self._event_names += []
 
@@ -19637,6 +19206,29 @@ class VTreeviewItem(HtmlElement):
         Sets the width for the component.
       theme (string):
         Specify a theme for this component and all of its children.
+      color (string):
+        Applies specified color to the control when in an **active**
+        state or **input-value** is **true** - supports utility colors
+        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
+        0, 0, 0.5)`). Find a list of built-in classes on the [colors
+        page](/styles/colors#material-colors),
+      density ('default', 'comfortable', 'compact'):
+        Adjusts the vertical height used by the component.
+      border (string, number, boolean):
+        Applies utility border classes to the component. To use it, you
+        need to omit the `border-` prefix, (for example use `border-sm`
+        as `border="sm"`).  Find a list of the built-in border classes
+        on the [borders page](/styles/borders).
+      elevation (string, number):
+        Designates an elevation applied to the component between 0 and
+        24. You can find more information on the [elevation page](/styles/elevation).
+      rounded (string, number, boolean):
+        Designates the **border-radius** applied to the component. This
+        can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
+        **circle**, and **shaped**. Find more information on available
+        border radius classes on the [Border Radius page](/styles/border-radius).
+      tile (boolean):
+        Removes any applied **border-radius** from the component.
       active (boolean):
         Controls the **active** state of the item. This is typically
         used to highlight the component.
@@ -19649,27 +19241,20 @@ class VTreeviewItem(HtmlElement):
         slot before default content.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       append_icon (enum):
         Creates a [v-icon](/api/v-icon/) component after default content
         in the **append** slot.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       slim (boolean):
         Reduces the vertical padding or height of the v-treeview-item,
         making it more compact.
       ripple (boolean, { class: string; keys: string[] }):
         Applies the [v-ripple](/directives/ripple) directive.
-      border (string, number, boolean):
-        Applies utility border classes to the component. To use it, you
-        need to omit the `border-` prefix, (for example use `border-sm`
-        as `border="sm"`).  Find a list of the built-in border classes
-        on the [borders page](/styles/borders).
-      density ('default', 'comfortable', 'compact'):
-        Adjusts the vertical height used by the component.
       max_height (string, number):
         Sets the maximum height for the component.
       max_width (string, number):
@@ -19678,18 +19263,8 @@ class VTreeviewItem(HtmlElement):
         Sets the minimum height for the component.
       min_width (string, number):
         Sets the minimum width for the component.
-      elevation (string, number):
-        Designates an elevation applied to the component between 0 and
-        24. You can find more information on the [elevation page](/styles/elevation).
       loading (boolean):
         Places the v-treeview-item into a loading state.
-      rounded (string, number, boolean):
-        Designates the **border-radius** applied to the component. This
-        can be **0**, **xs**, **sm**, true, **lg**, **xl**, **pill**,
-        **circle**, and **shaped**. Find more information on available
-        border radius classes on the [Border Radius page](/styles/border-radius).
-      tile (boolean):
-        Removes any applied **border-radius** from the component.
       href (string):
         Designates the component as anchor and applies the **href** attribute.
       exact (boolean):
@@ -19704,12 +19279,6 @@ class VTreeviewItem(HtmlElement):
         Enum values: [
           string, RouteLocationAsRelativeGeneric, RouteLocationAsPathGeneric
         ]
-      color (string):
-        Applies specified color to the control when in an **active**
-        state or **input-value** is **true** - supports utility colors
-        (for example `success` or `purple`) or css color (`#033` or `rgba(255,
-        0, 0, 0.5)`). Find a list of built-in classes on the [colors
-        page](/styles/colors#material-colors),
       variant ('flat', 'text', 'elevated', 'tonal', 'outlined', 'plain'):
         Applies a distinct style to the component.
       lines (false, 'one', 'two', 'three'):
@@ -19727,8 +19296,6 @@ class VTreeviewItem(HtmlElement):
       prepend_avatar (string):
         Prepends a [v-avatar](/components/avatars/) component in the
         **prepend** slot before default content.
-      prepend_gap (string, number):
-        MISSING DESCRIPTION ([edit in github](https://github.com/vuetifyjs/vuetify/tree//packages/api-generator/src/locale/en/VListItem.json))
       hide_actions (boolean):
         Hide the expand icon and loading indicator next to each item title.
       has_custom_prepend (boolean):
@@ -19738,9 +19305,9 @@ class VTreeviewItem(HtmlElement):
         and collapse of treeview branches.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
-      indent_lines (('none', 'leaf', 'line', 'last-leaf', 'leaf-link')[]):
+      indent_lines (('none' , 'line' , 'leaf' , 'last-leaf' , 'leaf-link')[]):
         Array of indent lines to render next to the item.
       toggleExpand (event):
         Emitted when the item is toggled to expand or collapse.
@@ -19759,6 +19326,12 @@ class VTreeviewItem(HtmlElement):
             "value",
             "width",
             "theme",
+            "color",
+            "density",
+            "border",
+            "elevation",
+            "rounded",
+            "tile",
             "active",
             ("active_color", "activeColor"),
             ("base_color", "baseColor"),
@@ -19766,27 +19339,20 @@ class VTreeviewItem(HtmlElement):
             ("append_icon", "appendIcon"),
             "slim",
             "ripple",
-            "border",
-            "density",
             ("max_height", "maxHeight"),
             ("max_width", "maxWidth"),
             ("min_height", "minHeight"),
             ("min_width", "minWidth"),
-            "elevation",
             "loading",
-            "rounded",
-            "tile",
             "href",
             "exact",
             "to",
-            "color",
             "variant",
             "lines",
             ("active_class", "activeClass"),
             "subtitle",
             ("append_avatar", "appendAvatar"),
             ("prepend_avatar", "prependAvatar"),
-            ("prepend_gap", "prependGap"),
             ("hide_actions", "hideActions"),
             ("has_custom_prepend", "hasCustomPrepend"),
             ("toggle_icon", "toggleIcon"),
@@ -19824,17 +19390,12 @@ class VValidation(HtmlElement):
         Control the maximum number of shown errors from validation.
       readonly (boolean):
         Puts input in readonly state.
-      rules (enum):
+      rules (js_fn):
         Accepts a mixed array of types `function`, `boolean` and `string`.
         Functions pass an input value as an argument and must return
         either `true` / `false` or a `string` containing an error message.
         The input field will enter an error state if a function returns
         (or any value in the array contains) `false` or is a `string`.
-
-        Enum values: [
-          (, string, boolean, PromiseLike<ValidationResult>, js_fn, false,
-          true), js_fn, [string, any, string])[]
-        ]
       validate_on (enum):
         Change what type of event triggers validation to run.
 
@@ -19885,10 +19446,32 @@ class VVideo(HtmlElement):
     Args:
       type (string):
         Media file type (optional)
-      density ('default', 'comfortable', 'compact'):
-        Adjusts the vertical height used by the component.
+      playing (boolean):
+        Applies correct icon of the default play button.
+      progress (number):
+        Controls main slider value (0 ~ 100)
       height (string, number):
         Sets the height for the component.
+      src (string):
+        Media file URL
+      width (string, number):
+        Sets the width for the component.
+      theme (string):
+        Specify a theme for this component and all of its children.
+      image (string):
+        Apply a specific image as cover before the video is loaded.
+      color (string):
+        General color applied to icons and sliders.
+      density ('default', 'comfortable', 'compact'):
+        Adjusts the vertical height used by the component.
+      floating (boolean):
+        Introduces visual spacing from the video boundaries.
+      elevation (string, number):
+        Designates an elevation applied to the component between 0 and
+        24. You can find more information on the [elevation page](/styles/elevation).
+      rounded (string, number, boolean, (string , number , false , true)[]):
+        Applies a border radius to the video container and the controls.
+        Accepts array of two values to customize elements separately.
       max_height (string, number):
         Sets the maximum height for the component.
       max_width (string, number):
@@ -19897,41 +19480,21 @@ class VVideo(HtmlElement):
         Sets the minimum height for the component.
       min_width (string, number):
         Sets the minimum width for the component.
-      width (string, number):
-        Sets the width for the component.
-      elevation (string, number):
-        Designates an elevation applied to the component between 0 and
-        24. You can find more information on the [elevation page](/styles/elevation).
-      rounded (string, number, boolean, (string, number, false, true)[]):
-        Applies a border radius to the video container and the controls.
-        Accepts array of two values to customize elements separately.
-      theme (string):
-        Specify a theme for this component and all of its children.
-      color (string):
-        General color applied to icons and sliders.
       variant ('background', 'player'):
         Applies a distinct style to the component.
-      src (string):
-        Media file URL
-      image (string):
-        Apply a specific image as cover before the video is loaded.
-      floating (boolean):
-        Introduces visual spacing from the video boundaries.
       eager (boolean):
         Silently loades the media file without waiting for user to click.
-      playing (boolean):
-        Applies correct icon of the default play button.
-      progress (number):
-        Controls main slider value (0 ~ 100)
       aspect_ratio (string, number):
         Sets the aspect ratio for the playback, calculated as width/height.
+      hide_overlay (boolean):
+        Hide center play icon.
+      track_color (string):
+        Passed to the main slider `color` prop.
       autoplay (boolean):
         Starts loading the media file without waiting for user to click.
         Playback begins once enough data is loaded.
       muted (boolean):
         Hides volume control and disables the playback sound.
-      hide_overlay (boolean):
-        Hide center play icon.
       no_fullscreen (boolean):
         Disable fullscreen and hide the default fullscreen button.
       start_at (string, number):
@@ -19947,8 +19510,6 @@ class VVideo(HtmlElement):
         props, camelCase keys are recommended.
       background_color (string):
         Container background color.
-      track_color (string):
-        Passed to the main slider `color` prop.
       hide_play (boolean):
         Hides default play button.
       hide_volume (boolean):
@@ -19981,35 +19542,35 @@ class VVideo(HtmlElement):
         super().__init__("VVideo", children, **kwargs)
         self._attr_names += [
             "type",
-            "density",
+            "playing",
+            "progress",
             "height",
+            "src",
+            "width",
+            "theme",
+            "image",
+            "color",
+            "density",
+            "floating",
+            "elevation",
+            "rounded",
             ("max_height", "maxHeight"),
             ("max_width", "maxWidth"),
             ("min_height", "minHeight"),
             ("min_width", "minWidth"),
-            "width",
-            "elevation",
-            "rounded",
-            "theme",
-            "color",
             "variant",
-            "src",
-            "image",
-            "floating",
             "eager",
-            "playing",
-            "progress",
             ("aspect_ratio", "aspectRatio"),
+            ("hide_overlay", "hideOverlay"),
+            ("track_color", "trackColor"),
             "autoplay",
             "muted",
-            ("hide_overlay", "hideOverlay"),
             ("no_fullscreen", "noFullscreen"),
             ("start_at", "startAt"),
             ("controls_transition", "controlsTransition"),
             ("controls_variant", "controlsVariant"),
             ("controls_props", "controlsProps"),
             ("background_color", "backgroundColor"),
-            ("track_color", "trackColor"),
             ("hide_play", "hidePlay"),
             ("hide_volume", "hideVolume"),
             ("hide_fullscreen", "hideFullscreen"),
@@ -20034,29 +19595,29 @@ class VVideoControls(HtmlElement):
     See more `info and examples <https://vuetifyjs.com/api/v-video-controls>`_.
 
     Args:
-      playing (boolean):
-        Applies correct icon of the default play button.
-      progress (number):
-        Controls main slider value (0 ~ 100)
-      theme (string):
-        Specify a theme for this component and all of its children.
       density ('default', 'comfortable', 'compact'):
         Adjusts the vertical height used by the component.
       elevation (string, number):
         Designates an elevation applied to the component between 0 and
         24. You can find more information on the [elevation page](/styles/elevation).
+      theme (string):
+        Specify a theme for this component and all of its children.
       color (string):
         General color applied to icons and sliders.
       variant ('default', 'hidden', 'tube', 'mini'):
         Applies a distinct style to the component.
-      floating (boolean):
-        Introduces visual spacing from the video boundaries.
+      playing (boolean):
+        Applies correct icon of the default play button.
+      progress (number):
+        Controls main slider value (0 ~ 100)
       fullscreen (boolean):
         Applies correct icon on the default fullscreen button.
-      track_color (string):
-        Passed to the main slider `color` prop.
+      floating (boolean):
+        Introduces visual spacing from the video boundaries.
       background_color (string):
         Container background color.
+      track_color (string):
+        Passed to the main slider `color` prop.
       hide_play (boolean):
         Hides default play button.
       hide_volume (boolean):
@@ -20090,17 +19651,17 @@ class VVideoControls(HtmlElement):
     def __init__(self, children=None, **kwargs):
         super().__init__("VVideoControls", children, **kwargs)
         self._attr_names += [
-            "playing",
-            "progress",
-            "theme",
             "density",
             "elevation",
+            "theme",
             "color",
             "variant",
-            "floating",
+            "playing",
+            "progress",
             "fullscreen",
-            ("track_color", "trackColor"),
+            "floating",
             ("background_color", "backgroundColor"),
+            ("track_color", "trackColor"),
             ("hide_play", "hidePlay"),
             ("hide_volume", "hideVolume"),
             ("hide_fullscreen", "hideFullscreen"),
@@ -20128,12 +19689,12 @@ class VVideoVolume(HtmlElement):
     Args:
       label (string):
         Text to display in tooltip and passed to `aria-label`.
+      model_value (number):
+        Volume value (0 ~ 100)
       inline (boolean):
         Display slider next to the icon. VMenu won't be displayed on
         click. Recomended to pair with **sliderProps** to configure slider
         width.
-      model_value (number):
-        Volume value (0 ~ 100)
       direction ('horizontal', 'vertical'):
         Switch between horizontal and vertical slider.
       menu_props (unknown):
@@ -20143,9 +19704,8 @@ class VVideoVolume(HtmlElement):
         Selected props to customize volume slider.
 
         Enum values: [
-          {  disabled: boolean  width: string, number  maxWidth: string,
-          number  color: string  thumbSize: string, number  trackColor:
-          string}
+          {  disabled: boolean  width: string, number  color: string  maxWidth:
+          string, number  thumbSize: string, number  trackColor: string}
         ]
       update_modelValue (event):
         Event that is emitted when the component's model changes.
@@ -20155,8 +19715,8 @@ class VVideoVolume(HtmlElement):
         super().__init__("VVideoVolume", children, **kwargs)
         self._attr_names += [
             "label",
-            "inline",
             ("model_value", "modelValue"),
+            "inline",
             "direction",
             ("menu_props", "menuProps"),
             ("slider_props", "sliderProps"),
@@ -20187,16 +19747,16 @@ class VVirtualScroll(HtmlElement):
         Sets the width for the component.
       items (unknown[]):
         The array of items to display.
+      renderless (boolean):
+        Disables default component rendering functionality. The parent
+        node must be [a positioned element](https://developer.mozilla.org/en-US/docs/Web/CSS/position#types_of_positioning),
+        e.g. using `position: relative;`
       item_height (string, number):
         Height in pixels of each item to display.
       item_key (SelectItemKey):
         Should point to a property with a unique value for each item,
         if not set then item index will be used as a key which may result
         in unnecessary re-renders.
-      renderless (boolean):
-        Disables default component rendering functionality. The parent
-        node must be [a positioned element](https://developer.mozilla.org/en-US/docs/Web/CSS/position#types_of_positioning),
-        e.g. using `position: relative;`
     """
 
     def __init__(self, children=None, **kwargs):
@@ -20209,9 +19769,9 @@ class VVirtualScroll(HtmlElement):
             ("min_width", "minWidth"),
             "width",
             "items",
+            "renderless",
             ("item_height", "itemHeight"),
             ("item_key", "itemKey"),
-            "renderless",
         ]
         self._event_names += []
 
@@ -20230,11 +19790,11 @@ class VWindow(HtmlElement):
         Removes the ability to click or target the component.
       theme (string):
         Specify a theme for this component and all of its children.
-      selected_class (string):
-        Configure the active CSS class applied when an item is selected.
       model_value (unknown):
         The v-model value of the component. If component supports the
         **multiple** prop, this defaults to an empty array.
+      selected_class (string):
+        Configure the active CSS class applied when an item is selected.
       mandatory (boolean, 'force'):
         Forces at least one item to always be selected (if available).
       direction ('horizontal', 'vertical'):
@@ -20246,13 +19806,13 @@ class VWindow(HtmlElement):
         Icon used for the "next" button if `show-arrows` is `true`.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       prev_icon (enum):
         Icon used for the "prev" button if `show-arrows` is `true`.
 
         Enum values: [
-          string, (string, [string, number])[], js_fn, FunctionalComponent
+          string, js_fn, FunctionalComponent, (string , [string, number])[]
         ]
       show_arrows (string, boolean):
         Display the "next" and "prev" buttons.
@@ -20275,8 +19835,8 @@ class VWindow(HtmlElement):
             "reverse",
             "disabled",
             "theme",
-            ("selected_class", "selectedClass"),
             ("model_value", "modelValue"),
+            ("selected_class", "selectedClass"),
             "mandatory",
             "direction",
             "continuous",
